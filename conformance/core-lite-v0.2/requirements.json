@@ -2064,20 +2064,16 @@
       "atomic_predicate": "determine due status from sources consulted up to the cutoff",
       "governed_object": "expectation due status",
       "verification_class": "STATEFUL",
-      "implementation_status": "STATEFUL_TECHNICAL_PROJECTION",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "test_refs": ["tools/core-conformance/test/e-minus-evaluator.test.mjs#L019-A01-consulted-due-source"],
+      "coverage_status": [],
       "dependencies_adapters": [
         "TEST_ONLY_CONSTITUTIVE_E_MINUS_EVALUATOR_PREPARED: frozen snapshots, source-local cutoffs, fixed versioned procedures, derived due status, enumerated considered records, derived schema coverage, deterministic replay digest"
       ],
-      "ambiguity_notes": "Consulted-source scope must be explicit. The test-only evaluator derives due status from frozen source-local cutoffs; this remains preparatory technical evidence and does not promote the requirement.",
+      "ambiguity_notes": "The stateful test-vector profile qualifies DUE only from the resolved source consulted through its local cutoff, using the recorded ordinal trigger. This does not establish timestamps or runtime source completeness.",
       "explicit_non_goals": [
         "external hidden state"
       ],
@@ -2085,22 +2081,14 @@
         "STATEFUL"
       ],
       "constraint_family": "LEXICAL_JN-CORE-0_2-MUST-019",
-      "coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [
         "accept-fully-qualified-omission"
       ],
-      "stateful_negative_scenario_refs": [
-        "reject-due-status-indeterminate"
-      ],
-      "stateful_test_refs": [
-        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
-      ],
-      "stateful_coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ]
+      "stateful_negative_scenario_refs": ["reject-due-status-indeterminate", "reject-due-source-incomplete-at-cutoff"],
+      "stateful_test_refs": ["tools/core-conformance/test/e-minus-evaluator.test.mjs#L019-A01-consulted-due-source", "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-L020-A01",

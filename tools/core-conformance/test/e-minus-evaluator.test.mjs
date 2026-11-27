@@ -53,6 +53,47 @@ test('replay remains matching when only future data is added',()=>{const input=b
 test('changes inside cutoff remain material and exact-cutoff presence has no candidate',()=>{const base=baseInput(),baseDigest=evaluateConstitutiveEMinus(base).proof.replay_digest,changed=structuredClone(base);changed.snapshot.sources[0].records[0].fields.record_kind='changed';assert.notEqual(evaluateConstitutiveEMinus(changed).proof.replay_digest,baseDigest);const present=structuredClone(base);present.snapshot.sources[0].records.push({identity:'match-at-cutoff',ordinal:40,subject_ref:'subject-1',fields:{record_kind:'expected-kind'}});const result=evaluateConstitutiveEMinus(present);assert.equal(result.status,'PRESENT');assert.equal(result.candidate,null);assert.notEqual(result.proof.replay_digest,baseDigest);});
 test('capture completeness below cutoff is indeterminate while excess completeness is irrelevant',()=>{const incomplete=baseInput();incomplete.snapshot.sources[0].complete_through_ordinal=39;const result=evaluateConstitutiveEMinus(incomplete);assert.equal(result.status,'INDETERMINATE');assert.equal(result.code,'SOURCE_INCOMPLETE');assertCutoffIndependent(input=>{input.snapshot.sources[0].complete_through_ordinal=41;});});
 test('multiple sources retain declared order and independent local cutoffs',()=>{const input=baseInput();input.snapshot.sources.push({source_ref:'AUDIT_LOG',complete_through_ordinal:9,records:[{identity:'audit-noise',ordinal:7,subject_ref:'other-subject',fields:{record_kind:'other-kind'}}]});input.scopes[0].sources.push({source_ref:'AUDIT_LOG',window:{from_ordinal:5,through_ordinal:9},cutoff_ordinal:9});input.schema_history.push({schema_context_ref:'schema-context-2',version:'v1',source_ref:'AUDIT_LOG',applicable_from_ordinal:5,applicable_through_ordinal:9,digest:'233e19d130325b10b97bc08da74700dd49fc8979e8e5247a2d0cae8c047649b3'});input.scopes[0].schema_context_refs.push('schema-context-2');const result=evaluateConstitutiveEMinus(input);assert.equal(result.status,'ABSENT');assert.deepEqual(result.observation.considered_records.map(item=>item.source_ref),['MANAGEMENT_LOG','AUDIT_LOG']);assert.deepEqual(result.observation.cutoffs.map(item=>`${item.source_ref}:${item.cutoff_ordinal}`),['MANAGEMENT_LOG:40','AUDIT_LOG:9']);});
+test('L019-A01-consulted-due-source requires the qualified source at the fixed cutoff',()=>{
+ const input=baseInput();
+ const cutoff=input.scopes[0].sources[0].cutoff_ordinal;
+ const source=input.snapshot.sources[0];
+ source.complete_through_ordinal=cutoff;
+ const before=stableEvaluationData(input);
+ const first=evaluateConstitutiveEMinus(input);
+ assert.equal(first.status,'ABSENT');
+ assert.equal(first.observation.due_status,'DUE');
+ assert.deepEqual(JSON.parse(JSON.stringify(first.proof.cutoffs)),[{source_ref:source.source_ref,cutoff_ordinal:cutoff}]);
+ assert.equal(first.proof.inspected_records[0].source_ref,source.source_ref);
+ assert.equal(replayConstitutiveEMinus(input,first.proof.replay_digest).matches,true);
+ assert.equal(stableEvaluationData(input),before);
+ const variants=[
+  [variant=>{variant.snapshot.sources[0].complete_through_ordinal=cutoff-1;},'SOURCE_INCOMPLETE'],
+  [variant=>{variant.snapshot.sources[0].source_ref='AUDIT_LOG';},'DUE_SOURCE_INDETERMINATE'],
+  [variant=>{variant.snapshot.sources.push({...structuredClone(variant.snapshot.sources[0]),source_ref:'AUDIT_LOG'});variant.snapshot.sources[0].complete_through_ordinal=cutoff-1;},'SOURCE_INCOMPLETE'],
+ ];
+ for(const [mutate,code] of variants){
+  const variant=structuredClone(input);mutate(variant);
+  assert.deepEqual(variant.scopes,input.scopes);
+  assert.deepEqual(variant.expectations,input.expectations);
+  const bytes=stableEvaluationData(variant);
+  const rejected=evaluateConstitutiveEMinus(variant);
+  assert.equal(rejected.status,'INDETERMINATE');
+  assert.equal(rejected.code,code);
+  assert.equal(rejected.observation,undefined);
+  assert.equal(rejected.proof,undefined);
+  assert.equal(rejected.candidate,null);
+  assert.equal(replayConstitutiveEMinus(variant,first.proof.replay_digest).matches,false);
+  assert.equal(stableEvaluationData(variant),bytes);
+ }
+ const hostile=structuredClone(input),counter={count:0};
+ hostile.snapshot.sources[0]=ownAccessor('complete_through_ordinal','get',counter);
+ assertDeliberateThrow(()=>evaluateConstitutiveEMinus(hostile),'INVALID_E_MINUS_INPUT',counter);
+ const proxied=structuredClone(input);
+ proxied.snapshot.sources[0]=new Proxy({}, {ownKeys(){counter.count++;return [];}});
+ assertDeliberateThrow(()=>evaluateConstitutiveEMinus(proxied),'INVALID_E_MINUS_INPUT',counter);
+ assert.equal(counter.count,0);
+});
+
 test('due status is derived from source-local cutoff',()=>{const input=baseInput();input.scopes[0].sources[0].cutoff_ordinal=15;input.scopes[0].sources[0].window.through_ordinal=15;const result=evaluateConstitutiveEMinus(input);assert.equal(result.status,'NOT_DUE');assert.equal(result.code,'EXPECTATION_NOT_DUE');assert.equal(result.candidate,null);});
 test('missing ambiguous future and incomplete expectation inputs fail closed',()=>{for(const mutate of [input=>{input.expectations=[];},input=>{input.expectations.push(structuredClone(input.expectations[0]));},input=>{input.snapshot.predecessor_snapshot_refs=[];},input=>{delete input.expectations[0].provenance_ref;},input=>{input.expectations[0].temporal_applicability={};}]){const input=baseInput();mutate(input);const result=evaluateConstitutiveEMinus(input);assert.equal(result.status,'INDETERMINATE');assert.equal(result.candidate,null);}});
 test('prior snapshot and prior expectation resolve exactly by ref version digest and content',()=>{for(const [mutate,code] of [[input=>{input.prior_snapshots=[];},'PRIOR_SNAPSHOT_NOT_FOUND'],[input=>{input.prior_snapshots.push(structuredClone(input.prior_snapshots[0]));},'PRIOR_SNAPSHOT_AMBIGUOUS'],[input=>{input.prior_snapshots[0].digest='wrong';input.snapshot.predecessor_snapshot_refs[0].digest='wrong';},'PRIOR_SNAPSHOT_DIGEST_MISMATCH'],[input=>{input.snapshot.predecessor_snapshot_refs[0].digest='wrong';},'PRIOR_SNAPSHOT_REFERENCE_MISMATCH'],[input=>{const prior=input.prior_snapshots[0];prior.expectation_records=[];prior.digest=digestEvaluationData({snapshot_ref:prior.snapshot_ref,version:prior.version,expectation_records:prior.expectation_records});input.snapshot.predecessor_snapshot_refs[0].digest=prior.digest;},'PRIOR_EXPECTATION_NOT_FOUND']]){const input=baseInput();mutate(input);const result=evaluateConstitutiveEMinus(input);assert.equal(result.status,'INDETERMINATE');assert.equal(result.code,code);assert.equal(result.candidate,null);}});

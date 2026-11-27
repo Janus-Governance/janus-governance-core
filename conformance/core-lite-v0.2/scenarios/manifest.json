@@ -84,6 +84,7 @@
     "evaluate-e-plus-claim-support",
     "evaluate-e-plus-event-support",
     "resolve-omission-by-later-same-version-evaluation",
-    "prevent-supersession-by-later-satisfying-action"
+    "prevent-supersession-by-later-satisfying-action",
+    "reject-due-source-incomplete-at-cutoff"
   ]
 }
