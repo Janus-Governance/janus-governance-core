@@ -20,6 +20,7 @@ on:
       - tools/core-conformance/gate-2-status.mjs
       - tools/core-conformance/lib/gate-2-controller.mjs
       - tools/core-conformance/lib/contract.mjs
+      - tools/core-conformance/lib/e-minus-evaluator.mjs
       - tools/core-conformance/lib/e-plus-evaluator.mjs
       - tools/core-conformance/lib/stateful-validator.mjs
       - tools/core-conformance/test/baseline.test.mjs
