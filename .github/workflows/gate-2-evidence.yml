@@ -22,6 +22,7 @@ on:
       - tools/core-conformance/lib/contract.mjs
       - tools/core-conformance/lib/e-minus-evaluator.mjs
       - tools/core-conformance/lib/e-plus-evaluator.mjs
+      - tools/core-conformance/lib/log-compaction.mjs
       - tools/core-conformance/lib/stateful-validator.mjs
       - tools/core-conformance/test/baseline.test.mjs
       - tools/core-conformance/test/ci-gate2-evidence.test.mjs
