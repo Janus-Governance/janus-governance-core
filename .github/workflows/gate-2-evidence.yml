@@ -115,6 +115,8 @@ jobs:
           test -z "$(git status --porcelain=v1 --untracked-files=all)"
 
           for governed_path in \
+            conformance/core-lite-v0.2/requirements.json \
+            conformance/core-lite-v0.2/scenarios/manifest.json \
             .github/workflows/gate-2-evidence.yml \
             tools/core-conformance/ci-gate2-evidence.mjs \
             tools/core-conformance/lib/stateful-validator.mjs \
@@ -179,6 +181,8 @@ jobs:
           test "$EVENT_BEFORE" != "0000000000000000000000000000000000000000"
           git diff --no-renames --name-only -z "$EVENT_BEFORE" "$EVENT_AFTER" -- > "$RUNNER_TEMP/changed-paths.bin"
           for governed_path in \
+            conformance/core-lite-v0.2/requirements.json \
+            conformance/core-lite-v0.2/scenarios/manifest.json \
             .github/workflows/gate-2-evidence.yml \
             tools/core-conformance/ci-gate2-evidence.mjs \
             tools/core-conformance/lib/stateful-validator.mjs \
@@ -261,6 +265,8 @@ jobs:
           test "$EVENT_BEFORE" != "0000000000000000000000000000000000000000"
           git diff --no-renames --name-only -z "$EVENT_BEFORE" "$EVENT_AFTER" -- > "$RUNNER_TEMP/changed-paths.bin"
           for governed_path in \
+            conformance/core-lite-v0.2/requirements.json \
+            conformance/core-lite-v0.2/scenarios/manifest.json \
             .github/workflows/gate-2-evidence.yml \
             tools/core-conformance/ci-gate2-evidence.mjs \
             tools/core-conformance/lib/stateful-validator.mjs \
