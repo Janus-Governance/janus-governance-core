@@ -1,7 +1,7 @@
 {
   "schema_version": "janus-stateful-history-reference-cases-v1",
   "manifest_ref": "JN-CORE-LITE-0_2-STATEFUL-HISTORY-REFERENCE-001",
-  "scenario_count": 71,
+  "scenario_count": 74,
   "omission_foundation_preconditions": {
     "authorized_audit_writer_refs": ["writer-tech-1"],
     "reference_aliases": [],
@@ -2504,6 +2504,40 @@
         {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "second", "payload": {"material": "material-two"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
         {"operation": {"compaction_fixture": "REVIEW", "log": "MANAGEMENT_LOG", "mutation": "ALTER_PAYLOAD"}, "expected": {"accepted": false, "code": "COMPACTION_REVIEW_ANCHOR_MISMATCH", "history_delta": 0, "before_equals_after": true}},
         {"operation": {"compaction_fixture": "REVIEW", "log": "MANAGEMENT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_REVIEW_VERIFIED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "derive-view-without-mutating-history",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L017-A01"],
+      "foundation_profile": "DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "DERIVED_VIEW", "operation": "REPLACE", "log": "AUDIT_LOG", "identity": "reevaluation-omission"}}}, "expected": {"accepted": false, "code": "REEVALUATION_VIEW_NOT_HISTORY", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1"}}, "expected": {"accepted": true, "code": "REEVALUATION_VIEW_DERIVED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "record-only-emitted-canonical-reevaluation-event",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D060"],
+      "foundation_profile": "DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "REEVALUATION", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": false, "code": "REEVALUATION_EVENT_TYPE_NOT_EMITTED", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}}
+      ]
+    },
+    {
+      "scenario_id": "reevaluation-changes-view-without-canonical-event",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D061"],
+      "foundation_profile": "DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1"}}, "expected": {"accepted": true, "code": "REEVALUATION_VIEW_DERIVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "resolution-match-v1", "payload": {"subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "resolution-evaluation-v1"}}, "expected": {"accepted": true, "code": "REEVALUATION_VIEW_DERIVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "resolution-evaluation-v1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "unemitted-result", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": false, "code": "REEVALUATION_NO_CANONICAL_EVENT", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}}
       ]
     }
   ]

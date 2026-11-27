@@ -1931,18 +1931,14 @@
       "atomic_predicate": "not be recorded as a mutation of history",
       "governed_object": "derived current view",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "A re-evaluation may produce an existing canonical event.",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#L017-A01-view-never-mutates-history"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_DETERMINISTIC_REEVALUATION_V1"],
+      "ambiguity_notes": "Coverage is confined to the in-memory E-minus reevaluation adapter with consulted canonical history, a captured schema and observation evidence.",
       "explicit_non_goals": [
         "upgrading deterministic rebuild SHOULD to MUST"
       ],
@@ -1950,12 +1946,12 @@
         "STATEFUL"
       ],
       "constraint_family": "LEXICAL_JN-CORE-0_2-MUST-017",
-      "coverage_markers": [],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": ["derive-view-without-mutating-history"],
+      "stateful_negative_scenario_refs": ["derive-view-without-mutating-history"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#L017-A01-view-never-mutates-history"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-L018-A01",
@@ -5652,26 +5648,22 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "none",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D060-reevaluation-only-emitted-canonical-type"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_DETERMINISTIC_REEVALUATION_V1"],
+      "ambiguity_notes": "Coverage is confined to the in-memory E-minus reevaluation adapter with consulted canonical history, a captured schema and observation evidence.",
       "explicit_non_goals": [],
       "constraint_family": "REEVALUATION_EXISTING_EVENT_TYPE_EXCEPTION",
-      "coverage_markers": [],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": ["record-only-emitted-canonical-reevaluation-event"],
+      "stateful_negative_scenario_refs": ["record-only-emitted-canonical-reevaluation-event"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D060-reevaluation-only-emitted-canonical-type"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D061",
@@ -5696,26 +5688,22 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "none",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D061-reevaluation-is-not-itself-canonical"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_DETERMINISTIC_REEVALUATION_V1"],
+      "ambiguity_notes": "Coverage is confined to the in-memory E-minus reevaluation adapter with consulted canonical history, a captured schema and observation evidence.",
       "explicit_non_goals": [],
       "constraint_family": "REEVALUATION_NOT_CANONICAL_EVENT",
-      "coverage_markers": [],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": ["reevaluation-changes-view-without-canonical-event"],
+      "stateful_negative_scenario_refs": ["reevaluation-changes-view-without-canonical-event"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D061-reevaluation-is-not-itself-canonical"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D062",

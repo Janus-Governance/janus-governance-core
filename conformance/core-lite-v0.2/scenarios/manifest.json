@@ -90,6 +90,9 @@
     "reject-audit-writer-direct-bypass",
     "compaction-preserves-canonical-identity",
     "compaction-preserves-ordered-history",
-    "verify-compact-history-against-captured-anchor"
+    "verify-compact-history-against-captured-anchor",
+    "derive-view-without-mutating-history",
+    "record-only-emitted-canonical-reevaluation-event",
+    "reevaluation-changes-view-without-canonical-event"
   ]
 }
