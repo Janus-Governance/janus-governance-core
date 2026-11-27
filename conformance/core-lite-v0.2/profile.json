@@ -48,8 +48,8 @@
       "ajv": "8.20.0"
     },
     "schema_count": 6,
-    "fixture_case_count": 42,
-    "structurally_complete_requirements": 20,
+    "fixture_case_count": 43,
+    "structurally_complete_requirements": 21,
     "projection_covered_requirements": 10,
     "conformance_claimed": false
   },

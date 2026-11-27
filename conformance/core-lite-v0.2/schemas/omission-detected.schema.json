@@ -5,7 +5,12 @@
   "$comment": "Janus JSON conformance test-vector profile subordinate to Core Lite v0.2. Not a universal Core serialization, new canonical semantics, replacement for Core, runtime contract, Framework identity or competence resolver, or proof of conformance.",
   "allOf": [
     {
-      "$ref": "https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json"
+      "$ref": "https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json",
+      "$comment": "Declare the field for strict required-key checking without constraining its value.",
+      "type": "object",
+      "properties": {
+        "occurred_at": true
+      }
     },
     {
       "type": "object",
@@ -43,6 +48,11 @@
         "management_refs": {
           "$ref": "https://janus.invalid/conformance/core-lite-v0.2/profile-defs.schema.json#/$defs/referenceArray"
         }
+      },
+      "not": {
+        "required": [
+          "occurred_at"
+        ]
       }
     }
   ]

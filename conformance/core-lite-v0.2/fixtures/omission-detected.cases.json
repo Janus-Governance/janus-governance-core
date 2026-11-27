@@ -9,6 +9,7 @@
       "requirement_ids": [
         "JN-CORE-0_2-REQ-D078",
         "JN-CORE-0_2-REQ-D083",
+        "JN-CORE-0_2-REQ-D084",
         "JN-CORE-0_2-REQ-L020-A01",
         "JN-CORE-0_2-REQ-L020-A02",
         "JN-CORE-0_2-REQ-L020-A03",
@@ -326,6 +327,35 @@
       ],
       "allowed_instance_paths": [
         "/evidence_refs"
+      ]
+    },
+    {
+      "case_id": "omission-detected-occurred-at-forbidden",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D084"
+      ],
+      "instance": {
+        "event_type": "OMISSION_DETECTED",
+        "event_id": "event-omission-1",
+        "expectation_ref": "expectation-v1",
+        "scope_ref": "scope-v1",
+        "schema_ref": "schema-context-v1",
+        "evidence_refs": [
+          "observation-v1"
+        ],
+        "recorded_at": "recording-time-token",
+        "occurred_at": "event-time-token"
+      },
+      "expected_keyword": "not",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:#/allOf/1/not",
+      "allowed_keywords": [
+        "not"
+      ],
+      "allowed_instance_paths": [
+        ""
       ]
     }
   ]

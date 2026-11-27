@@ -8,7 +8,7 @@
     "fixtures/expectation.cases.json",
     "fixtures/search-scope.cases.json"
   ],
-  "case_count": 42,
+  "case_count": 43,
   "case_ids": [
     "audit-event-missing-event-id",
     "audit-event-missing-event-type",
@@ -40,6 +40,7 @@
     "omission-detected-missing-recorded-at",
     "omission-detected-missing-schema-ref",
     "omission-detected-missing-scope-ref",
+    "omission-detected-occurred-at-forbidden",
     "omission-detected-valid-management-refs-absent",
     "omission-detected-valid-management-refs-present",
     "omission-detected-valid-minimal",
