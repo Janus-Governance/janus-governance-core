@@ -1,7 +1,7 @@
 {
   "schema_version": "janus-stateful-history-reference-cases-v1",
   "manifest_ref": "JN-CORE-LITE-0_2-STATEFUL-HISTORY-REFERENCE-001",
-  "scenario_count": 66,
+  "scenario_count": 68,
   "omission_foundation_preconditions": {
     "authorized_audit_writer_refs": ["writer-tech-1"],
     "reference_aliases": [],
@@ -195,14 +195,7 @@
           }
         }
       ],
-      "requirement_ids": [
-        "JN-CORE-0_2-REQ-L002-A03",
-        "JN-CORE-0_2-REQ-L014-A01",
-        "JN-CORE-0_2-REQ-L015-A01",
-        "JN-CORE-0_2-REQ-L016-A01",
-        "JN-CORE-0_2-REQ-D033",
-        "JN-CORE-0_2-REQ-D106"
-      ],
+      "requirement_ids": ["JN-CORE-0_2-REQ-L002-A03", "JN-CORE-0_2-REQ-L014-A01", "JN-CORE-0_2-REQ-D033", "JN-CORE-0_2-REQ-D106"],
       "preconditions": {
         "authorized_audit_writer_refs": [
           "writer-tech-1"
@@ -1166,9 +1159,7 @@
           }
         }
       ],
-      "requirement_ids": [
-        "JN-CORE-0_2-REQ-L015-A01"
-      ],
+      "requirement_ids": [],
       "preconditions": {
         "authorized_audit_writer_refs": [
           "writer-tech-1"
@@ -1233,9 +1224,7 @@
           }
         }
       ],
-      "requirement_ids": [
-        "JN-CORE-0_2-REQ-L016-A01"
-      ],
+      "requirement_ids": [],
       "preconditions": {
         "authorized_audit_writer_refs": [
           "writer-tech-1"
@@ -2455,6 +2444,28 @@
       "foundation_profile": "E_MINUS_OMISSION_V1",
       "preconditions": {"constitutive_case": "DUE_SOURCE_INCOMPLETE"},
       "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-due-source-incomplete"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "SOURCE_INCOMPLETE", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "enforce-authorized-audit-writer-route",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L015-A01"],
+      "foundation_profile": "AUDIT_WRITER_AUTHORITY_V1",
+      "fixture_writer_refs": ["writer-tech-1", "writer-unlisted"],
+      "steps": [
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "fixture_writer_ref": "writer-unlisted", "expected": {"accepted": false, "code": "AUDIT_WRITER_NOT_AUTHORIZED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "fixture_writer_ref": "writer-tech-1", "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "reject-audit-writer-direct-bypass",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L016-A01"],
+      "foundation_profile": "AUDIT_WRITER_AUTHORITY_V1",
+      "fixture_writer_refs": ["writer-tech-1", "writer-unlisted"],
+      "steps": [
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "AUDIT_WRITER_BYPASS", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "fixture_writer_ref": "writer-tech-1", "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
     }
   ]
 }

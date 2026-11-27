@@ -1851,18 +1851,14 @@
       "atomic_predicate": "be written exclusively through an authorized Audit Writer mechanism",
       "governed_object": "AUDIT_LOG write",
       "verification_class": "STATEFUL",
-      "implementation_status": "STATEFUL_TECHNICAL_PROJECTION",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "Authorization mechanics are implementation-defined.",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#L015-A01-authorized-audit-writer"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_AUDIT_WRITER_AUTHORITY_V1"],
+      "ambiguity_notes": "Restricted to the in-memory test-vector Audit Writer transport. Writer identity is bound by the fixture; membership is checked against captured authorization.",
       "explicit_non_goals": [
         "defining identity systems"
       ],
@@ -1870,22 +1866,12 @@
         "STATEFUL"
       ],
       "constraint_family": "LEXICAL_JN-CORE-0_2-MUST-015",
-      "coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [
-        "append-external-human-decision"
-      ],
-      "stateful_negative_scenario_refs": [
-        "reject-unauthorized-audit-writer"
-      ],
-      "stateful_test_refs": [
-        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
-      ],
-      "stateful_coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ]
+      "stateful_positive_scenario_refs": ["enforce-authorized-audit-writer-route"],
+      "stateful_negative_scenario_refs": ["enforce-authorized-audit-writer-route"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#L015-A01-authorized-audit-writer"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-L016-A01",
@@ -1907,18 +1893,14 @@
       "atomic_predicate": "prevent direct writes that bypass the Audit Writer",
       "governed_object": "AUDIT_LOG direct write",
       "verification_class": "STATEFUL",
-      "implementation_status": "STATEFUL_TECHNICAL_PROJECTION",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "Mechanism is implementation-defined.",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#L016-A01-no-direct-audit-writer-bypass"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_AUDIT_WRITER_AUTHORITY_V1"],
+      "ambiguity_notes": "Restricted to the in-memory test-vector Audit Writer transport. The canonical append boundary rejects direct calls and routes bound to another fixture.",
       "explicit_non_goals": [
         "prescribing runtime architecture"
       ],
@@ -1926,22 +1908,12 @@
         "STATEFUL"
       ],
       "constraint_family": "LEXICAL_JN-CORE-0_2-MUST-016",
-      "coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [
-        "append-external-human-decision"
-      ],
-      "stateful_negative_scenario_refs": [
-        "reject-direct-audit-writer-bypass"
-      ],
-      "stateful_test_refs": [
-        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
-      ],
-      "stateful_coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ]
+      "stateful_positive_scenario_refs": ["reject-audit-writer-direct-bypass"],
+      "stateful_negative_scenario_refs": ["reject-audit-writer-direct-bypass"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#L016-A01-no-direct-audit-writer-bypass"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-L017-A01",

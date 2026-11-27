@@ -85,6 +85,8 @@
     "evaluate-e-plus-event-support",
     "resolve-omission-by-later-same-version-evaluation",
     "prevent-supersession-by-later-satisfying-action",
-    "reject-due-source-incomplete-at-cutoff"
+    "reject-due-source-incomplete-at-cutoff",
+    "enforce-authorized-audit-writer-route",
+    "reject-audit-writer-direct-bypass"
   ]
 }

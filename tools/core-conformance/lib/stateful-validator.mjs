@@ -10,6 +10,7 @@ const preconditionKeys=Object.freeze(['authorized_audit_writer_refs','reference_
 const trustedStates=new WeakSet();
 const governanceFlowOperations=new WeakSet();
 const d091Profiles=new WeakMap();
+const auditWriterProfiles=new WeakMap();
 const d091SourceLog='MANAGEMENT_LOG';
 const fail=code=>{throw new TypeError(code);};
 const ownDescriptor=(value,key)=>Object.getOwnPropertyDescriptor(value,key);
@@ -49,13 +50,13 @@ function serializeTrusted(value){
 const stableTrusted=value=>serializeTrusted(value)+'\n';
 export const stable=value=>stableTrusted(normalizeData(value,'INVALID_STABLE_DATA'));
 function assertTrustedState(state){if((typeof state!=='object'&&typeof state!=='function')||state===null||types.isProxy(state)||!trustedStates.has(state))throw new TypeError('UNTRUSTED_STATE');}
-function trustState(state,d091Profile){deepFreeze(state);trustedStates.add(state);if(d091Profile)d091Profiles.set(state,d091Profile);return state;}
+function trustState(state,d091Profile,writerProfile){deepFreeze(state);trustedStates.add(state);if(d091Profile)d091Profiles.set(state,d091Profile);if(writerProfile)auditWriterProfiles.set(state,writerProfile);return state;}
 function trustedHash(state){assertTrustedState(state);if(!Object.isFrozen(state))throw new TypeError('UNTRUSTED_STATE');return crypto.createHash('sha256').update(stableTrusted(state),'utf8').digest('hex');}
 
 function applyConstitutiveCase(evaluations,caseName){if(caseName===undefined)return evaluations;if(typeof caseName!=='string'||evaluations.length!==1)fail('INVALID_CONSTITUTIVE_FIXTURE_CASE');const input=evaluations[0],expectation=input.expectations?.[0],scope=input.scopes?.[0],source=scope?.sources?.[0],snapshotSource=input.snapshot?.sources?.[0];switch(caseName){case'EXPECTATION_NOT_FOUND':input.expectations=[];break;case'EXPECTATION_VERSION_NOT_FOUND':input.expectation_version='missing-version';break;case'EXPECTATION_UNRESOLVED':expectation.referenceable=false;break;case'EXPECTATION_AFTER_OBSERVATION':input.snapshot.predecessor_snapshot_refs=[];break;case'DUE_INDETERMINATE':expectation.due.kind='UNSUPPORTED_DUE_RULE';break;case'NOT_DUE':source.cutoff_ordinal=15;source.window.through_ordinal=15;break;case'SCOPE_INCOMPLETE':delete scope.subject_ref;break;case'PROCEDURE_NOT_FOUND':input.procedures=[];break;case'SCHEMA_INAPPLICABLE':input.schema_history=[];break;case'SNAPSHOT_INCOMPLETE':delete snapshotSource.complete_through_ordinal;break;case'DUE_SOURCE_INCOMPLETE':snapshotSource.complete_through_ordinal=source.cutoff_ordinal-1;break;case'PRESENT':snapshotSource.records.push(nullObject([['identity','matching-record'],['ordinal',30],['subject_ref',scope.subject_ref],['fields',clone(scope.filters)]]));break;default:fail('UNKNOWN_CONSTITUTIVE_FIXTURE_CASE');}return evaluations;}
 export function createState(preconditions={}){const safe=normalizeData(preconditions,'INVALID_PRECONDITIONS_DATA');for(const forbidden of ['expectations','scopes','procedures','schema_contexts','observations','e_minus_proofs'])if(hasOwnData(safe,forbidden))fail('LEGACY_E_MINUS_ORACLE_INPUT_FORBIDDEN');const logs=nullObject(),normalizedPreconditions=nullObject();for(const name of logNames)defineData(logs,name,[]);for(const key of preconditionKeys)if(key!=='e_plus_registry'||hasOwnData(safe,key))defineData(normalizedPreconditions,key,clone(ownValue(safe,key,[])));const evaluations=applyConstitutiveCase(normalizedPreconditions.constitutive_evaluations,ownValue(safe,'constitutive_case'));if(!Array.isArray(evaluations))fail('INVALID_CONSTITUTIVE_EVALUATIONS');const proofs=[];for(const input of evaluations){const evaluated=evaluateConstitutiveEMinus(input),expected=evaluated.proof?.replay_digest??null,replay=expected?replayConstitutiveEMinus(input,expected):null;proofs.push(nullObject([['evaluation_ref',evaluated.evaluation_ref],['status',evaluated.status],['code',evaluated.code],['observation',evaluated.observation??null],['proof',evaluated.proof??null],['candidate',evaluated.candidate??null],['replay_verified',replay?.matches===true]]));}defineData(normalizedPreconditions,'e_minus_proofs',proofs);const state=nullObject([['logs',logs],['preconditions',normalizedPreconditions]]);return trustState(normalizeData(state,'INVALID_INTERNAL_STATE'));}
 export const historyHash=state=>trustedHash(state);
-function result(state,beforeHash,accepted,code,historyDelta){assertTrustedState(state);const nextState=trustState(clone(state),d091Profiles.get(state));return{accepted,code,before_hash:beforeHash,after_hash:trustedHash(nextState),history_delta:historyDelta,next_state:nextState};}
+function result(state,beforeHash,accepted,code,historyDelta){assertTrustedState(state);const nextState=trustState(clone(state),d091Profiles.get(state),auditWriterProfiles.get(state));return{accepted,code,before_hash:beforeHash,after_hash:trustedHash(nextState),history_delta:historyDelta,next_state:nextState};}
 const reject=(state,beforeHash,code)=>result(state,beforeHash,false,code,0);
 
 function aliasRegistry(state){
@@ -174,13 +175,31 @@ function d091ResolutionIsBound(state,profile,operation){
    history.findIndex(record=>record.identity===match.identity)>=prefix);
 }
 
+// The fixture arranges the transport independently of operation and context data.
+export function createAuditWriterFixture(preconditions,fixtureWriterRefs){
+ const state=createState(preconditions);
+ const refs=normalizeData(fixtureWriterRefs,'INVALID_AUDIT_WRITER_FIXTURE_REFS');
+ if(!Array.isArray(refs)||refs.some(ref=>typeof ref!=='string'||!ref.length)||new Set(refs).size!==refs.length)fail('INVALID_AUDIT_WRITER_FIXTURE_REFS');
+ const profile=Object.freeze(Object.create(null));
+ auditWriterProfiles.set(state,profile);
+ const writers=Object.freeze(Object.fromEntries(refs.map(writer_ref=>[
+  writer_ref,(current,operation)=>dispatchOperation(current,operation,{},profile,writer_ref)
+ ])));
+ return {state,writers};
+}
+
 export function applyOperation(state,operation,context={}){
+ return dispatchOperation(state,operation,context);
+}
+
+function dispatchOperation(state,operation,context,writerRoute,routeWriterRef){
  assertTrustedState(state);
  const governanceFlow=governanceFlowOperations.has(operation);
  operation=normalizeData(operation,'INVALID_OPERATION_DATA');context=normalizeData(context,'INVALID_CONTEXT_DATA');
  const beforeHash=trustedHash(state);
- const d091Profile=d091Profiles.get(state);
+ const d091Profile=d091Profiles.get(state),writerProfile=auditWriterProfiles.get(state);
  if(!operation||typeof operation!=='object'||!operationNames.includes(operation.operation))return reject(state,beforeHash,'INVALID_OPERATION');
+ if(writerRoute&&(operation.operation!=='APPEND'||operation.log!=='AUDIT_LOG'))return reject(state,beforeHash,'INVALID_AUDIT_WRITER_OPERATION');
  if(operation.operation==='ORIGINATE_HUMAN_DECISION'){
   if(context.channel!=='AUDIT_WRITER')return reject(state,beforeHash,'AUDIT_WRITER_BYPASS');
   const writers=state.preconditions?.authorized_audit_writer_refs;if(typeof context.writer_ref!=='string'||!Array.isArray(writers)||!writers.includes(context.writer_ref))return reject(state,beforeHash,'AUDIT_WRITER_NOT_AUTHORIZED');
@@ -219,8 +238,10 @@ export function applyOperation(state,operation,context={}){
  if(isHumanDecision&&log!=='AUDIT_LOG')return reject(state,beforeHash,'HUMAN_DECISION_WRONG_LOG');
  if(record.payload.event_type==='OMISSION_DETECTED'&&log!=='AUDIT_LOG')return reject(state,beforeHash,'OMISSION_DETECTED_WRONG_LOG');
  if(log==='AUDIT_LOG'){
-  if(context.channel!=='AUDIT_WRITER')return reject(state,beforeHash,'AUDIT_WRITER_BYPASS');
-  const writers=state.preconditions?.authorized_audit_writer_refs;if(typeof context.writer_ref!=='string'||!Array.isArray(writers)||!writers.includes(context.writer_ref))return reject(state,beforeHash,'AUDIT_WRITER_NOT_AUTHORIZED');
+  if(writerProfile?writerRoute!==writerProfile:writerRoute||context.channel!=='AUDIT_WRITER')return reject(state,beforeHash,'AUDIT_WRITER_BYPASS');
+  const writerRef=writerProfile?routeWriterRef:context.writer_ref;
+  const writers=state.preconditions?.authorized_audit_writer_refs;
+  if(typeof writerRef!=='string'||!Array.isArray(writers)||!writers.includes(writerRef))return reject(state,beforeHash,'AUDIT_WRITER_NOT_AUTHORIZED');
  }
  if(record.payload.event_type==='OMISSION_DETECTED'){const checked=validateOmission(state,record.payload);if(!checked.ok)return reject(state,beforeHash,checked.code);}
  if(isHumanDecision){const checked=validateObjectRefs(state,record.payload.object_refs,{selfLog:log,selfIdentity:record.identity});if(!checked.ok)return reject(state,beforeHash,checked.code);}
@@ -242,7 +263,7 @@ export function applyOperation(state,operation,context={}){
    nextD091Profile={...d091Profile,omissionPrefixes};
   }
  }
- const nextState=clone(state);nextState.logs[log].push(clone(record));trustState(nextState,nextD091Profile);return{accepted:true,code:'APPENDED',before_hash:beforeHash,after_hash:trustedHash(nextState),history_delta:1,next_state:nextState};
+ const nextState=clone(state);nextState.logs[log].push(clone(record));trustState(nextState,nextD091Profile,writerProfile);return{accepted:true,code:'APPENDED',before_hash:beforeHash,after_hash:trustedHash(nextState),history_delta:1,next_state:nextState};
 }
 
 function mergeData(left,right){const merged=Object.create(null);for(const source of [left,right]){const descriptors=Object.getOwnPropertyDescriptors(source);for(const key of Reflect.ownKeys(descriptors)){const descriptor=ownValue(descriptors,key);if(typeof key==='symbol'||!descriptor||!descriptorHasValue(descriptor))fail('INVALID_MERGE_DATA');defineData(merged,key,clone(descriptorValue(descriptor)));}}return merged;}
@@ -276,11 +297,11 @@ export function createD091FixtureState(foundation){
 }
 export function runScenario(scenario,foundationPreconditions={},foundationEvent={}){
  scenario=normalizeData(scenario,'INVALID_SCENARIO_DATA');foundationPreconditions=normalizeData(foundationPreconditions,'INVALID_FOUNDATION_PRECONDITIONS_DATA');foundationEvent=normalizeData(foundationEvent,'INVALID_FOUNDATION_EVENT_DATA');
- const scenarioPreconditions=ownValue(scenario,'preconditions',Object.create(null)),mergedPreconditions=scenario.foundation_profile==='E_MINUS_OMISSION_V1'?mergeData(foundationPreconditions,scenarioPreconditions):scenario.foundation_profile==='E_MINUS_RESOLUTION_V1'?mergeData(buildResolutionFixturePreconditions(foundationPreconditions),scenarioPreconditions):scenarioPreconditions;let state=scenario.foundation_profile==='D091_CANONICAL_SOURCE_V1'?createD091FixtureState(foundationPreconditions):createState(mergedPreconditions);const results=[];
- for(const safeStep of scenario.steps){const step=normalizeData(safeStep,'INVALID_SCENARIO_STEP_DATA'),inputState=clone(state),inputOperation=normalizeData(step.operation,'INVALID_OPERATION_DATA'),inputContext=normalizeData(step.context??{},'INVALID_CONTEXT_DATA'),operation=materializeOperation(inputOperation,foundationEvent,state),context=clone(inputContext),expected=normalizeData(step.expected,'INVALID_EXPECTED_DATA'),outcome=applyOperation(state,operation,context);if(stableTrusted(state)!==stableTrusted(inputState)||stableTrusted(inputOperation)!==stableTrusted(step.operation)||stableTrusted(context)!==stableTrusted(inputContext))throw new Error('Scenario input mutation');if(outcome.accepted!==expected.accepted||outcome.code!==expected.code||outcome.history_delta!==expected.history_delta)throw new Error('Scenario expectation mismatch');if(expected.before_equals_after!==undefined&&((outcome.before_hash===outcome.after_hash)!==expected.before_equals_after))throw new Error('Scenario hash expectation mismatch');state=outcome.next_state;results.push(outcome);}
+ const scenarioPreconditions=ownValue(scenario,'preconditions',Object.create(null)),mergedPreconditions=['E_MINUS_OMISSION_V1','AUDIT_WRITER_AUTHORITY_V1'].includes(scenario.foundation_profile)?mergeData(foundationPreconditions,scenarioPreconditions):scenario.foundation_profile==='E_MINUS_RESOLUTION_V1'?mergeData(buildResolutionFixturePreconditions(foundationPreconditions),scenarioPreconditions):scenarioPreconditions;const writerFixture=scenario.foundation_profile==='AUDIT_WRITER_AUTHORITY_V1'?createAuditWriterFixture(mergedPreconditions,scenario.fixture_writer_refs):null;let state=writerFixture?.state??(scenario.foundation_profile==='D091_CANONICAL_SOURCE_V1'?createD091FixtureState(foundationPreconditions):createState(mergedPreconditions));const results=[];
+ for(const safeStep of scenario.steps){const step=normalizeData(safeStep,'INVALID_SCENARIO_STEP_DATA'),inputState=clone(state),inputOperation=normalizeData(step.operation,'INVALID_OPERATION_DATA'),inputContext=normalizeData(step.context??{},'INVALID_CONTEXT_DATA'),operation=materializeOperation(inputOperation,foundationEvent,state),context=clone(inputContext),expected=normalizeData(step.expected,'INVALID_EXPECTED_DATA'),route=step.fixture_writer_ref;if(route!==undefined&&(!writerFixture||!Object.hasOwn(writerFixture.writers,route)||Object.keys(context).length))fail('INVALID_AUDIT_WRITER_SCENARIO_ROUTE');const outcome=route===undefined?applyOperation(state,operation,context):writerFixture.writers[route](state,operation);if(stableTrusted(state)!==stableTrusted(inputState)||stableTrusted(inputOperation)!==stableTrusted(step.operation)||stableTrusted(context)!==stableTrusted(inputContext))throw new Error('Scenario input mutation');if(outcome.accepted!==expected.accepted||outcome.code!==expected.code||outcome.history_delta!==expected.history_delta)throw new Error('Scenario expectation mismatch');if(expected.before_equals_after!==undefined&&((outcome.before_hash===outcome.after_hash)!==expected.before_equals_after))throw new Error('Scenario hash expectation mismatch');state=outcome.next_state;results.push(outcome);}
  const logSizes=Object.create(null);for(const name of logNames)defineData(logSizes,name,state.logs[name].length);return nullObject([['scenario_id',scenario.scenario_id],['classification',scenario.classification],['step_count',results.length],['accepted_steps',results.filter(item=>item.accepted).length],['rejected_steps',results.filter(item=>!item.accepted).length],['final_history_hash',historyHash(state)],['log_sizes',logSizes]]);
 }
 export function validateScenarioBundle(manifest,cases){
  manifest=normalizeData(manifest,'INVALID_MANIFEST_DATA');cases=normalizeData(cases,'INVALID_CASES_DATA');
- if(manifest.schema_version!=='janus-stateful-scenario-manifest-v1'||cases.schema_version!=='janus-stateful-history-reference-cases-v1')throw new Error('Stateful scenario schema version mismatch');if(cases.manifest_ref!==manifest.manifest_id||manifest.cases_file!=='conformance/core-lite-v0.2/scenarios/history-reference.cases.json')throw new Error('Stateful manifest reference mismatch');if(serializeTrusted(manifest.logs)!==serializeTrusted(logNames)||serializeTrusted(manifest.operations)!==serializeTrusted(operationNames))throw new Error('Stateful operation profile mismatch');const ids=cases.scenarios.map(item=>item.scenario_id);if(new Set(ids).size!==ids.length||serializeTrusted(ids)!==serializeTrusted(manifest.scenario_ids)||cases.scenario_count!==ids.length)throw new Error('Stateful manifest/cases reciprocity mismatch');for(const scenario of cases.scenarios){if(!Array.isArray(scenario.requirement_ids)||new Set(scenario.requirement_ids).size!==scenario.requirement_ids.length)throw new Error(`Scenario requirement attribution invalid ${scenario.scenario_id}`);if(scenario.foundation_profile&&!['E_MINUS_OMISSION_V1','E_MINUS_RESOLUTION_V1','D091_CANONICAL_SOURCE_V1'].includes(scenario.foundation_profile))throw new Error(`Unknown foundation profile ${scenario.scenario_id}`);}return cases.scenarios.map(scenario=>runScenario(scenario,ownValue(cases,'omission_foundation_preconditions',Object.create(null)),ownValue(cases,'omission_foundation_event',Object.create(null))));
+ if(manifest.schema_version!=='janus-stateful-scenario-manifest-v1'||cases.schema_version!=='janus-stateful-history-reference-cases-v1')throw new Error('Stateful scenario schema version mismatch');if(cases.manifest_ref!==manifest.manifest_id||manifest.cases_file!=='conformance/core-lite-v0.2/scenarios/history-reference.cases.json')throw new Error('Stateful manifest reference mismatch');if(serializeTrusted(manifest.logs)!==serializeTrusted(logNames)||serializeTrusted(manifest.operations)!==serializeTrusted(operationNames))throw new Error('Stateful operation profile mismatch');const ids=cases.scenarios.map(item=>item.scenario_id);if(new Set(ids).size!==ids.length||serializeTrusted(ids)!==serializeTrusted(manifest.scenario_ids)||cases.scenario_count!==ids.length)throw new Error('Stateful manifest/cases reciprocity mismatch');for(const scenario of cases.scenarios){if(!Array.isArray(scenario.requirement_ids)||new Set(scenario.requirement_ids).size!==scenario.requirement_ids.length)throw new Error(`Scenario requirement attribution invalid ${scenario.scenario_id}`);if(scenario.foundation_profile&&!['E_MINUS_OMISSION_V1','E_MINUS_RESOLUTION_V1','D091_CANONICAL_SOURCE_V1','AUDIT_WRITER_AUTHORITY_V1'].includes(scenario.foundation_profile))throw new Error(`Unknown foundation profile ${scenario.scenario_id}`);}return cases.scenarios.map(scenario=>runScenario(scenario,ownValue(cases,'omission_foundation_preconditions',Object.create(null)),ownValue(cases,'omission_foundation_event',Object.create(null))));
 }

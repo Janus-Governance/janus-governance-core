@@ -9,10 +9,10 @@ import {
 } from './contract.mjs';
 
 const UTF8=new TextDecoder('utf-8',{fatal:true});
-const SOURCE_IDENTITY_SHA256='87ccc56bc4c9a5e7e6ba4dbf3e9d890fab1ae60145df3fa15d2d1dae7baf9f61';
-const PARTITION_SHA256='f45517227f423939844447420b41f5d6306e84a4e56fedcf8bbb68ae9e718d64';
-const EVIDENCE_SHA256='3b71b9b567a68dbcfa0c5716783044df60c4aa4517c5b006530adcf1e7e9dc19';
-const SNAPSHOT_SHA256={CATALOG:'01f6bec494bc6b4822db7cd360b46963c9bac6cb6a7a8d6affb7ad35fba2f57a',MATRIX:'72ffa5cdf04ea443b411c2155ed466ab72f02c6db0d431d01bc3857708ecf80c',PROFILE:'221f78c6cfdac93a228c80f77d4ec482f9c1f4032c4a646f51d229247614d435',SCENARIO_MANIFEST:'27f77c88cf8c17875751ff176f91bef7f90e3e2cdd53584f74fa23dacc8ebbb3'};
+const SOURCE_IDENTITY_SHA256='ce0bde92278bb74a54637fa0453a12d9171f491c74c076057f17f2686f0b01ee';
+const PARTITION_SHA256='395547154d092052b3692c2b67f197b02fd7042f9abe1659363050abe81ac5ee';
+const EVIDENCE_SHA256='c7f619b60523d948c7559184a789d74e161490ea1c8adcd147124bf5ee79ea87';
+const SNAPSHOT_SHA256={CATALOG:'0243e0b37faa6b2e47ecacff4d21c9538592e2243d731dfba31995d59531abde',MATRIX:'f74abbd55e55e23666bf7f9f15f272b637fd5c8a972e8679541329b00025907c',PROFILE:'027e7bd3b606a367ececa32cc58557b8bb3bcb88d339137bfe4501415c3bce3d',SCENARIO_MANIFEST:'d4acf7b77b7853df57e6bf3c72cce14648b473b7e0f162766c21a1883ba7fa34'};
 const REF_FIELDS=['negative_fixture_refs','positive_fixture_refs','schema_refs','stateful_negative_scenario_refs','stateful_positive_scenario_refs','stateful_test_refs','test_refs'];
 const PARTITION_NAMES=['CONSTITUTIVE_COMPLETE','FRAMEWORK_PROFILE_REQUIRED','HUMAN_AND_FRAMEWORK_PENDING','HUMAN_REVIEW_PENDING','NON_GATING_CAPABILITY','TECHNICAL_AND_HUMAN_REVIEW_PENDING','TECHNICAL_NONCONSTITUTIVE_PROJECTION','TECHNICAL_NOT_IMPLEMENTED'];
 const DOCUMENTS=new WeakSet();
@@ -75,11 +75,11 @@ function validateContractBindings(catalog){
  for(const[marker,ids]of expected)if(!same(coverageIds(catalog,marker),[...ids].sort(byteCompare)))fail('CONTRACT_COVERAGE_BINDING');
 }
 function validateProfile(profile){
- if(profile.profile_id!=='JN-CORE-LITE-0_2-GATE_2-BASELINE-001'||profile.inventory?.atomic_requirements_total!==156||profile.inventory?.non_gating_capabilities!==2||profile.gate_state?.gate!==2||profile.gate_state?.lifecycle!=='IN_PROGRESS'||profile.gate_state?.technical_verdict!=='NOT_EVALUATED'||profile.schema_foundation?.structurally_complete_requirements!==21||profile.schema_foundation?.projection_covered_requirements!==10||profile.schema_foundation?.conformance_claimed!==false||profile.stateful_history_reference_foundation?.statefully_complete_requirements!==54||profile.stateful_history_reference_foundation?.projection_covered_requirements!==5||profile.stateful_history_reference_foundation?.conformance_claimed!==false)fail('PROFILE_BINDING');
+ if(profile.profile_id!=='JN-CORE-LITE-0_2-GATE_2-BASELINE-001'||profile.inventory?.atomic_requirements_total!==156||profile.inventory?.non_gating_capabilities!==2||profile.gate_state?.gate!==2||profile.gate_state?.lifecycle!=='IN_PROGRESS'||profile.gate_state?.technical_verdict!=='NOT_EVALUATED'||profile.schema_foundation?.structurally_complete_requirements!==21||profile.schema_foundation?.projection_covered_requirements!==10||profile.schema_foundation?.conformance_claimed!==false||profile.stateful_history_reference_foundation?.statefully_complete_requirements!==56||profile.stateful_history_reference_foundation?.projection_covered_requirements!==3||profile.stateful_history_reference_foundation?.conformance_claimed!==false)fail('PROFILE_BINDING');
 }
 function validateManifest(manifest){
  if(manifest.schema_version!=='janus-stateful-scenario-manifest-v1'||manifest.manifest_id!=='JN-CORE-LITE-0_2-STATEFUL-HISTORY-REFERENCE-001')fail('SCENARIO_MANIFEST_IDENTITY');
- uniqueStrings(manifest.scenario_ids,'SCENARIO_IDS');if(manifest.scenario_ids.length!==66)fail('SCENARIO_COUNT');
+ uniqueStrings(manifest.scenario_ids,'SCENARIO_IDS');if(manifest.scenario_ids.length!==68)fail('SCENARIO_COUNT');
 }
 function evidenceFor(item){
  const refs=Object.fromEntries(REF_FIELDS.map(field=>[field,[...item[field]].sort(byteCompare)]));
@@ -100,7 +100,7 @@ export function deriveGate2Controller(requirementsBytes,matrixBytes,profileBytes
  if(sha256(Buffer.from(stableJson(partitions),'utf8'))!==PARTITION_SHA256)fail('PARTITION_IDENTITY');if(sha256(Buffer.from(stableJson(evidence),'utf8'))!==EVIDENCE_SHA256)fail('EVIDENCE_IDENTITY');
  const total=catalog.requirements.length,nonGating=partitions.NON_GATING_CAPABILITY.length,complete=partitions.CONSTITUTIVE_COMPLETE.length,schemaProjections=coverageIds(catalog,'PROJECTION_COVERED').length,statefulProjections=coverageIds(catalog,'STATEFUL_PROJECTION_COVERED').length,mandatory=total-nonGating;
  const counts={complete,human_and_framework_pending:partitions.HUMAN_AND_FRAMEWORK_PENDING.length,human_review_pending:partitions.HUMAN_REVIEW_PENDING.length,mandatory,mandatory_incomplete:mandatory-complete,non_gating:nonGating,not_implemented:total-complete-schemaProjections-statefulProjections,schema_projections:schemaProjections,stateful_complete:coverageIds(catalog,'STATEFUL_SCENARIO_COVERED').length,stateful_projections:statefulProjections,structural_complete:coverageIds(catalog,'STRUCTURAL_SCHEMA_COVERED').length,technical_and_human_pending:partitions.TECHNICAL_AND_HUMAN_REVIEW_PENDING.length,technical_blockers:partitions.TECHNICAL_NOT_IMPLEMENTED.length+partitions.TECHNICAL_NONCONSTITUTIVE_PROJECTION.length,technical_not_implemented:partitions.TECHNICAL_NOT_IMPLEMENTED.length,technical_projections:partitions.TECHNICAL_NONCONSTITUTIVE_PROJECTION.length,total};
- if(!same(counts,{complete:75,human_and_framework_pending:5,human_review_pending:22,mandatory:154,mandatory_incomplete:79,non_gating:2,not_implemented:66,schema_projections:10,stateful_complete:54,stateful_projections:5,structural_complete:21,technical_and_human_pending:1,technical_blockers:51,technical_not_implemented:36,technical_projections:15,total:156}))fail('DERIVED_COUNTS');
+ if(!same(counts,{complete:77,human_and_framework_pending:5,human_review_pending:22,mandatory:154,mandatory_incomplete:77,non_gating:2,not_implemented:66,schema_projections:10,stateful_complete:56,stateful_projections:3,structural_complete:21,technical_and_human_pending:1,technical_blockers:49,technical_not_implemented:36,technical_projections:13,total:156}))fail('DERIVED_COUNTS');
  const model={assessment:'CORE_V0_2_TECHNICALLY_INCOMPLETE',claim_ceiling:'DERIVED_READ_ONLY_OBSERVER_PASS_NOT_CONFORMANCE',counts,diagnostics:[{code:'CORE_LITE_README_HISTORICAL_COUNTS_NOT_INPUT',controller_diagnostic_severity:'P2'}],evidence,observations:{ci:'NOT_OBSERVED',labs:'NOT_OBSERVED',ledger:'NOT_OBSERVED'},partitions,residual:[...partitions.TECHNICAL_NOT_IMPLEMENTED,...partitions.TECHNICAL_NONCONSTITUTIVE_PROJECTION].sort(byteCompare),schema_version:'janus-gate-2-controller-model-v1',source_identity_sha256:sourceIdentity,state:{conformance_claimed:false,execution_authorization_status:'NOT_OBSERVED',gate_2_closed:false,gate_2_status:'IN_PROGRESS',head_decision_status:'NOT_OBSERVED',technical_verdict:'NOT_EVALUATED'}};
  const document=deepFreeze({model,model_sha256:sha256(Buffer.from(stableJson(model),'utf8')),schema_version:'janus-gate-2-controller-output-v1'});DOCUMENTS.add(document);return document;
 }
