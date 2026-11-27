@@ -1,7 +1,7 @@
 {
   "schema_version": "janus-stateful-history-reference-cases-v1",
   "manifest_ref": "JN-CORE-LITE-0_2-STATEFUL-HISTORY-REFERENCE-001",
-  "scenario_count": 68,
+  "scenario_count": 71,
   "omission_foundation_preconditions": {
     "authorized_audit_writer_refs": ["writer-tech-1"],
     "reference_aliases": [],
@@ -2465,6 +2465,45 @@
       "steps": [
         {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "AUDIT_WRITER_BYPASS", "history_delta": 0, "before_equals_after": true}},
         {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "fixture_writer_ref": "writer-tech-1", "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "compaction-preserves-canonical-identity",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L003-A04"],
+      "foundation_profile": "CANONICAL_LOG_COMPACTION_V1",
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "first", "payload": {"material": "material-one"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "second", "payload": {"material": "material-two"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG", "mutation": "RENAME_IDENTITY"}, "expected": {"accepted": false, "code": "COMPACTION_IDENTITY_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_RESTORED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_OBJECT_REFS", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "first"}]}, "expected": {"accepted": true, "code": "REFERENCES_RESOLVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "first", "payload": {"material": "replacement"}}}, "expected": {"accepted": false, "code": "IDENTITY_ALREADY_USED_IN_LOG", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "compaction-preserves-ordered-history",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D017"],
+      "foundation_profile": "CANONICAL_LOG_COMPACTION_V1",
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "first", "payload": {"material": "material-one"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "second", "payload": {"material": "material-two"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG", "mutation": "REVERSE_ORDER"}, "expected": {"accepted": false, "code": "COMPACTION_HISTORY_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_RESTORED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "third", "payload": {"material": "material-three"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "verify-compact-history-against-captured-anchor",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D018"],
+      "foundation_profile": "CANONICAL_LOG_COMPACTION_V1",
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "first", "payload": {"material": "material-one"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "second", "payload": {"material": "material-two"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"compaction_fixture": "REVIEW", "log": "MANAGEMENT_LOG", "mutation": "ALTER_PAYLOAD"}, "expected": {"accepted": false, "code": "COMPACTION_REVIEW_ANCHOR_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"compaction_fixture": "REVIEW", "log": "MANAGEMENT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_REVIEW_VERIFIED", "history_delta": 0, "before_equals_after": true}}
       ]
     }
   ]

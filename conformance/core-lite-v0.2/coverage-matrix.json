@@ -21,9 +21,9 @@
   ],
   "finding_counts": {
     "MISSING_SCHEMA": 27,
-    "MISSING_POSITIVE_FIXTURE": 50,
-    "MISSING_NEGATIVE_FIXTURE": 50,
-    "MISSING_TEST": 77,
+    "MISSING_POSITIVE_FIXTURE": 47,
+    "MISSING_NEGATIVE_FIXTURE": 47,
+    "MISSING_TEST": 74,
     "HUMAN_REVIEW_REQUIRED": 27,
     "FRAMEWORK_PROFILE_REQUIRED": 5,
     "NON_GATING_CAPABILITY": 2
@@ -31,9 +31,9 @@
   "coverage_marker_counts": {
     "STRUCTURAL_SCHEMA_COVERED": 21,
     "PROJECTION_COVERED": 10,
-    "STATEFUL_SCENARIO_COVERED": 56,
+    "STATEFUL_SCENARIO_COVERED": 59,
     "STATEFUL_PROJECTION_COVERED": 3,
-    "REQUIREMENT_COMPLETE": 77
+    "REQUIREMENT_COMPLETE": 80
   },
   "entries": [
     {
@@ -270,24 +270,20 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#L003-A04-identity-under-compaction"],
+      "stateful_positive_scenario_refs": ["compaction-preserves-canonical-identity"],
+      "stateful_negative_scenario_refs": ["compaction-preserves-canonical-identity"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#L003-A04-identity-under-compaction"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-L004-A01",
@@ -1722,24 +1718,20 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D017-equivalent-append-only-compaction"],
+      "stateful_positive_scenario_refs": ["compaction-preserves-ordered-history"],
+      "stateful_negative_scenario_refs": ["compaction-preserves-ordered-history"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D017-equivalent-append-only-compaction"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D018",
@@ -1747,24 +1739,20 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D018-independent-compaction-review"],
+      "stateful_positive_scenario_refs": ["verify-compact-history-against-captured-anchor"],
+      "stateful_negative_scenario_refs": ["verify-compact-history-against-captured-anchor"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D018-independent-compaction-review"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D019",

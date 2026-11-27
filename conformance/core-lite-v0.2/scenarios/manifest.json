@@ -87,6 +87,9 @@
     "prevent-supersession-by-later-satisfying-action",
     "reject-due-source-incomplete-at-cutoff",
     "enforce-authorized-audit-writer-route",
-    "reject-audit-writer-direct-bypass"
+    "reject-audit-writer-direct-bypass",
+    "compaction-preserves-canonical-identity",
+    "compaction-preserves-ordered-history",
+    "verify-compact-history-against-captured-anchor"
   ]
 }
