@@ -31,17 +31,22 @@ function epochForPaths(paths){return samePaths(paths,D084_STRUCTURAL_CONTENT_PAT
 function envelope(paths=CI_MAINTENANCE_PATHS,contentEpoch=epochForPaths(paths)){const ordered=[...paths].sort((a,b)=>Buffer.from(a).compare(Buffer.from(b))),raw=Buffer.concat(ordered.flatMap(value=>[Buffer.from(value),Buffer.from([0])]));return{schema_version:'janus-ci-change-envelope-v3',content_epoch:contentEpoch,profile:classifyChangedPaths(paths),parent:'a'.repeat(40),commit:'b'.repeat(40),changed_path_count:ordered.length,changed_paths_sha256:sha256(raw),changed_paths:ordered};}
 const sortObject=value=>Array.isArray(value)?value.map(sortObject):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,sortObject(value[key])])):value;
 const stableObject=value=>JSON.stringify(sortObject(value),null,2)+'\n';
-function controllerDocument(epoch='GATE_2_CONTROLLER'){const catalog=JSON.parse(fs.readFileSync(path.join(projectRoot,'conformance/core-lite-v0.2/requirements.json'),'utf8')),partitionNames=['CONSTITUTIVE_COMPLETE','FRAMEWORK_PROFILE_REQUIRED','HUMAN_AND_FRAMEWORK_PENDING','HUMAN_REVIEW_PENDING','NON_GATING_CAPABILITY','TECHNICAL_AND_HUMAN_REVIEW_PENDING','TECHNICAL_NONCONSTITUTIVE_PROJECTION','TECHNICAL_NOT_IMPLEMENTED'],partitions=Object.fromEntries(partitionNames.map(name=>[name,[]])),classify=item=>{const classes=new Set(item.verification_classes),markers=new Set(item.coverage_markers);if(classes.has('NON_GATING_CAPABILITY'))return'NON_GATING_CAPABILITY';if(markers.has('REQUIREMENT_COMPLETE'))return'CONSTITUTIVE_COMPLETE';if(classes.has('HUMAN_REVIEW')&&classes.has('FRAMEWORK_PROFILE_REQUIRED'))return'HUMAN_AND_FRAMEWORK_PENDING';if(classes.has('HUMAN_REVIEW')&&(classes.has('SCHEMA')||classes.has('STATEFUL')))return'TECHNICAL_AND_HUMAN_REVIEW_PENDING';if(classes.has('HUMAN_REVIEW'))return'HUMAN_REVIEW_PENDING';if(classes.has('FRAMEWORK_PROFILE_REQUIRED'))return'FRAMEWORK_PROFILE_REQUIRED';if(markers.has('PROJECTION_COVERED')||markers.has('STATEFUL_PROJECTION_COVERED'))return'TECHNICAL_NONCONSTITUTIVE_PROJECTION';return'TECHNICAL_NOT_IMPLEMENTED';};const prospective=epoch==='D084_STRUCTURAL';
- if(prospective){
-  const requirement=catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D084');
-  Object.assign(requirement,{
-   coverage_markers:['STRUCTURAL_SCHEMA_COVERED','REQUIREMENT_COMPLETE'],
-   schema_refs:['https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json'],
-   positive_fixture_refs:['omission-detected-valid-minimal'],
-   negative_fixture_refs:['omission-detected-occurred-at-forbidden'],
-   test_refs:['tools/core-conformance/test/schema-foundation.test.mjs#D084-only-own-time'],
-  });
- }
+const readControllerCatalog=()=>JSON.parse(fs.readFileSync(path.join(projectRoot,'conformance/core-lite-v0.2/requirements.json'),'utf8'));
+const d084RequirementId='JN-CORE-0_2-REQ-D084';
+const d084Refs={
+ schema_refs:['https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json'],
+ positive_fixture_refs:['omission-detected-valid-minimal'],
+ negative_fixture_refs:['omission-detected-occurred-at-forbidden'],
+ test_refs:['tools/core-conformance/test/schema-foundation.test.mjs#D084-only-own-time'],
+};
+function setD084ControllerEpoch(catalog,prospective){
+ const requirement=catalog.requirements.find(item=>item.requirement_id===d084RequirementId);
+ assert.ok(requirement,'D084 fixture requirement missing');
+ requirement.coverage_markers=prospective?['STRUCTURAL_SCHEMA_COVERED','REQUIREMENT_COMPLETE']:[];
+ for(const [field,refs] of Object.entries(d084Refs))requirement[field]=prospective?[...refs]:[];
+}
+function controllerDocument(epoch='GATE_2_CONTROLLER',activeCatalog=readControllerCatalog()){const catalog=structuredClone(activeCatalog),partitionNames=['CONSTITUTIVE_COMPLETE','FRAMEWORK_PROFILE_REQUIRED','HUMAN_AND_FRAMEWORK_PENDING','HUMAN_REVIEW_PENDING','NON_GATING_CAPABILITY','TECHNICAL_AND_HUMAN_REVIEW_PENDING','TECHNICAL_NONCONSTITUTIVE_PROJECTION','TECHNICAL_NOT_IMPLEMENTED'],partitions=Object.fromEntries(partitionNames.map(name=>[name,[]])),classify=item=>{const classes=new Set(item.verification_classes),markers=new Set(item.coverage_markers);if(classes.has('NON_GATING_CAPABILITY'))return'NON_GATING_CAPABILITY';if(markers.has('REQUIREMENT_COMPLETE'))return'CONSTITUTIVE_COMPLETE';if(classes.has('HUMAN_REVIEW')&&classes.has('FRAMEWORK_PROFILE_REQUIRED'))return'HUMAN_AND_FRAMEWORK_PENDING';if(classes.has('HUMAN_REVIEW')&&(classes.has('SCHEMA')||classes.has('STATEFUL')))return'TECHNICAL_AND_HUMAN_REVIEW_PENDING';if(classes.has('HUMAN_REVIEW'))return'HUMAN_REVIEW_PENDING';if(classes.has('FRAMEWORK_PROFILE_REQUIRED'))return'FRAMEWORK_PROFILE_REQUIRED';if(markers.has('PROJECTION_COVERED')||markers.has('STATEFUL_PROJECTION_COVERED'))return'TECHNICAL_NONCONSTITUTIVE_PROJECTION';return'TECHNICAL_NOT_IMPLEMENTED';};const prospective=epoch==='D084_STRUCTURAL';
+ setD084ControllerEpoch(catalog,prospective);
  for(const item of catalog.requirements)partitions[classify(item)].push(item.requirement_id);for(const ids of Object.values(partitions))ids.sort();const byId=new Map(catalog.requirements.map(item=>[item.requirement_id,item])),refFields=['negative_fixture_refs','positive_fixture_refs','schema_refs','stateful_negative_scenario_refs','stateful_positive_scenario_refs','stateful_test_refs','test_refs'],evidence=partitions.CONSTITUTIVE_COMPLETE.map(requirement_id=>{const item=byId.get(requirement_id),refs=Object.fromEntries(refFields.map(field=>[field,[...item[field]].sort()]));return{kind:item.coverage_markers.includes('STRUCTURAL_SCHEMA_COVERED')?'SCHEMA':'STATEFUL',refs,requirement_id,resolved:true};}),model={schema_version:'janus-gate-2-controller-model-v1',source_identity_sha256:prospective?'cf69e8ecdd294407b862dd22052255157bb03e9e5b66398d85cf6ed9dfcda82c':'a937a3e39ead4f6c55dd0b738239ae25ef700470ce7399f127f04ac3e406d593',assessment:'CORE_V0_2_TECHNICALLY_INCOMPLETE',claim_ceiling:'DERIVED_READ_ONLY_OBSERVER_PASS_NOT_CONFORMANCE',counts:{complete:prospective?73:72,human_and_framework_pending:5,human_review_pending:22,mandatory:154,mandatory_incomplete:prospective?81:82,non_gating:2,not_implemented:prospective?67:68,schema_projections:10,stateful_complete:52,stateful_projections:6,structural_complete:prospective?21:20,technical_and_human_pending:1,technical_blockers:prospective?53:54,technical_not_implemented:prospective?37:38,technical_projections:16,total:156},diagnostics:[{code:'CORE_LITE_README_HISTORICAL_COUNTS_NOT_INPUT',controller_diagnostic_severity:'P2'}],evidence,observations:{ci:'NOT_OBSERVED',labs:'NOT_OBSERVED',ledger:'NOT_OBSERVED'},partitions,residual:[...partitions.TECHNICAL_NOT_IMPLEMENTED,...partitions.TECHNICAL_NONCONSTITUTIVE_PROJECTION].sort(),state:{gate_2_status:'IN_PROGRESS',technical_verdict:'NOT_EVALUATED',head_decision_status:'NOT_OBSERVED',execution_authorization_status:'NOT_OBSERVED',conformance_claimed:false,gate_2_closed:false}};return{schema_version:'janus-gate-2-controller-output-v1',model_sha256:sha256(Buffer.from(stableObject(model))),model};}
 function controllerMarkdown(document=controllerDocument()){return`# Gate 2 technical controller\n\nModel SHA-256: ${document.model_sha256}\nAssessment: CORE_V0_2_TECHNICALLY_INCOMPLETE\nTechnical blockers: ${document.model.counts.technical_blockers}\nMandatory incomplete: ${document.model.counts.mandatory_incomplete}\nGate 2: IN_PROGRESS\nTechnical verdict: NOT_EVALUATED\nHead decision: NOT_OBSERVED\nExecution authorization: NOT_OBSERVED\nConformance claimed: false\nGate 2 closed: false\n`;}
 function controllerJsonSummary(document){
@@ -58,6 +63,28 @@ function d084Replicas(root){
  evidence(rightRoot,'replica-2',D084_STRUCTURAL_CONTENT_PATHS);
  return {leftRoot,rightRoot,leftDigest:'1'.repeat(64),rightDigest:'2'.repeat(64)};
 }
+
+test('controller fixtures remain bound to their epoch when the active catalog promotes D084',()=>withTemp(root=>{
+ const historical=readControllerCatalog(),promoted=structuredClone(historical);
+ setD084ControllerEpoch(historical,false);
+ setD084ControllerEpoch(promoted,true);
+ const json=epoch=>[historical,promoted].map(catalog=>Buffer.from(stableObject(controllerDocument(epoch,catalog))));
+ const [before,after]=json('GATE_2_CONTROLLER');
+ assert.deepEqual(before,after);
+ assert.equal(validateControllerJson(after).technical_blockers,54);
+ const [prospectiveBefore,prospectiveAfter]=json('D084_STRUCTURAL');
+ assert.deepEqual(prospectiveBefore,prospectiveAfter);
+ const replicas=d084Replicas(root),result=compareReplicaEvidence(replicas);
+ assert.equal(result.deterministic_outputs['gate-2-controller-json'],sha256(prospectiveAfter));
+ assert.equal(result.normalized_results['gate-2-controller-json'].model_sha256,JSON.parse(prospectiveAfter).model_sha256);
+}));
+
+test('preflight rejects exact D084 paths on the historical catalog',()=>withTemp(root=>{
+ const wrong=envelopeRepo(path.join(root,'wrong'),D084_STRUCTURAL_CONTENT_PATHS,{beforeEpoch:'D077_SINGLETON',afterEpoch:'D077_SINGLETON'});
+ errorCode(()=>inspectChangeEnvelope(wrong.args),'CONTENT_EPOCH_PROFILE_MISMATCH');
+ const right=envelopeRepo(path.join(root,'right'),D084_STRUCTURAL_CONTENT_PATHS,{beforeEpoch:'D077_SINGLETON'});
+ assert.equal(inspectChangeEnvelope(right.args).content_epoch,'D084_STRUCTURAL');
+}));
 
 test('D084 comparator accepts two complete prospective replicas',()=>withTemp(root=>{
  const replicas=d084Replicas(root),result=compareReplicaEvidence(replicas);

@@ -128,6 +128,8 @@ jobs:
           workflow_sha="$(sha256sum .github/workflows/gate-2-evidence.yml | cut -d ' ' -f 1)"
           runner_sha="$(sha256sum tools/core-conformance/ci-gate2-evidence.mjs | cut -d ' ' -f 1)"
           test_sha="$(sha256sum tools/core-conformance/test/ci-gate2-evidence.test.mjs | cut -d ' ' -f 1)"
+          node --test --test-reporter=tap tools/core-conformance/test/ci-gate2-evidence.test.mjs
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
           integration_module_sha="$(sha256sum tools/core-conformance/lib/e-minus-schema-binding-integration.mjs | cut -d ' ' -f 1)"
           integration_test_sha="$(sha256sum tools/core-conformance/test/e-minus-schema-binding-integration.test.mjs | cut -d ' ' -f 1)"
           stateful_module_sha="$(sha256sum tools/core-conformance/lib/stateful-validator.mjs | cut -d ' ' -f 1)"
