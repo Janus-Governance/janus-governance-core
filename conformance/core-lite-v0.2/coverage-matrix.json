@@ -21,9 +21,9 @@
   ],
   "finding_counts": {
     "MISSING_SCHEMA": 27,
-    "MISSING_POSITIVE_FIXTURE": 44,
-    "MISSING_NEGATIVE_FIXTURE": 44,
-    "MISSING_TEST": 71,
+    "MISSING_POSITIVE_FIXTURE": 41,
+    "MISSING_NEGATIVE_FIXTURE": 41,
+    "MISSING_TEST": 68,
     "HUMAN_REVIEW_REQUIRED": 27,
     "FRAMEWORK_PROFILE_REQUIRED": 5,
     "NON_GATING_CAPABILITY": 2
@@ -31,9 +31,9 @@
   "coverage_marker_counts": {
     "STRUCTURAL_SCHEMA_COVERED": 21,
     "PROJECTION_COVERED": 10,
-    "STATEFUL_SCENARIO_COVERED": 62,
-    "STATEFUL_PROJECTION_COVERED": 3,
-    "REQUIREMENT_COMPLETE": 83
+    "STATEFUL_SCENARIO_COVERED": 65,
+    "STATEFUL_PROJECTION_COVERED": 0,
+    "REQUIREMENT_COMPLETE": 86
   },
   "entries": [
     {
@@ -1938,34 +1938,20 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "STATEFUL_TECHNICAL_PROJECTION",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "STATEFUL_PROJECTION_COVERED",
-      "coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ],
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "stateful_positive_scenario_refs": [
-        "accept-fully-qualified-omission"
-      ],
-      "stateful_negative_scenario_refs": [
-        "recognize-expectation-satisfied"
-      ],
-      "stateful_test_refs": [
-        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
-      ],
-      "stateful_coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ]
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D025-canonical-absence-evidence"],
+      "stateful_positive_scenario_refs": ["derive-e-minus-from-canonical-absence"],
+      "stateful_negative_scenario_refs": ["derive-e-minus-from-canonical-absence"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D025-canonical-absence-evidence"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D026",
@@ -3613,34 +3599,20 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "STATEFUL_TECHNICAL_PROJECTION",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "STATEFUL_PROJECTION_COVERED",
-      "coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ],
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "stateful_positive_scenario_refs": [
-        "accept-fully-qualified-omission"
-      ],
-      "stateful_negative_scenario_refs": [
-        "reject-schema-context-missing-or-inapplicable"
-      ],
-      "stateful_test_refs": [
-        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
-      ],
-      "stateful_coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ]
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D076-canonical-schema-interpretation"],
+      "stateful_positive_scenario_refs": ["interpret-considered-records-from-schema-log"],
+      "stateful_negative_scenario_refs": ["interpret-considered-records-from-schema-log"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D076-canonical-schema-interpretation"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D077",
@@ -3716,34 +3688,20 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "STATEFUL_TECHNICAL_PROJECTION",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "STATEFUL_PROJECTION_COVERED",
-      "coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ],
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "stateful_positive_scenario_refs": [
-        "accept-fully-qualified-omission"
-      ],
-      "stateful_negative_scenario_refs": [
-        "recognize-expectation-satisfied"
-      ],
-      "stateful_test_refs": [
-        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
-      ],
-      "stateful_coverage_markers": [
-        "STATEFUL_PROJECTION_COVERED"
-      ]
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D079-record-material-e-minus"],
+      "stateful_positive_scenario_refs": ["record-the-material-e-minus-instance"],
+      "stateful_negative_scenario_refs": ["record-the-material-e-minus-instance"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D079-record-material-e-minus"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D080",

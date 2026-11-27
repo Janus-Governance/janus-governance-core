@@ -93,6 +93,9 @@
     "verify-compact-history-against-captured-anchor",
     "derive-view-without-mutating-history",
     "record-only-emitted-canonical-reevaluation-event",
-    "reevaluation-changes-view-without-canonical-event"
+    "reevaluation-changes-view-without-canonical-event",
+    "derive-e-minus-from-canonical-absence",
+    "interpret-considered-records-from-schema-log",
+    "record-the-material-e-minus-instance"
   ]
 }
