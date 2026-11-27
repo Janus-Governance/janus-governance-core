@@ -96,6 +96,10 @@
     "reevaluation-changes-view-without-canonical-event",
     "derive-e-minus-from-canonical-absence",
     "interpret-considered-records-from-schema-log",
-    "record-the-material-e-minus-instance"
+    "record-the-material-e-minus-instance",
+    "record-only-qualified-canonical-omission",
+    "reflect-later-evidence-in-rebuilt-omission-view",
+    "support-only-the-e-minus-bound-claim",
+    "evaluate-evidence-through-bound-governance-flows"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "janus-stateful-history-reference-cases-v1",
   "manifest_ref": "JN-CORE-LITE-0_2-STATEFUL-HISTORY-REFERENCE-001",
-  "scenario_count": 77,
+  "scenario_count": 81,
   "omission_foundation_preconditions": {
     "authorized_audit_writer_refs": ["writer-tech-1"],
     "reference_aliases": [],
@@ -2587,6 +2587,63 @@
       "steps": [
         {"operation": {"canonical_omission_fixture": "RECORD", "foreign": true}, "expected": {"accepted": false, "code": "CANONICAL_OMISSION_EVIDENCE_UNBOUND", "history_delta": 0, "before_equals_after": true}},
         {"operation": {"canonical_omission_fixture": "RECORD"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "record-only-qualified-canonical-omission",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D080"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"provenance_document": "{\"expectation_ref\": \"expected-record-1\", \"expectation_version\": \"v1\", \"filters\": {\"record_kind\": \"expected-kind\"}, \"provenance_ref\": \"policy-source-1\", \"subject_ref\": \"subject-1\", \"version\": \"v1\"}", "records": [{"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}], "claims": [{"ref": "verified-omission-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 40}, {"ref": "wrong-scope-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 41}]},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "EXPECTATION"}, "expected": {"accepted": false, "code": "EXPECTATION_NOT_FOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "PRIOR"}, "expected": {"accepted": false, "code": "PRIOR_SNAPSHOT_REFERENCE_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "PROVENANCE"}, "expected": {"accepted": false, "code": "PROVENANCE_NOT_FOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "APPLICABILITY"}, "expected": {"accepted": false, "code": "EXPECTATION_NOT_APPLICABLE_AT_CUTOFF", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "DUE"}, "expected": {"accepted": false, "code": "EXPECTATION_NOT_DUE", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "PROCEDURE"}, "expected": {"accepted": false, "code": "PROCEDURE_NOT_FOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "WRONG_SCHEMA_LOG"}, "expected": {"accepted": false, "code": "CANONICAL_SCHEMA_CONTEXT_UNRESOLVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "INVALID_RECORD"}, "expected": {"accepted": false, "code": "CANONICAL_SCHEMA_RECORD_INVALID", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "PRESENT"}, "expected": {"accepted": false, "code": "MATCH_PRESENT", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "RECORD"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "reflect-later-evidence-in-rebuilt-omission-view",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D090"],
+      "foundation_profile": "DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission"}}, "expected": {"accepted": true, "code": "OMISSION_VIEW_OPEN", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "resolution-match-v1", "payload": {"subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-v2"}}, "expected": {"accepted": false, "code": "RESOLUTION_EXPECTATION_VERSION_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-v1"}}, "expected": {"accepted": true, "code": "OMISSION_VIEW_RESOLVED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "support-only-the-e-minus-bound-claim",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D100"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"records": [{"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}], "claims": [{"ref": "verified-omission-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 40}, {"ref": "wrong-scope-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 41}]},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_MINUS", "claim_ref": "wrong-scope-claim"}}, "expected": {"accepted": false, "code": "E_MINUS_CLAIM_NOT_SUPPORTED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_MINUS", "claim_ref": "verified-omission-claim"}}, "expected": {"accepted": true, "code": "E_MINUS_CLAIM_SUPPORTED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "evaluate-evidence-through-bound-governance-flows",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D102"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"records": [{"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}], "claims": [{"ref": "verified-omission-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 40}, {"ref": "wrong-scope-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 41}]},
+      "preconditions": {"e_plus_registry": {"artifacts": [{"system_of_record_ref": "governance-records-1", "artifact_ref": "claim-artifact-1", "version": "v1", "digest": "ca328aee73b28da81da6459459a3101f1b6c90325745ee6dc7d133e10dd79363", "content_base64": "Y2xhaW0tYXJ0aWZhY3QtYnl0ZXMtdjE=", "subject_refs": [{"subject_type": "CLAIM", "subject_ref": "claim-1"}]}], "governance_events": [{"event_ref": "governance-event-claim-1", "evidence_refs": [{"system_of_record_ref": "governance-records-1", "artifact_ref": "claim-artifact-1", "version": "v1", "digest": "ca328aee73b28da81da6459459a3101f1b6c90325745ee6dc7d133e10dd79363"}], "subject_refs": [{"subject_type": "CLAIM", "subject_ref": "claim-1"}]}]}},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_PLUS", "governance_event_ref": "governance-event-claim-1", "subject_ref": "unrecorded-claim"}}, "expected": {"accepted": false, "code": "E_PLUS_EVENT_SUBJECT_LINK_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_PLUS", "claim_ref": "verified-omission-claim"}}, "expected": {"accepted": false, "code": "GOVERNANCE_SUPPORT_ROUTE_INVALID", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_PLUS", "governance_event_ref": "governance-event-claim-1", "subject_ref": "claim-1"}}, "expected": {"accepted": true, "code": "E_PLUS_ARTIFACT_SUPPORT_VERIFIED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_MINUS", "claim_ref": "verified-omission-claim"}}, "expected": {"accepted": true, "code": "E_MINUS_CLAIM_SUPPORTED", "history_delta": 0, "before_equals_after": true}}
       ]
     }
   ]

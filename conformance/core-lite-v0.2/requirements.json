@@ -6665,18 +6665,14 @@
       "atomic_predicate": "record only an E− instance satisfying every §5 condition",
       "governed_object": "§5 qualification",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "OMISSION_DETECTED is not E− itself.",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D080-qualification-before-canonical-record"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_GOVERNANCE_EVIDENCE_FLOW"],
+      "ambiguity_notes": "Coverage is confined to the governed in-memory evidence path with the bound test-vector subjects and data.",
       "explicit_non_goals": [
         "equating event with evidence class"
       ],
@@ -6684,12 +6680,12 @@
         "STATEFUL"
       ],
       "constraint_family": "OMISSION_REQUIRES_FULL_E_MINUS_QUALIFICATION",
-      "coverage_markers": [],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": ["record-only-qualified-canonical-omission"],
+      "stateful_negative_scenario_refs": ["record-only-qualified-canonical-omission"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D080-qualification-before-canonical-record"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D081",
@@ -7167,29 +7163,25 @@
       "atomic_predicate": "reflect its effect only in the rebuilt view",
       "governed_object": "rebuilt view",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "none",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D090-later-evidence-only-in-view"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_GOVERNANCE_EVIDENCE_FLOW"],
+      "ambiguity_notes": "Coverage is confined to the governed in-memory evidence path with the bound test-vector subjects and data.",
       "explicit_non_goals": [],
       "verification_classes": [
         "STATEFUL"
       ],
       "constraint_family": "LATER_EVIDENCE_REBUILT_VIEW_EFFECT",
-      "coverage_markers": [],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": ["reflect-later-evidence-in-rebuilt-omission-view"],
+      "stateful_negative_scenario_refs": ["reflect-later-evidence-in-rebuilt-omission-view"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D090-later-evidence-only-in-view"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D091",
@@ -7623,18 +7615,14 @@
       "atomic_predicate": "be supported when E− verified omission exists",
       "governed_object": "E− support",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "The alternatives are evidence classes, not Boolean labels.",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D100-support-by-verified-omission"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_GOVERNANCE_EVIDENCE_FLOW"],
+      "ambiguity_notes": "Coverage is confined to the governed in-memory evidence path with the bound test-vector subjects and data.",
       "explicit_non_goals": [
         "treating E+/E− as exhaustive verdicts"
       ],
@@ -7642,12 +7630,12 @@
         "STATEFUL"
       ],
       "constraint_family": "TRUTH_CONDITION_E_MINUS",
-      "coverage_markers": [],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": ["support-only-the-e-minus-bound-claim"],
+      "stateful_negative_scenario_refs": ["support-only-the-e-minus-bound-claim"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D100-support-by-verified-omission"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D101",
@@ -7714,29 +7702,25 @@
       "atomic_predicate": "evaluate E+ and E− through governance evaluation flows",
       "governed_object": "governance flows",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
-      "dependencies_adapters": [],
-      "ambiguity_notes": "none",
+      "test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D102-governed-e-plus-and-e-minus"],
+      "coverage_status": [],
+      "dependencies_adapters": ["TEST_ONLY_GOVERNANCE_EVIDENCE_FLOW"],
+      "ambiguity_notes": "Coverage is confined to the governed in-memory evidence path with the bound test-vector subjects and data.",
       "explicit_non_goals": [],
       "verification_classes": [
         "STATEFUL"
       ],
       "constraint_family": "EVIDENCE_EVALUATION_THROUGH_GOVERNANCE_FLOWS",
-      "coverage_markers": [],
+      "coverage_markers": ["STATEFUL_SCENARIO_COVERED", "REQUIREMENT_COMPLETE"],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": ["evaluate-evidence-through-bound-governance-flows"],
+      "stateful_negative_scenario_refs": ["evaluate-evidence-through-bound-governance-flows"],
+      "stateful_test_refs": ["tools/core-conformance/test/stateful-history-reference.test.mjs#D102-governed-e-plus-and-e-minus"],
+      "stateful_coverage_markers": ["STATEFUL_SCENARIO_COVERED"]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D103",
