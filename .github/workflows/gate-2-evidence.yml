@@ -24,6 +24,7 @@ on:
       - tools/core-conformance/lib/e-plus-evaluator.mjs
       - tools/core-conformance/lib/log-compaction.mjs
       - tools/core-conformance/lib/reevaluation-view.mjs
+      - tools/core-conformance/lib/canonical-omission-evidence.mjs
       - tools/core-conformance/lib/stateful-validator.mjs
       - tools/core-conformance/test/baseline.test.mjs
       - tools/core-conformance/test/ci-gate2-evidence.test.mjs
