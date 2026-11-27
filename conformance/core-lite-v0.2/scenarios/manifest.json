@@ -83,6 +83,7 @@
     "enforce-human-decision-object-role-boundaries",
     "evaluate-e-plus-claim-support",
     "evaluate-e-plus-event-support",
-    "resolve-omission-by-later-same-version-evaluation"
+    "resolve-omission-by-later-same-version-evaluation",
+    "prevent-supersession-by-later-satisfying-action"
   ]
 }
