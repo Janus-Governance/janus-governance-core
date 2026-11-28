@@ -9,12 +9,14 @@ on:
       - .github/workflows/gate-2-evidence.yml
       - conformance/core-lite-v0.2/coverage-matrix.json
       - conformance/core-lite-v0.2/fixtures/manifest.json
+      - conformance/core-lite-v0.2/fixtures/deterministic-search-scope.cases.json
       - conformance/core-lite-v0.2/fixtures/omission-detected.cases.json
       - conformance/core-lite-v0.2/profile.json
       - conformance/core-lite-v0.2/requirements.json
       - conformance/core-lite-v0.2/scenarios/history-reference.cases.json
       - conformance/core-lite-v0.2/scenarios/manifest.json
       - conformance/core-lite-v0.2/schemas/manifest.json
+      - conformance/core-lite-v0.2/schemas/deterministic-search-scope.schema.json
       - conformance/core-lite-v0.2/schemas/omission-detected.schema.json
       - tools/core-conformance/ci-gate2-evidence.mjs
       - tools/core-conformance/gate-2-status.mjs
