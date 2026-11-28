@@ -66,6 +66,15 @@
       "algorithm": "sha256",
       "digest": "430cd279d3a0065302e6e1d7814928cf33f03e2c8e36433691a8439241f21f4c",
       "size_bytes": 928
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json",
+      "path": "schemas/versioned-e-minus-expectation.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "da4ed87870c6de83e22c2a54bbbbaa404d91b03521bfb14023a14cf90b585375",
+      "size_bytes": 1765
     }
   ]
 }

@@ -5976,25 +5976,25 @@
       "atomic_predicate": "declare provenance",
       "governed_object": "expectation provenance",
       "verification_class": "SCHEMA",
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
       ],
       "positive_fixture_refs": [
-        "expectation-valid-due-time-only"
+        "expectation-valid-due-time-only",
+        "versioned-e-minus-expectation-valid"
       ],
       "negative_fixture_refs": [
-        "expectation-missing-provenance"
+        "expectation-missing-provenance",
+        "versioned-e-minus-expectation-missing-provenance"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D066-versioned-expectation-provenance",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
       ],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -6003,7 +6003,8 @@
       ],
       "constraint_family": "DECLARATIVE_JN-CORE-0_2-REQ-D029",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
@@ -6031,25 +6032,25 @@
       "atomic_predicate": "declare temporal applicability",
       "governed_object": "expectation temporal applicability",
       "verification_class": "SCHEMA",
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
       ],
       "positive_fixture_refs": [
-        "expectation-valid-due-time-only"
+        "expectation-valid-due-time-only",
+        "versioned-e-minus-expectation-valid"
       ],
       "negative_fixture_refs": [
-        "expectation-missing-temporal-applicability"
+        "expectation-missing-temporal-applicability",
+        "versioned-e-minus-expectation-missing-applicability"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D067-versioned-expectation-applicability",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
       ],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -6058,7 +6059,8 @@
       ],
       "constraint_family": "DECLARATIVE_JN-CORE-0_2-REQ-D030",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
@@ -6086,27 +6088,27 @@
       "atomic_predicate": "declare a due trigger expressed as a time or condition",
       "governed_object": "due trigger",
       "verification_class": "SCHEMA",
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
       ],
       "positive_fixture_refs": [
         "expectation-valid-due-time-only",
         "expectation-valid-due-condition-only",
-        "expectation-valid-both-due-triggers"
+        "expectation-valid-both-due-triggers",
+        "versioned-e-minus-expectation-valid"
       ],
       "negative_fixture_refs": [
-        "expectation-missing-both-due-triggers"
+        "expectation-missing-both-due-triggers",
+        "versioned-e-minus-expectation-missing-due"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D068-versioned-expectation-due",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
       ],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -6115,7 +6117,8 @@
       ],
       "constraint_family": "E_MINUS_EXPECTATION_DUE_TRIGGER",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],

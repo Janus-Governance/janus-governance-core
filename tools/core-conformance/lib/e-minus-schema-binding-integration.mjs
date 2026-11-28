@@ -17,7 +17,8 @@ const expectedInventory=new Map([
  ['https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json','STRUCTURAL_PROFILE'],
  ['https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json','STRUCTURAL_PROFILE'],
  [profileDefsId,'STRUCTURAL_PROFILE'],
- [searchScopeId,'PROJECTION_ONLY']
+ [searchScopeId,'PROJECTION_ONLY'],
+ ['https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json','STRUCTURAL_PROFILE']
 ]);
 const mappingPolicy=new Map([['EXPECTATION',expectationId],['SEARCH_SCOPE',searchScopeId]]);
 const inputKeys=['profile_version','evaluation','applicability_contexts','projection_mappings'];

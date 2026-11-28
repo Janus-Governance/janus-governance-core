@@ -22,7 +22,8 @@ const governedPolicy=new Map([
  ['https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json',['schemas/human-decision.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json',['schemas/omission-detected.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/profile-defs.schema.json',['schemas/profile-defs.schema.json','STRUCTURAL_PROFILE']],
- ['https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json',['schemas/search-scope.schema.json','PROJECTION_ONLY']]
+ ['https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json',['schemas/search-scope.schema.json','PROJECTION_ONLY']],
+ ['https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json',['schemas/versioned-e-minus-expectation.schema.json','STRUCTURAL_PROFILE']]
 ]);
 const authoritativeDomain='CONFORMANCE_PROFILE_SCHEMA_BINDING';
 const testDomain='TEST_ONLY_NON_AUTHORITATIVE_SCHEMA_BINDING';

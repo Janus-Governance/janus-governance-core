@@ -7,9 +7,10 @@
     "fixtures/omission-detected.cases.json",
     "fixtures/expectation.cases.json",
     "fixtures/search-scope.cases.json",
-    "fixtures/deterministic-search-scope.cases.json"
+    "fixtures/deterministic-search-scope.cases.json",
+    "fixtures/versioned-e-minus-expectation.cases.json"
   ],
-  "case_count": 49,
+  "case_count": 53,
   "case_ids": [
     "audit-event-missing-event-id",
     "audit-event-missing-event-type",
@@ -59,6 +60,10 @@
     "search-scope-missing-sources",
     "search-scope-missing-subject",
     "search-scope-missing-window",
-    "search-scope-valid-complete"
+    "search-scope-valid-complete",
+    "versioned-e-minus-expectation-missing-applicability",
+    "versioned-e-minus-expectation-missing-due",
+    "versioned-e-minus-expectation-missing-provenance",
+    "versioned-e-minus-expectation-valid"
   ]
 }

@@ -20,20 +20,20 @@
     "REQUIREMENT_COMPLETE"
   ],
   "finding_counts": {
-    "MISSING_SCHEMA": 22,
-    "MISSING_POSITIVE_FIXTURE": 27,
-    "MISSING_NEGATIVE_FIXTURE": 27,
-    "MISSING_TEST": 54,
+    "MISSING_SCHEMA": 19,
+    "MISSING_POSITIVE_FIXTURE": 24,
+    "MISSING_NEGATIVE_FIXTURE": 24,
+    "MISSING_TEST": 51,
     "HUMAN_REVIEW_REQUIRED": 27,
     "FRAMEWORK_PROFILE_REQUIRED": 5,
     "NON_GATING_CAPABILITY": 2
   },
   "coverage_marker_counts": {
-    "STRUCTURAL_SCHEMA_COVERED": 26,
-    "PROJECTION_COVERED": 5,
+    "STRUCTURAL_SCHEMA_COVERED": 29,
+    "PROJECTION_COVERED": 2,
     "STATEFUL_SCENARIO_COVERED": 74,
     "STATEFUL_PROJECTION_COVERED": 0,
-    "REQUIREMENT_COMPLETE": 100
+    "REQUIREMENT_COMPLETE": 103
   },
   "entries": [
     {
@@ -3282,30 +3282,31 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "PROJECTION_COVERED",
+      "coverage_state": "REQUIREMENT_COMPLETE",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
       ],
       "positive_fixture_refs": [
-        "expectation-valid-due-time-only"
+        "expectation-valid-due-time-only",
+        "versioned-e-minus-expectation-valid"
       ],
       "negative_fixture_refs": [
-        "expectation-missing-provenance"
+        "expectation-missing-provenance",
+        "versioned-e-minus-expectation-missing-provenance"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D066-versioned-expectation-provenance",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
       ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3318,30 +3319,31 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "PROJECTION_COVERED",
+      "coverage_state": "REQUIREMENT_COMPLETE",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
       ],
       "positive_fixture_refs": [
-        "expectation-valid-due-time-only"
+        "expectation-valid-due-time-only",
+        "versioned-e-minus-expectation-valid"
       ],
       "negative_fixture_refs": [
-        "expectation-missing-temporal-applicability"
+        "expectation-missing-temporal-applicability",
+        "versioned-e-minus-expectation-missing-applicability"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D067-versioned-expectation-applicability",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
       ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3354,32 +3356,33 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "PROJECTION_COVERED",
+      "coverage_state": "REQUIREMENT_COMPLETE",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
       ],
       "positive_fixture_refs": [
         "expectation-valid-due-time-only",
         "expectation-valid-due-condition-only",
-        "expectation-valid-both-due-triggers"
+        "expectation-valid-both-due-triggers",
+        "versioned-e-minus-expectation-valid"
       ],
       "negative_fixture_refs": [
-        "expectation-missing-both-due-triggers"
+        "expectation-missing-both-due-triggers",
+        "versioned-e-minus-expectation-missing-due"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D068-versioned-expectation-due",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
       ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],

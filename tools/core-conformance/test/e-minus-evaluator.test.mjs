@@ -205,3 +205,79 @@ test('D073-deterministic-scope-cutoff',()=>{
  assert.equal(absent.observation.cutoffs[0].cutoff_ordinal,34);
  assert.equal(absent.observation.due_status,'DUE');
 });
+
+const expectationFixtures=JSON.parse(readFileSync(new URL(
+ '../../../conformance/core-lite-v0.2/fixtures/versioned-e-minus-expectation.cases.json',import.meta.url),'utf8')).cases;
+
+function declaredExpectation(label='valid'){
+ const input=baseInput();
+ const statement=structuredClone(expectationFixtures.find(
+  item=>item.case_id==='versioned-e-minus-expectation-'+label).instance);
+ if(label==='valid')assert.deepEqual(input.expectations[0],statement);
+ input.expectations[0]=statement;
+ const material={expectation_ref:'expected-record-1',expectation_version:'v1',policy:'Expect an inventory record in the management source'};
+ input.provenance_artifacts[0].digest=digestEvaluationData(material);
+ return input;
+}
+
+function assertExpectationFieldRequired(label,expected){
+ const input=declaredExpectation('missing-'+label);
+ const output=runBoundScope(input);
+ assert.deepEqual([output.status,output.code,output.candidate],['INDETERMINATE',expected,null]);
+ let executed=0;
+ const accessor={get hidden(){executed++;return true;}};
+ const proxy=new Proxy(declaredExpectation().expectations[0],{ownKeys(){executed++;return [];}});
+ for(const hostile of [accessor,proxy]){
+  assert.throws(()=>evaluateConstitutiveEMinus({...input,expectations:[hostile]}),/INVALID_E_MINUS_INPUT/);
+ }
+ assert.equal(executed,0);
+}
+
+function assertQualifiedExpectation(input){
+ const output=runBoundScope(input);
+ assert.deepEqual([output.status,output.observation.due_status,output.qualified_absence],['ABSENT','DUE',true]);
+ assert.equal(output.proof.component_digests.expectation,digestEvaluationData(input.expectations[0]));
+ assert.equal(replayConstitutiveEMinus(input,output.proof.replay_digest).matches,true);
+ return output;
+}
+
+test('D066-versioned-expectation-provenance',()=>{
+ assertExpectationFieldRequired('provenance','PROVENANCE_VERSION_MISMATCH');
+ const input=declaredExpectation();
+ const contrast={provenance_ref:input.provenance_artifacts[0].provenance_ref,version:'v2',
+  digest:digestEvaluationData({expectation_ref:'expected-record-1',expectation_version:'v2',policy:'Expect a reconciliation record'})};
+ input.provenance_artifacts.push(contrast);
+ const observed=assertQualifiedExpectation(input);
+ assert.equal(observed.proof.component_digests.provenance,digestEvaluationData(input.provenance_artifacts[0]));
+ const wrong=structuredClone(input);
+ wrong.provenance_artifacts.shift();
+ const output=runBoundScope(wrong);
+ assert.equal(output.status,'INDETERMINATE');
+ assert.equal(output.code,'PROVENANCE_VERSION_MISMATCH');
+ assert.equal(output.candidate,null);
+});
+
+test('D067-versioned-expectation-applicability',()=>{
+ assertExpectationFieldRequired('applicability','EXPECTATION_QUALIFICATION_INCOMPLETE');
+ const input=declaredExpectation(),observed=assertQualifiedExpectation(input);
+ assert.equal(observed.observation.cutoffs[0].cutoff_ordinal,40);
+ const excluded=structuredClone(input);
+ excluded.expectations[0].temporal_applicability.through_ordinal=39;
+ const output=runBoundScope(excluded);
+ assert.equal(output.status,'INDETERMINATE');
+ assert.equal(output.code,'EXPECTATION_NOT_APPLICABLE_AT_CUTOFF');
+ assert.equal(output.candidate,null);
+});
+
+test('D068-versioned-expectation-due',()=>{
+ assertExpectationFieldRequired('due','EXPECTATION_QUALIFICATION_INCOMPLETE');
+ const input=declaredExpectation(),observed=assertQualifiedExpectation(input);
+ assert.equal(observed.observation.cutoffs[0].source_ref,input.expectations[0].due.source_ref);
+ assert.equal(observed.observation.cutoffs[0].cutoff_ordinal,40);
+ const future=structuredClone(input);
+ future.expectations[0].due.ordinal=41;
+ const output=runBoundScope(future);
+ assert.equal(output.status,'NOT_DUE');
+ assert.equal(output.code,'EXPECTATION_NOT_DUE');
+ assert.equal(output.candidate,null);
+});
