@@ -1,7 +1,7 @@
 {
   "schema_version": "janus-stateful-history-reference-cases-v1",
   "manifest_ref": "JN-CORE-LITE-0_2-STATEFUL-HISTORY-REFERENCE-001",
-  "scenario_count": 89,
+  "scenario_count": 90,
   "omission_foundation_preconditions": {
     "authorized_audit_writer_refs": ["writer-tech-1"],
     "reference_aliases": [],
@@ -3164,6 +3164,272 @@
             "before_equals_after": false
           },
           "fixture_writer_ref": "synthetic-version-writer"
+        }
+      ]
+    },
+    {
+      "scenario_id": "guarded-storage-roundtrip-with-live-log-routes",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D010"
+      ],
+      "foundation_profile": "AUDIT_WRITER_AUTHORITY_V1",
+      "fixture_writer_refs": [
+        "synthetic-storage-writer"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "synthetic-storage-writer"
+        ]
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "stored-management-1",
+              "payload": {
+                "ordinal": 1,
+                "value": 8
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "stored-management-2",
+              "payload": {
+                "ordinal": 2,
+                "value": 11
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "stored-schema",
+              "payload": {
+                "version": "v1",
+                "definition": {
+                  "record_kind": "number"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "stored-decision-1",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "stored-decision-1",
+                "actor_ref": "synthetic-storage-actor",
+                "scope_ref": "synthetic-storage-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "stored-management-1"
+                  },
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "stored-schema"
+                  }
+                ],
+                "occurred_at": "2026-11-08T00:00:01Z",
+                "recorded_at": "2026-11-08T00:00:02Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          },
+          "fixture_writer_ref": "synthetic-storage-writer"
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "stored-decision-2",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "stored-decision-2",
+                "actor_ref": "synthetic-storage-actor",
+                "scope_ref": "synthetic-storage-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "stored-management-1"
+                  },
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "stored-schema"
+                  }
+                ],
+                "occurred_at": "2026-11-08T00:00:01Z",
+                "recorded_at": "2026-11-08T00:00:02Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_BYPASS",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "storage_fixture": "reorder"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "STORAGE_ANCHOR_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "storage_fixture": "restore"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "STORAGE_PROFILE_RESTORED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "stored-decision-2",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "stored-decision-2",
+                "actor_ref": "synthetic-storage-actor",
+                "scope_ref": "synthetic-storage-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "stored-management-1"
+                  },
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "stored-schema"
+                  }
+                ],
+                "occurred_at": "2026-11-08T00:00:01Z",
+                "recorded_at": "2026-11-08T00:00:02Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_BYPASS",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "stored-revision",
+              "payload": {
+                "ordinal": 3,
+                "value": 12,
+                "kind": "CORRECTION",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "stored-management-1"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "stored-decision-2",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "stored-decision-2",
+                "actor_ref": "synthetic-storage-actor",
+                "scope_ref": "synthetic-storage-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "stored-management-1"
+                  },
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "stored-schema"
+                  }
+                ],
+                "occurred_at": "2026-11-08T00:00:01Z",
+                "recorded_at": "2026-11-08T00:00:02Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          },
+          "fixture_writer_ref": "synthetic-storage-writer"
         }
       ]
     }

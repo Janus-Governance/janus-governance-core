@@ -3054,16 +3054,14 @@
       "atomic_predicate": "permit any storage or transport only when Core invariants are preserved",
       "governed_object": "implementation representation",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D010-profile-evidence"
       ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "Conceptual logs do not prescribe storage.",
       "explicit_non_goals": [
@@ -3073,12 +3071,23 @@
         "STATEFUL"
       ],
       "constraint_family": "STORAGE_INDEPENDENCE",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": [
+        "guarded-storage-roundtrip-with-live-log-routes"
+      ],
+      "stateful_negative_scenario_refs": [
+        "guarded-storage-roundtrip-with-live-log-routes"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D010-profile-evidence"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D011",
@@ -3264,17 +3273,21 @@
       "atomic_predicate": "contain accountability records",
       "governed_object": "accountability records",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json"
       ],
+      "positive_fixture_refs": [
+        "accountability-bound-act"
+      ],
+      "negative_fixture_refs": [
+        "accountability-missing-act-link"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D014-profile-evidence",
+        "tools/core-conformance/test/schema-foundation.test.mjs#accountability-material-link"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -3282,7 +3295,10 @@
         "SCHEMA"
       ],
       "constraint_family": "AUDIT_LOG_CONTENT",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],

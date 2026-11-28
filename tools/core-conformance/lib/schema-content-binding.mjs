@@ -21,6 +21,7 @@ const governedPolicy=new Map([
  ['https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json',['schemas/canonical-schema-record.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json',['schemas/decision-role-review.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json',['schemas/timed-decision-record.schema.json','STRUCTURAL_PROFILE']],
+ ['https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json',['schemas/accountability-record.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/timed-search-observation.schema.json',['schemas/timed-search-observation.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json',['schemas/recorded-e-plus-material.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json',['schemas/derived-e-minus-material.schema.json','STRUCTURAL_PROFILE']],

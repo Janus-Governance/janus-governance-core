@@ -13,10 +13,13 @@
     "fixtures/canonical-log-records.cases.json",
     "fixtures/evidence-material.cases.json",
     "fixtures/decision-role-review.cases.json",
-    "fixtures/temporal-source.cases.json"
+    "fixtures/temporal-source.cases.json",
+    "fixtures/accountability-record.cases.json"
   ],
-  "case_count": 91,
+  "case_count": 93,
   "case_ids": [
+    "accountability-bound-act",
+    "accountability-missing-act-link",
     "audit-event-missing-event-id",
     "audit-event-missing-event-type",
     "audit-event-valid-minimal",

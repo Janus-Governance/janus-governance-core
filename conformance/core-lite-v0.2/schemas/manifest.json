@@ -5,6 +5,15 @@
   "json_schema_dialect": "https://json-schema.org/draft/2020-12/schema",
   "schemas": [
     {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json",
+      "path": "schemas/accountability-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "1e99b4a315a5dd328ffa062dd9b8e413b0711170f6d44f2a0e5fd7297b9728d0",
+      "size_bytes": 1818
+    },
+    {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json",
       "path": "schemas/audit-event.schema.json",
       "role": "STRUCTURAL_PROFILE",

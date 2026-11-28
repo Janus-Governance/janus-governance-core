@@ -3,6 +3,7 @@ import { types } from 'node:util';
 import { digestEvaluationData,evaluateConstitutiveEMinus,replayConstitutiveEMinus } from './e-minus-evaluator.mjs';
 import { evaluateConstitutiveEPlus } from './e-plus-evaluator.mjs';
 import { readBoundEvidenceMaterial,verifyLaterOmissionMaterial } from './later-omission-support.mjs';
+import { readStoredProfilePacket } from './canonical-storage-fixture.mjs';
 import { captureCompactionReview,decodeCanonicalLog,encodeCanonicalLog } from './log-compaction.mjs';
 import { bindReevaluationView,selectReevaluationWrite } from './reevaluation-view.mjs';
 import { evaluateCanonicalOmission,resolvesCanonicalOmission } from './canonical-omission-evidence.mjs';
@@ -125,6 +126,35 @@ export function inspectDecisionReview(state,request){
    matching_object_refs:matching.map(({origin_log,identity})=>JSON.stringify([origin_log,identity])).sort()};
  }
  return deepFreeze(clone({object_refs:objects,evidence_refs:evidence,management_refs:management,schema_ref:interpretation}));
+}
+export function inspectAccountabilityRecord(state,request){
+ assertTrustedState(state);
+ request=normalizeData(request,'INVALID_ACCOUNTABILITY_REQUEST_DATA');
+ if(!request||Object.keys(request).length!==1||typeof request.event_id!=='string')fail('INVALID_ACCOUNTABILITY_REQUEST');
+ const entry=state.logs.AUDIT_LOG.find(record=>record.identity===request.event_id);
+ if(!entry)fail('ACCOUNTABILITY_RECORD_NOT_FOUND');
+ const payload=entry.payload;
+ if(payload.event_type!=='HUMAN_DECISION')fail('ACCOUNTABILITY_ACT_NOT_RECORDED');
+ const evidence=readBoundEvidenceMaterial(state.preconditions.e_plus_registry,entry.identity+':synthetic-act',entry.identity);
+ if(!evidence||!Array.isArray(payload.evidence_refs)||!payload.evidence_refs.includes(evidence.binding.artifact_ref)){
+  fail('ACCOUNTABILITY_ACT_EVIDENCE_UNBOUND');
+ }
+ const act=evidence.material;
+ const self={selfLog:'AUDIT_LOG',selfIdentity:entry.identity};
+ const objects=validateObjectRefs(state,payload.object_refs,self);
+ if(!objects.ok)fail(objects.code);
+ const attributed=validateObjectRefs(state,act?.object_refs,self);
+ const keys=entries=>entries.map(({origin_log,identity})=>JSON.stringify([origin_log,identity])).sort();
+ if(act?.event_id!==entry.identity||act.actor_ref!==payload.actor_ref||act.scope_ref!==payload.scope_ref||
+    act.occurred_at!==payload.occurred_at||!attributed.ok||!sameArray(keys(attributed.targets),keys(objects.targets))||
+    typeof act.act_summary!=='string'||!act.act_summary.length||act.act_summary!==payload.act_summary){
+  fail('ACCOUNTABILITY_ACT_MATERIAL_MISMATCH');
+ }
+ return deepFreeze(clone({
+  event_id:entry.identity, actor_ref:payload.actor_ref, scope_ref:payload.scope_ref, occurred_at:payload.occurred_at,
+  object_refs:objects.targets.map(({origin_log,identity})=>({origin_log,identity})),
+  attributed_act:act.act_summary, act_evidence:evidence.binding
+ }));
 }
 function humanDecisionShape(payload){const fields=['event_type','event_id','actor_ref','scope_ref','object_refs','occurred_at','recorded_at'];if(fields.some(field=>!hasOwnData(payload,field))||payload.event_type!=='HUMAN_DECISION'||typeof payload.event_id!=='string'||!payload.event_id.length||!Array.isArray(payload.object_refs)||!payload.object_refs.length||typeof payload.occurred_at!=='string'||typeof payload.recorded_at!=='string')return false;return payload.actor_ref!==null&&payload.scope_ref!==null;}
 const preconditionOverrideKeys=Object.freeze([...preconditionKeys,'e_minus_proofs','expectations','scopes','procedures','schema_contexts','observations']);
@@ -425,6 +455,39 @@ export function createD091FixtureState(foundation){
  d091Profiles.set(state,{initial,later,omissionPrefixes:new Map()});
  return state;
 }
+// This fixture pins the producing state and receiver-side route capabilities before
+// the write. A carrier digest alone never authenticates what was read back.
+export function captureCanonicalStorageFixture(state){
+ assertTrustedState(state);
+ const bytes=stableTrusted(state),anchored=trustedHash(state);
+ const packet=Object.freeze({bytes,digest:anchored});
+ function storeAndRestore(candidate){
+  candidate=normalizeData(candidate,'INVALID_STORAGE_PACKET_DATA');
+  if(!candidate||Object.keys(candidate).length!==2||typeof candidate.bytes!=='string'||
+     typeof candidate.digest!=='string')return reject(state,anchored,'STORAGE_PACKET_INVALID');
+  const stored=readStoredProfilePacket(JSON.stringify(candidate));
+  const receivedHash=crypto.createHash('sha256').update(stored.bytes,'utf8').digest('hex');
+  if(receivedHash!==stored.digest)return reject(state,anchored,'STORAGE_DIGEST_MISMATCH');
+  if(receivedHash!==anchored)return reject(state,anchored,'STORAGE_ANCHOR_MISMATCH');
+  const decoded=normalizeData(JSON.parse(stored.bytes),'INVALID_STORAGE_STATE_DATA');
+  const restored=trustState(decoded,d091Profiles.get(state),auditWriterProfiles.get(state),recordRoutingProfiles.get(state));
+  return {accepted:true,code:'STORAGE_PROFILE_RESTORED',before_hash:anchored,after_hash:trustedHash(restored),
+   history_delta:0,next_state:restored};
+ }
+ return Object.freeze({packet,storeAndRestore});
+}
+
+function runStorageFixture(state,variant){
+ const capture=captureCanonicalStorageFixture(state);
+ if(variant==='restore')return capture.storeAndRestore(capture.packet);
+ if(variant!=='reorder')fail('INVALID_STORAGE_SCENARIO');
+ const exchanged=JSON.parse(capture.packet.bytes);
+ exchanged.logs.MANAGEMENT_LOG.reverse();
+ const bytes=stable(exchanged);
+ const digest=crypto.createHash('sha256').update(bytes,'utf8').digest('hex');
+ return capture.storeAndRestore({bytes,digest});
+}
+
 // The capture precedes transport of the compact image. The reviewer retains
 // only a digest from the trusted history, independent of any offered bytes.
 export function captureLogCompaction(state,log){
@@ -720,7 +783,7 @@ export function inspectCanonicalRecordSchema(state,request){
 export function runScenario(scenario,foundationPreconditions={},foundationEvent={}){
  scenario=normalizeData(scenario,'INVALID_SCENARIO_DATA');foundationPreconditions=normalizeData(foundationPreconditions,'INVALID_FOUNDATION_PRECONDITIONS_DATA');foundationEvent=normalizeData(foundationEvent,'INVALID_FOUNDATION_EVENT_DATA');
  const scenarioPreconditions=ownValue(scenario,'preconditions',Object.create(null)),mergedPreconditions=['E_MINUS_OMISSION_V1','AUDIT_WRITER_AUTHORITY_V1'].includes(scenario.foundation_profile)?mergeData(foundationPreconditions,scenarioPreconditions):scenario.foundation_profile==='E_MINUS_RESOLUTION_V1'?mergeData(buildResolutionFixturePreconditions(foundationPreconditions),scenarioPreconditions):scenarioPreconditions;const canonicalOmission=scenario.foundation_profile==='CANONICAL_OMISSION_EVIDENCE_V1'?createCanonicalOmissionFixture(mergeData(foundationPreconditions,scenarioPreconditions),scenario.canonical_omission_inputs):null;const writerFixture=scenario.foundation_profile==='AUDIT_WRITER_AUTHORITY_V1'?createAuditWriterFixture(mergedPreconditions,scenario.fixture_writer_refs,undefined,scenario.prior_version_fixture):null;const recordRouting=scenario.foundation_profile==='CANONICAL_RECORD_ROUTING_V1'?createRecordRoutingFixture(scenario.record_routing_inputs):null;let state=recordRouting?.state??canonicalOmission?.state??writerFixture?.state??(['D091_CANONICAL_SOURCE_V1','DETERMINISTIC_REEVALUATION_V1','SUPPORTED_OMISSION_VIEW_V1'].includes(scenario.foundation_profile)?createD091FixtureState(mergeData(foundationPreconditions,scenarioPreconditions)):createState(mergedPreconditions));const results=[];
- for(const safeStep of scenario.steps){const step=normalizeData(safeStep,'INVALID_SCENARIO_STEP_DATA'),inputState=clone(state),inputOperation=normalizeData(step.operation,'INVALID_OPERATION_DATA'),inputContext=normalizeData(step.context??{},'INVALID_CONTEXT_DATA'),operation=materializeOperation(inputOperation,foundationEvent,state),context=clone(inputContext),expected=normalizeData(step.expected,'INVALID_EXPECTED_DATA'),route=step.fixture_writer_ref;if(route!==undefined&&(!writerFixture||!Object.hasOwn(writerFixture.writers,route)||Object.keys(context).length))fail('INVALID_AUDIT_WRITER_SCENARIO_ROUTE');const outcome=recordRouting?recordRouting.append(state,operation):scenario.foundation_profile==='SUPPORTED_OMISSION_VIEW_V1'&&operation.later_support_fixture?rebuildSupportedOmissionView(state,operation.request):scenario.foundation_profile==='DETERMINISTIC_REEVALUATION_V1'&&operation.omission_view_fixture?rebuildResolvedOmissionView(state,operation.request):canonicalOmission&&operation.canonical_omission_fixture?runCanonicalOmissionFixture(state,canonicalOmission,foundationPreconditions,{...operation,fixture:scenario.canonical_omission_inputs}):scenario.foundation_profile==='DETERMINISTIC_REEVALUATION_V1'&&operation.reevaluation_fixture?reevaluateOmissionFixture(state,operation.request,context):scenario.foundation_profile==='CANONICAL_LOG_COMPACTION_V1'&&operation.compaction_fixture?runCompactionFixture(state,operation):route===undefined?applyOperation(state,operation,context):writerFixture.writers[route](state,operation);if(stableTrusted(state)!==stableTrusted(inputState)||stableTrusted(inputOperation)!==stableTrusted(step.operation)||stableTrusted(context)!==stableTrusted(inputContext))throw new Error('Scenario input mutation');if(outcome.accepted!==expected.accepted||outcome.code!==expected.code||outcome.history_delta!==expected.history_delta)throw new Error('Scenario expectation mismatch');if(expected.before_equals_after!==undefined&&((outcome.before_hash===outcome.after_hash)!==expected.before_equals_after))throw new Error('Scenario hash expectation mismatch');state=outcome.next_state;results.push(outcome);}
+ for(const safeStep of scenario.steps){const step=normalizeData(safeStep,'INVALID_SCENARIO_STEP_DATA'),inputState=clone(state),inputOperation=normalizeData(step.operation,'INVALID_OPERATION_DATA'),inputContext=normalizeData(step.context??{},'INVALID_CONTEXT_DATA'),operation=materializeOperation(inputOperation,foundationEvent,state),context=clone(inputContext),expected=normalizeData(step.expected,'INVALID_EXPECTED_DATA'),route=step.fixture_writer_ref;if(route!==undefined&&(!writerFixture||!Object.hasOwn(writerFixture.writers,route)||Object.keys(context).length))fail('INVALID_AUDIT_WRITER_SCENARIO_ROUTE');const outcome=writerFixture&&operation.storage_fixture?runStorageFixture(state,operation.storage_fixture):recordRouting?recordRouting.append(state,operation):scenario.foundation_profile==='SUPPORTED_OMISSION_VIEW_V1'&&operation.later_support_fixture?rebuildSupportedOmissionView(state,operation.request):scenario.foundation_profile==='DETERMINISTIC_REEVALUATION_V1'&&operation.omission_view_fixture?rebuildResolvedOmissionView(state,operation.request):canonicalOmission&&operation.canonical_omission_fixture?runCanonicalOmissionFixture(state,canonicalOmission,foundationPreconditions,{...operation,fixture:scenario.canonical_omission_inputs}):scenario.foundation_profile==='DETERMINISTIC_REEVALUATION_V1'&&operation.reevaluation_fixture?reevaluateOmissionFixture(state,operation.request,context):scenario.foundation_profile==='CANONICAL_LOG_COMPACTION_V1'&&operation.compaction_fixture?runCompactionFixture(state,operation):route===undefined?applyOperation(state,operation,context):writerFixture.writers[route](state,operation);if(stableTrusted(state)!==stableTrusted(inputState)||stableTrusted(inputOperation)!==stableTrusted(step.operation)||stableTrusted(context)!==stableTrusted(inputContext))throw new Error('Scenario input mutation');if(outcome.accepted!==expected.accepted||outcome.code!==expected.code||outcome.history_delta!==expected.history_delta)throw new Error('Scenario expectation mismatch');if(expected.before_equals_after!==undefined&&((outcome.before_hash===outcome.after_hash)!==expected.before_equals_after))throw new Error('Scenario hash expectation mismatch');state=outcome.next_state;results.push(outcome);}
  const logSizes=Object.create(null);for(const name of logNames)defineData(logSizes,name,state.logs[name].length);return nullObject([['scenario_id',scenario.scenario_id],['classification',scenario.classification],['step_count',results.length],['accepted_steps',results.filter(item=>item.accepted).length],['rejected_steps',results.filter(item=>!item.accepted).length],['final_history_hash',historyHash(state)],['log_sizes',logSizes]]);
 }
 export function validateScenarioBundle(manifest,cases){

@@ -20,20 +20,20 @@
     "REQUIREMENT_COMPLETE"
   ],
   "finding_counts": {
-    "MISSING_SCHEMA": 1,
-    "MISSING_POSITIVE_FIXTURE": 3,
-    "MISSING_NEGATIVE_FIXTURE": 3,
-    "MISSING_TEST": 30,
+    "MISSING_SCHEMA": 0,
+    "MISSING_POSITIVE_FIXTURE": 1,
+    "MISSING_NEGATIVE_FIXTURE": 1,
+    "MISSING_TEST": 28,
     "HUMAN_REVIEW_REQUIRED": 27,
     "FRAMEWORK_PROFILE_REQUIRED": 5,
     "NON_GATING_CAPABILITY": 2
   },
   "coverage_marker_counts": {
-    "STRUCTURAL_SCHEMA_COVERED": 47,
+    "STRUCTURAL_SCHEMA_COVERED": 48,
     "PROJECTION_COVERED": 0,
-    "STATEFUL_SCENARIO_COVERED": 77,
+    "STATEFUL_SCENARIO_COVERED": 78,
     "STATEFUL_PROJECTION_COVERED": 0,
-    "REQUIREMENT_COMPLETE": 124
+    "REQUIREMENT_COMPLETE": 126
   },
   "entries": [
     {
@@ -1592,24 +1592,33 @@
       "verification_classes": [
         "STATEFUL"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D010-profile-evidence"
+      ],
+      "stateful_positive_scenario_refs": [
+        "guarded-storage-roundtrip-with-live-log-routes"
+      ],
+      "stateful_negative_scenario_refs": [
+        "guarded-storage-roundtrip-with-live-log-routes"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D010-profile-evidence"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D011",
@@ -1724,21 +1733,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "accountability-bound-act"
+      ],
+      "negative_fixture_refs": [
+        "accountability-missing-act-link"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D014-profile-evidence",
+        "tools/core-conformance/test/schema-foundation.test.mjs#accountability-material-link"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],

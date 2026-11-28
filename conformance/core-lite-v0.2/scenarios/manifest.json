@@ -108,6 +108,7 @@
     "route-governance-results-to-audit-log",
     "independent-material-for-later-omission-evidence",
     "independent-material-for-omission-correction",
-    "synthetic-decision-prior-exact-version"
+    "synthetic-decision-prior-exact-version",
+    "guarded-storage-roundtrip-with-live-log-routes"
   ]
 }
