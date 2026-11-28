@@ -20,20 +20,20 @@
     "REQUIREMENT_COMPLETE"
   ],
   "finding_counts": {
-    "MISSING_SCHEMA": 4,
-    "MISSING_POSITIVE_FIXTURE": 9,
-    "MISSING_NEGATIVE_FIXTURE": 9,
-    "MISSING_TEST": 36,
+    "MISSING_SCHEMA": 1,
+    "MISSING_POSITIVE_FIXTURE": 6,
+    "MISSING_NEGATIVE_FIXTURE": 6,
+    "MISSING_TEST": 33,
     "HUMAN_REVIEW_REQUIRED": 27,
     "FRAMEWORK_PROFILE_REQUIRED": 5,
     "NON_GATING_CAPABILITY": 2
   },
   "coverage_marker_counts": {
-    "STRUCTURAL_SCHEMA_COVERED": 44,
+    "STRUCTURAL_SCHEMA_COVERED": 47,
     "PROJECTION_COVERED": 0,
     "STATEFUL_SCENARIO_COVERED": 74,
     "STATEFUL_PROJECTION_COVERED": 0,
-    "REQUIREMENT_COMPLETE": 118
+    "REQUIREMENT_COMPLETE": 121
   },
   "entries": [
     {
@@ -2422,21 +2422,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "bound-act-time"
+      ],
+      "negative_fixture_refs": [
+        "bound-act-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D038-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],
@@ -2448,21 +2455,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "writer-incorporation-time"
+      ],
+      "negative_fixture_refs": [
+        "writer-incorporation-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D039-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],
@@ -4032,21 +4046,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-search-observation.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "executed-search-time"
+      ],
+      "negative_fixture_refs": [
+        "executed-search-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D086-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],

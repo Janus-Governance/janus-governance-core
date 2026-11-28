@@ -5,9 +5,9 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createState,historyHash,inspectCanonicalRecordSchema,inspectDecisionReview,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
+import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createTimedCanonicalSearchFixture,createState,historyHash,inspectCanonicalRecordSchema,inspectDecisionReview,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
 import { decodeCanonicalLog,encodeCanonicalLog } from '../lib/log-compaction.mjs';
-import { digestEvaluationData,evaluateConstitutiveEMinus } from '../lib/e-minus-evaluator.mjs';
+import { digestEvaluationData,evaluateConstitutiveEMinus,stableEvaluationData } from '../lib/e-minus-evaluator.mjs';
 import { evaluateCanonicalOmission } from '../lib/canonical-omission-evidence.mjs';
 import { statefulCoverageIds,statefulProjectionIds,validateCatalog } from '../lib/contract.mjs';
 
@@ -1047,4 +1047,144 @@ test('D052-decision-role-review',()=>{
  });
  assert.throws(()=>inspectReviewFixture(reviewFixture(record=>record.schema_ref='domain-A')),
   {message:'DECISION_REVIEW_SCHEMA_UNRESOLVED'});
+});
+
+const fixtureActTime='2026-11-08T00:00:01Z';
+const fixtureWriteTimes=['2026-11-08T00:00:09Z','2026-11-08T00:00:18Z'];
+const fixtureSearchTime='2026-11-08T00:00:05Z';
+function temporalDecisionFixture(writeTimes=fixtureWriteTimes,sourceMutation=()=>{}){
+ const writerRef='synthetic-writer';
+ const payloads=['synthetic-decision-first','synthetic-decision-second'].map(ref=>decision(ref,[canonical('MANAGEMENT_LOG','synthetic-object')]));
+ const registry={governance_events:[],artifacts:[]};
+ for(const payload of payloads){
+  const {event_id,actor_ref,scope_ref,object_refs}=payload;
+  const material={event_id,actor_ref,scope_ref,object_refs,occurred_at:fixtureActTime};
+  sourceMutation(material);
+  const bytes=Buffer.from(JSON.stringify(material));
+  const subject_refs=[{subject_type:'EVENT',subject_ref:event_id}];
+  const reference={system_of_record_ref:'synthetic-act-archive',artifact_ref:event_id+'-source',version:'v1',digest:digest(bytes)};
+  registry.artifacts.push({...reference,subject_refs,content_base64:bytes.toString('base64')});
+  registry.governance_events.push({event_ref:event_id+':synthetic-act',subject_refs,evidence_refs:[reference]});
+  delete payload.occurred_at;
+  delete payload.recorded_at;
+ }
+ const route=createAuditWriterFixture({authorized_audit_writer_refs:[writerRef],e_plus_registry:registry},[writerRef],writeTimes);
+ const seed=applyOperation(route.state,{operation:'APPEND',log:'MANAGEMENT_LOG',record:{identity:'synthetic-object',payload:{}}});
+ assert.equal(seed.code,'APPENDED');
+ const operations=payloads.map(payload=>({operation:'APPEND',log:'AUDIT_LOG',record:{identity:payload.event_id,payload}}));
+ return {state:seed.next_state,write:route.writers[writerRef],operations,registry};
+}
+function temporalSearchFixture(){
+ const {foundation,prepare}=canonicalOmissionVectors('derive-e-minus-from-canonical-absence');
+ const evaluation=structuredClone(foundation.constitutive_evaluations[0]);
+ const state=prepare().state;
+ const {evaluation_ref,observation_ref}=evaluation;
+ const {procedure_ref,procedure_version}=evaluation.scopes[0];
+ const clock={evaluation_ref,observation_ref,procedure_ref,procedure_version,search_executed_at:fixtureSearchTime};
+ return {evaluation,state,clock,search:createTimedCanonicalSearchFixture(evaluation,clock)};
+}
+
+function temporalFixtureCase(id){
+ const cases=load('conformance/core-lite-v0.2/fixtures/temporal-source.cases.json').cases;
+ return cases.find(item=>item.case_id===id).instance;
+}
+test('D038-temporal-source',()=>{
+ const fixture=temporalDecisionFixture();
+ const {state,write,operations:[operation],registry}=fixture;
+ const before=stable({state,operation,registry});
+ const accepted=write(state,operation);
+ assert.equal(accepted.code,'APPENDED');
+ const payload=accepted.next_state.logs.AUDIT_LOG[0].payload;
+ const source=JSON.parse(Buffer.from(registry.artifacts[0].content_base64,'base64').toString('utf8'));
+ assert.equal(payload.occurred_at,source.occurred_at,'ACT_TIME_NOT_FROM_SOURCE');
+ assert.equal(stable(payload),stable(temporalFixtureCase('bound-act-time')));
+ const later=temporalDecisionFixture(fixtureWriteTimes.slice(1));
+ const other=later.write(later.state,later.operations[0]).next_state.logs.AUDIT_LOG[0].payload;
+ assert.notEqual(other.recorded_at,payload.recorded_at);
+ assert.equal(other.occurred_at,payload.occurred_at,'ACT_TIME_NOT_FROM_SOURCE');
+ const differentTime='2026-11-08T00:00:02Z';
+ const distinctAct=temporalDecisionFixture(undefined,material=>material.occurred_at=differentTime);
+ const distinct=distinctAct.write(distinctAct.state,distinctAct.operations[0]).next_state.logs.AUDIT_LOG[0].payload;
+ assert.equal(distinct.occurred_at,differentTime,'ACT_TIME_NOT_FROM_SOURCE');
+ assert.equal(distinct.recorded_at,payload.recorded_at);
+
+ const mismatched=structuredClone(operation);
+ mismatched.record.payload.occurred_at=fixtureWriteTimes[0];
+ assertReevaluationUnchanged(state,write(state,mismatched),'SYNTHETIC_ACT_TIME_MISMATCH',false);
+ const foreign=temporalDecisionFixture(undefined,material=>material.event_id='different-act');
+ assertReevaluationUnchanged(foreign.state,foreign.write(foreign.state,foreign.operations[0]),'SYNTHETIC_ACT_UNRESOLVED',false);
+ assertGovernanceHostile(write,state,operation);
+ assert.equal(stable({state,operation,registry}),before);
+});
+test('D039-temporal-source',()=>{
+ const {state,write,operations,registry}=temporalDecisionFixture();
+ const before=stable({state,operations,registry});
+ const first=write(state,operations[0]);
+ assert.equal(first.code,'APPENDED');
+ const firstRecord=first.next_state.logs.AUDIT_LOG[0];
+ assert.equal(stable(firstRecord.payload),stable(temporalFixtureCase('writer-incorporation-time')));
+ assert.equal(firstRecord.payload.recorded_at,fixtureWriteTimes[0],'TIME_NOT_FROM_INCORPORATION');
+ assert.notEqual(firstRecord.payload.recorded_at,fixtureActTime);
+ const stale=structuredClone(operations[1]);
+ stale.record.payload.recorded_at=fixtureWriteTimes[0];
+ const rejected=write(first.next_state,stale);
+ assert.equal(rejected.code,'INCORPORATION_TIME_MISMATCH','TIME_NOT_FROM_INCORPORATION');
+ assertReevaluationUnchanged(first.next_state,rejected,'INCORPORATION_TIME_MISMATCH',false);
+ const second=write(first.next_state,operations[1]);
+ assert.equal(second.code,'APPENDED');assert.equal(second.history_delta,1);
+ assert.equal(second.next_state.logs.AUDIT_LOG[1].payload.recorded_at,fixtureWriteTimes[1],'TIME_NOT_FROM_INCORPORATION');
+ assert.equal(second.next_state.logs.AUDIT_LOG[1].payload.occurred_at,firstRecord.payload.occurred_at);
+ assert.equal(stable(second.next_state.logs.AUDIT_LOG[0]),stable(firstRecord));
+ assertGovernanceHostile(write,first.next_state,stale);
+ let probes=0;
+ const trap=new Proxy(fixtureWriteTimes,{ownKeys(){probes++;return [];}});
+ assert.throws(()=>createAuditWriterFixture({},[],trap),{message:'INVALID_INCORPORATION_CLOCK_DATA'});
+ assert.equal(probes,0);
+ assert.equal(stable({state,operations,registry}),before);
+});
+test('D086-temporal-source',()=>{
+ const {evaluation,state,clock,search}=temporalSearchFixture();
+ const before=stable({evaluation,state,clock});
+ const {artifact,result}=search.observe(state);
+ const observation=JSON.parse(artifact.bytes);
+ assert.equal(observation.search_executed_at,fixtureSearchTime,'SEARCH_TIME_NOT_IN_ARTIFACT');
+ assert.equal(stable(observation),stable(temporalFixtureCase('executed-search-time')));
+ assert.ok(observation.inspected_records.length>0);
+ assert.equal(result.proof.observation_digest,artifact.digest);
+ assert.equal(digestEvaluationData(observation),artifact.digest);
+ assert.notEqual(observation.search_executed_at,fixtureWriteTimes[0]);
+ assert.notEqual(observation.search_executed_at,observation.cutoffs[0].cutoff_ordinal);
+ const valid=search.replay(state,artifact);
+ assert.deepEqual(valid,{accepted:true,code:'TEMPORAL_OBSERVATION_REPLAY_VERIFIED'});
+ for(const time of [null,fixtureWriteTimes[0]]){
+  const changed=structuredClone(observation);
+  if(time===null)delete changed.search_executed_at;
+  else changed.search_executed_at=time;
+  const candidate={...artifact,bytes:stableEvaluationData(changed),digest:digestEvaluationData(changed)};
+  assert.deepEqual(search.replay(state,candidate),{accepted:false,code:'TEMPORAL_OBSERVATION_SEARCH_TIME_MISMATCH'});
+ }
+ const {search_executed_at,...missing}=clock;
+ for(const unbound of [missing,{...clock,procedure_version:'foreign-procedure-version'}]){
+  const output=createTimedCanonicalSearchFixture(evaluation,unbound).observe(state);
+  assert.equal(output.code,'TEMPORAL_SEARCH_CLOCK_UNBOUND');
+  assert.equal(output.artifact,undefined);
+ }
+ const alternate=createTimedCanonicalSearchFixture(evaluation,{...clock,search_executed_at:'2026-11-08T00:00:06Z'}).observe(state);
+ const {search_executed_at:newTime,...other}=JSON.parse(alternate.artifact.bytes);
+ const {search_executed_at:oldTime,...original}=observation;
+ assert.notEqual(newTime,oldTime);
+ assert.deepEqual(other,original);
+ assertGovernanceHostile(search.replay,state,artifact);
+ let probes=0;
+ const hostile={...clock,get search_executed_at(){probes++;return fixtureSearchTime;}};
+ for(const data of [hostile,new Proxy(clock,{ownKeys(){probes++;return [];}})]){
+  assert.throws(()=>createTimedCanonicalSearchFixture(evaluation,data),{message:'INVALID_TEMPORAL_SEARCH_CLOCK_DATA'});
+ }
+ assert.equal(probes,0);
+ assert.equal(stable({evaluation,state,clock}),before);
+ const externalClock=structuredClone(clock);
+ const pinned=createTimedCanonicalSearchFixture(evaluation,externalClock);
+ externalClock.search_executed_at=fixtureWriteTimes[0];
+ assert.equal(pinned.observe(state).artifact.digest,artifact.digest);
+
 });

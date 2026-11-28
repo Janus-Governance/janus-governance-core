@@ -221,16 +221,59 @@ function d091ResolutionIsBound(state,profile,operation){
 }
 
 // The fixture arranges the transport independently of operation and context data.
-export function createAuditWriterFixture(preconditions,fixtureWriterRefs){
+export function createAuditWriterFixture(preconditions,fixtureWriterRefs,incorporationTimes){
  const state=createState(preconditions);
  const refs=normalizeData(fixtureWriterRefs,'INVALID_AUDIT_WRITER_FIXTURE_REFS');
  if(!Array.isArray(refs)||refs.some(ref=>typeof ref!=='string'||!ref.length)||new Set(refs).size!==refs.length)fail('INVALID_AUDIT_WRITER_FIXTURE_REFS');
- const profile=Object.freeze(Object.create(null));
+ const times=incorporationTimes===undefined?null:normalizeData(incorporationTimes,'INVALID_INCORPORATION_CLOCK_DATA');
+ if(times!==null&&(!Array.isArray(times)||!times.length||times.some(time=>!fixtureTime(time))))fail('INVALID_INCORPORATION_CLOCK');
+ const profile=deepFreeze({times});
  auditWriterProfiles.set(state,profile);
  const writers=Object.freeze(Object.fromEntries(refs.map(writer_ref=>[
   writer_ref,(current,operation)=>dispatchOperation(current,operation,{},profile,writer_ref)
  ])));
  return {state,writers};
+}
+
+const fixtureTime=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value);
+
+function resolveSyntheticActTime(state,record){
+ const {payload}=record,registry=state.preconditions.e_plus_registry;
+ if(!registry)return null;
+ const checked=evaluateConstitutiveEPlus({registry,governance_event_ref:record.identity+':synthetic-act',
+  subject_type:'EVENT',subject_ref:record.identity});
+ if(checked.status!=='SUPPORTED')return null;
+ const binding=checked.binding;
+ const source=registry.artifacts.find(item=>item.system_of_record_ref===binding.system_of_record_ref&&
+  item.artifact_ref===binding.artifact_ref&&item.version===binding.artifact_version);
+ const act=JSON.parse(Buffer.from(source.content_base64,'base64').toString('utf8'));
+ if(act?.event_id!==record.identity||act.actor_ref!==payload.actor_ref||act.scope_ref!==payload.scope_ref||
+    !Array.isArray(act.object_refs)||!sameArray(act.object_refs,payload.object_refs)||!fixtureTime(act.occurred_at))return null;
+ return act.occurred_at;
+}
+
+export function createTimedCanonicalSearchFixture(evaluation,clock){
+ const input=deepFreeze(normalizeData(evaluation,'INVALID_TEMPORAL_SEARCH_DATA'));
+ const source=deepFreeze(normalizeData(clock,'INVALID_TEMPORAL_SEARCH_CLOCK_DATA'));
+ function observe(state){
+  assertTrustedState(state);
+  return deepFreeze(clone(evaluateCanonicalOmission(input,state.logs,source)));
+ }
+ function replay(state,candidate){
+  candidate=normalizeData(candidate,'INVALID_TEMPORAL_OBSERVATION_DATA');
+  const {artifact,code}=observe(state);
+  if(!artifact)return {accepted:false,code};
+  if(!candidate||typeof candidate.bytes!=='string')return {accepted:false,code:'TEMPORAL_OBSERVATION_UNBOUND'};
+  let reported;
+  try{reported=JSON.parse(candidate.bytes);}catch{return {accepted:false,code:'TEMPORAL_OBSERVATION_UNBOUND'};}
+  if(reported?.search_executed_at!==JSON.parse(artifact.bytes).search_executed_at){
+   return {accepted:false,code:'TEMPORAL_OBSERVATION_SEARCH_TIME_MISMATCH'};
+  }
+  return artifact.bytes===candidate.bytes&&artifact.digest===candidate.digest&&
+   artifact.evidence_ref===candidate.evidence_ref&&artifact.version===candidate.version
+   ?{accepted:true,code:'TEMPORAL_OBSERVATION_REPLAY_VERIFIED'}:{accepted:false,code:'TEMPORAL_OBSERVATION_UNBOUND'};
+ }
+ return Object.freeze({observe,replay});
 }
 
 export function applyOperation(state,operation,context={}){
@@ -284,7 +327,8 @@ function dispatchOperation(state,operation,context,writerRoute,routeWriterRef){
  }
  if(governanceFlow&&record.payload.event_type==='HUMAN_DECISION')return reject(state,beforeHash,'GOVERNANCE_FLOW_HUMAN_ORIGINATION_FORBIDDEN');
  const isHumanDecision=record.payload.event_type==='HUMAN_DECISION';
- if(isHumanDecision&&!humanDecisionShape(record.payload))return reject(state,beforeHash,'INVALID_HUMAN_DECISION_SHAPE');
+ const timedDecision=isHumanDecision&&writerProfile?.times!==null&&writerProfile?.times!==undefined;
+ if(isHumanDecision&&!timedDecision&&!humanDecisionShape(record.payload))return reject(state,beforeHash,'INVALID_HUMAN_DECISION_SHAPE');
  if(isHumanDecision&&log!=='AUDIT_LOG')return reject(state,beforeHash,'HUMAN_DECISION_WRONG_LOG');
  if(record.payload.event_type==='OMISSION_DETECTED'&&log!=='AUDIT_LOG')return reject(state,beforeHash,'OMISSION_DETECTED_WRONG_LOG');
  if(log==='AUDIT_LOG'){
@@ -312,6 +356,22 @@ function dispatchOperation(state,operation,context,writerRoute,routeWriterRef){
    omissionPrefixes.set(record.identity,sourceHistory.length);
    nextD091Profile={...d091Profile,omissionPrefixes};
   }
+ }
+ if(timedDecision){
+  let occurredAt;
+  try{occurredAt=resolveSyntheticActTime(state,record);}catch{return reject(state,beforeHash,'SYNTHETIC_ACT_UNRESOLVED');}
+  if(occurredAt===null)return reject(state,beforeHash,'SYNTHETIC_ACT_UNRESOLVED');
+  if(hasOwnData(record.payload,'occurred_at')&&record.payload.occurred_at!==occurredAt){
+   return reject(state,beforeHash,'SYNTHETIC_ACT_TIME_MISMATCH');
+  }
+  const recordedAt=writerProfile.times[state.logs.AUDIT_LOG.length];
+  if(!recordedAt)return reject(state,beforeHash,'INCORPORATION_CLOCK_UNAVAILABLE');
+  if(hasOwnData(record.payload,'recorded_at')&&record.payload.recorded_at!==recordedAt){
+   return reject(state,beforeHash,'INCORPORATION_TIME_MISMATCH');
+  }
+  record.payload.occurred_at=occurredAt;
+  record.payload.recorded_at=recordedAt;
+  if(!humanDecisionShape(record.payload))return reject(state,beforeHash,'INVALID_HUMAN_DECISION_SHAPE');
  }
  const nextState=clone(state);nextState.logs[log].push(clone(record));trustState(nextState,nextD091Profile,writerProfile,routingProfile);return{accepted:true,code:'APPENDED',before_hash:beforeHash,after_hash:trustedHash(nextState),history_delta:1,next_state:nextState};
 }

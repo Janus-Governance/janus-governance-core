@@ -1,6 +1,6 @@
-import {digestEvaluationData, evaluateConstitutiveEMinus, stableEvaluationData} from './e-minus-evaluator.mjs';
+import {digestEvaluationData, evaluateConstitutiveEMinus, evaluateFixtureTimedEMinus, stableEvaluationData} from './e-minus-evaluator.mjs';
 
-export function evaluateCanonicalOmission(input, logs) {
+export function evaluateCanonicalOmission(input, logs, fixtureClock) {
   const evaluation = structuredClone(input);
   const scope = evaluation.scopes[0];
   const sourceScope = scope.sources[0];
@@ -35,7 +35,9 @@ export function evaluateCanonicalOmission(input, logs) {
     const material = {schema_context_ref: record.identity, version, source_ref, applicable_from_ordinal, applicable_through_ordinal};
     return {...material, digest: digestEvaluationData(material)};
   });
-  const result = evaluateConstitutiveEMinus(evaluation);
+  const result = fixtureClock===undefined
+    ? evaluateConstitutiveEMinus(evaluation)
+    : evaluateFixtureTimedEMinus(evaluation,fixtureClock);
   if (result.status !== 'ABSENT' || !result.qualified_absence || !result.candidate) return {code: result.code, result};
   const artifact = {
     evidence_ref: result.observation.observation_ref,

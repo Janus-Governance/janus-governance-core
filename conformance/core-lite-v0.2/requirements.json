@@ -4481,17 +4481,21 @@
       "atomic_predicate": "represent time of the human act",
       "governed_object": "human act time",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json"
       ],
+      "positive_fixture_refs": [
+        "bound-act-time"
+      ],
+      "negative_fixture_refs": [
+        "bound-act-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D038-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "No ordering relative to recorded_at is imposed.",
       "explicit_non_goals": [
@@ -4501,7 +4505,10 @@
         "SCHEMA"
       ],
       "constraint_family": "DECLARATIVE_JN-CORE-0_2-REQ-D012",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -4528,17 +4535,21 @@
       "atomic_predicate": "represent time of incorporation into AUDIT_LOG",
       "governed_object": "recording time",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json"
       ],
+      "positive_fixture_refs": [
+        "writer-incorporation-time"
+      ],
+      "negative_fixture_refs": [
+        "writer-incorporation-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D039-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "No ordering relative to occurred_at is imposed.",
       "explicit_non_goals": [
@@ -4548,7 +4559,10 @@
         "SCHEMA"
       ],
       "constraint_family": "DECLARATIVE_JN-CORE-0_2-REQ-D013",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -7116,17 +7130,21 @@
       "atomic_predicate": "belong in the observation artifact",
       "governed_object": "observation timing",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-search-observation.schema.json"
       ],
+      "positive_fixture_refs": [
+        "executed-search-time"
+      ],
+      "negative_fixture_refs": [
+        "executed-search-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D086-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -7134,7 +7152,10 @@
         "SCHEMA"
       ],
       "constraint_family": "DECLARATIVE_JN-CORE-0_2-REQ-D046",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],

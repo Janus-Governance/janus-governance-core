@@ -62,7 +62,7 @@ function assertProfileKeys(input){
 const exact=(registry,key,ref,version,codes)=>{if(!Array.isArray(registry)||registry.some(item=>!dataObject(item)||!text(ownValue(item,key))||!text(ownValue(item,'version'))))return object([['ok',false],['code',codes.invalid]]);const referenced=registry.filter(item=>ownValue(item,key)===ref);if(!referenced.length)return object([['ok',false],['code',codes.missing]]);const versioned=referenced.filter(item=>ownValue(item,'version')===version);if(!versioned.length)return object([['ok',false],['code',codes.version]]);if(versioned.length!==1)return object([['ok',false],['code',codes.ambiguous]]);return object([['ok',true],['value',versioned[0]]]);};
 const indeterminate=(code,base=[])=>freeze(object([...base,['status','INDETERMINATE'],['code',code],['qualified_absence',false],['candidate',null]]));
 
-function evaluateSafe(input){
+function evaluateSafe(input,fixtureClock){
  assertProfileKeys(input);
  const base=[['profile_version',E_MINUS_PROFILE_VERSION],['evaluation_ref',ownValue(input,'evaluation_ref',null)],['observation_ref',ownValue(input,'observation_ref',null)]];
  if(ownValue(input,'profile_version')!==E_MINUS_PROFILE_VERSION||!text(ownValue(input,'evaluation_ref'))||!text(ownValue(input,'observation_ref')))return indeterminate('EVALUATION_IDENTITY_INCOMPLETE',base);
@@ -117,8 +117,18 @@ function evaluateSafe(input){
  if(dueCutoff<due.ordinal)return freeze(object([...base,['status','NOT_DUE'],['code','EXPECTATION_NOT_DUE'],['qualified_absence',false],['candidate',null]]));
  if(dueCutoff<temporal.from_ordinal||dueCutoff>temporal.through_ordinal)return indeterminate('EXPECTATION_NOT_APPLICABLE_AT_CUTOFF',base);
  const inspected=[],considered=[],matches=[],schemaBindings=[],cutoffs=[],effectiveSources=[];
- for(const sourceScope of scope.sources){
-  const sourceRef=sourceScope.source_ref,window=ownValue(sourceScope,'window'),cutoff=ownValue(sourceScope,'cutoff_ordinal');
+ // The fixture supplies a reading bound to this consultation, outside the search request.
+ let searchTime;
+ if(fixtureClock!==undefined){
+  if(!fixtureClock||fixtureClock.evaluation_ref!==input.evaluation_ref||
+     fixtureClock.observation_ref!==input.observation_ref||fixtureClock.procedure_ref!==scope.procedure_ref||
+     fixtureClock.procedure_version!==scope.procedure_version||
+     typeof fixtureClock.search_executed_at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(fixtureClock.search_executed_at)){
+   return indeterminate('TEMPORAL_SEARCH_CLOCK_UNBOUND',base);
+  }
+  searchTime=fixtureClock.search_executed_at;
+ }
+ for(const sourceScope of scope.sources){  const sourceRef=sourceScope.source_ref,window=ownValue(sourceScope,'window'),cutoff=ownValue(sourceScope,'cutoff_ordinal');
   const sources=snapshot.sources.filter(item=>item.source_ref===sourceRef);if(sources.length!==1)return indeterminate(sources.length?'SOURCE_AMBIGUOUS':'SOURCE_NOT_FOUND',base);const source=sources[0];
   if(!integer(ownValue(source,'complete_through_ordinal'))||source.complete_through_ordinal<cutoff||!Array.isArray(ownValue(source,'records')))return indeterminate('SOURCE_INCOMPLETE',base);
   const consulted=[];for(const record of source.records){const ordinal=ownValue(record,'ordinal');if(typeof ordinal!=='number'||!Number.isFinite(ordinal))return indeterminate('SOURCE_RECORD_ORDINAL_INDETERMINATE',base);if(ordinal<window.from_ordinal||ordinal>cutoff)continue;if(!integer(ordinal))return indeterminate('SOURCE_RECORD_ORDINAL_INDETERMINATE',base);consulted.push(record);}consulted.sort((a,b)=>a.ordinal-b.ordinal);
@@ -143,7 +153,7 @@ function evaluateSafe(input){
  const effectiveSnapshot=object([['snapshot_ref',snapshot.snapshot_ref],['version',snapshot.version],['predecessor_snapshot_ref',object([['snapshot_ref',priorSnapshot.snapshot_ref],['version',priorSnapshot.version],['digest',priorSnapshot.digest]])],['sources',effectiveSources]]),priorExpectationBinding=object([['snapshot_ref',priorSnapshot.snapshot_ref],['version',priorSnapshot.version],['digest',priorSnapshot.digest],['expectation_record',priorExpectationRecords[0]]]);
  const expectationDigest=digestEvaluationData(expectation),priorExpectationDigest=digestEvaluationData(priorExpectationBinding),provenanceDigest=digestEvaluationData(provenanceResolution.value),scopeDigest=digestEvaluationData(scope),procedureDigest=digestEvaluationData(procedure),effectiveSnapshotDigest=digestEvaluationData(effectiveSnapshot),effectiveSchemasDigest=digestEvaluationData(effectiveSchemas),inspectedDigest=digestEvaluationData(inspected),consideredDigest=digestEvaluationData(considered),matchesDigest=digestEvaluationData(matches),cutoffsDigest=digestEvaluationData(cutoffs);
  const status=matches.length?'PRESENT':'ABSENT',code=matches.length?'MATCH_PRESENT':'QUALIFIED_ABSENCE_PREPARED';
- const observation=object([['observation_ref',input.observation_ref],['evaluation_ref',input.evaluation_ref],['status',status],['due_status',dueStatus],['schema_ref',scope.schema_ref],['schema_version',scope.schema_version],['cutoffs',cutoffs],['inspected_records',inspected],['considered_records',considered],['matches',matches],['schema_bindings',schemaBindings],['component_digests',object([['expectation',expectationDigest],['prior_expectation',priorExpectationDigest],['provenance',provenanceDigest],['scope',scopeDigest],['procedure',procedureDigest],['effective_snapshot',effectiveSnapshotDigest],['effective_schemas',effectiveSchemasDigest],['inspected_records',inspectedDigest],['considered_records',consideredDigest],['matches',matchesDigest],['cutoffs',cutoffsDigest]])]]);
+ const observation=object([['observation_ref',input.observation_ref],['evaluation_ref',input.evaluation_ref],['status',status],['due_status',dueStatus],...(searchTime===undefined?[]:[['search_executed_at',searchTime]]),['schema_ref',scope.schema_ref],['schema_version',scope.schema_version],['cutoffs',cutoffs],['inspected_records',inspected],['considered_records',considered],['matches',matches],['schema_bindings',schemaBindings],['component_digests',object([['expectation',expectationDigest],['prior_expectation',priorExpectationDigest],['provenance',provenanceDigest],['scope',scopeDigest],['procedure',procedureDigest],['effective_snapshot',effectiveSnapshotDigest],['effective_schemas',effectiveSchemasDigest],['inspected_records',inspectedDigest],['considered_records',consideredDigest],['matches',matchesDigest],['cutoffs',cutoffsDigest]])]]);
  const observationDigest=digestEvaluationData(observation),proofRef=`${input.evaluation_ref}:proof:v1`,proofBase=object([['proof_ref',proofRef],['profile_version',E_MINUS_PROFILE_VERSION],['evaluation_ref',input.evaluation_ref],['observation_ref',input.observation_ref],['status',status],['schema_ref',scope.schema_ref],['schema_version',scope.schema_version],['observation_digest',observationDigest],['component_digests',observation.component_digests],['cutoffs',cutoffs],['inspected_records',inspected],['considered_records',considered],['matches',matches],['schema_bindings',schemaBindings]]),replayDigest=digestEvaluationData(proofBase);
  const proof=object([...Object.entries(proofBase),['replay_digest',replayDigest]]);
  let candidate=null;
@@ -152,4 +162,7 @@ function evaluateSafe(input){
 }
 
 export function evaluateConstitutiveEMinus(input){const safe=normalize(input);return evaluateSafe(safe);}
+export function evaluateFixtureTimedEMinus(input,clock){
+ return evaluateSafe(normalize(input),normalize(clock));
+}
 export function replayConstitutiveEMinus(input,expectedReplayDigest){const safeExpected=normalize(expectedReplayDigest),expected=typeof safeExpected==='string'&&/^[a-f0-9]{64}$/.test(safeExpected)?safeExpected:null,result=evaluateConstitutiveEMinus(input),actual=ownValue(ownValue(result,'proof',Object.create(null)),'replay_digest',null);return freeze(object([['matches',expected!==null&&actual===expected],['expected_replay_digest',expected],['actual_replay_digest',actual],['result',result]]));}

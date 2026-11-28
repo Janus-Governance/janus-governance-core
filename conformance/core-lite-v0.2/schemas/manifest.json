@@ -131,6 +131,24 @@
       "size_bytes": 928
     },
     {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json",
+      "path": "schemas/timed-decision-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "75e58070fa40d1be6f6277ba862a9cd8f9fff277ab0f9365ae48e95ff62ebf0d",
+      "size_bytes": 825
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/timed-search-observation.schema.json",
+      "path": "schemas/timed-search-observation.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "ef66e4d34bac9cb46bf77968c44a6b2e4750b91fd79558095cb0735af918d157",
+      "size_bytes": 898
+    },
+    {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json",
       "path": "schemas/versioned-e-minus-expectation.schema.json",
       "role": "STRUCTURAL_PROFILE",

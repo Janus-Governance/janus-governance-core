@@ -12,13 +12,16 @@
     "fixtures/qualified-omission-references.cases.json",
     "fixtures/canonical-log-records.cases.json",
     "fixtures/evidence-material.cases.json",
-    "fixtures/decision-role-review.cases.json"
+    "fixtures/decision-role-review.cases.json",
+    "fixtures/temporal-source.cases.json"
   ],
-  "case_count": 85,
+  "case_count": 91,
   "case_ids": [
     "audit-event-missing-event-id",
     "audit-event-missing-event-type",
     "audit-event-valid-minimal",
+    "bound-act-time",
+    "bound-act-time-missing",
     "canonical-audit-finding-missing-material",
     "canonical-audit-finding-valid",
     "canonical-audit-governance-event-missing-material",
@@ -53,6 +56,8 @@
     "e-minus-replaced-by-recorded-artifact",
     "e-plus-recorded-material",
     "e-plus-replaced-by-absence",
+    "executed-search-time",
+    "executed-search-time-missing",
     "expectation-missing-both-due-triggers",
     "expectation-missing-provenance",
     "expectation-missing-temporal-applicability",
@@ -100,6 +105,8 @@
     "versioned-e-minus-expectation-missing-applicability",
     "versioned-e-minus-expectation-missing-due",
     "versioned-e-minus-expectation-missing-provenance",
-    "versioned-e-minus-expectation-valid"
+    "versioned-e-minus-expectation-valid",
+    "writer-incorporation-time",
+    "writer-incorporation-time-missing"
   ]
 }
