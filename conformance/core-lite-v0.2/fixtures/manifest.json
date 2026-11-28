@@ -6,13 +6,20 @@
     "fixtures/human-decision.cases.json",
     "fixtures/omission-detected.cases.json",
     "fixtures/expectation.cases.json",
-    "fixtures/search-scope.cases.json"
+    "fixtures/search-scope.cases.json",
+    "fixtures/deterministic-search-scope.cases.json"
   ],
-  "case_count": 43,
+  "case_count": 49,
   "case_ids": [
     "audit-event-missing-event-id",
     "audit-event-missing-event-type",
     "audit-event-valid-minimal",
+    "deterministic-search-scope-missing-cutoff",
+    "deterministic-search-scope-missing-filters",
+    "deterministic-search-scope-missing-sources",
+    "deterministic-search-scope-missing-subject",
+    "deterministic-search-scope-missing-window",
+    "deterministic-search-scope-valid",
     "expectation-missing-both-due-triggers",
     "expectation-missing-provenance",
     "expectation-missing-temporal-applicability",

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json",
+  "title": "E− deterministic search scope for the ordinal test profile",
+  "$comment": "Validates the five scope fields consumed by the existing ordinal E− evaluator. Relational checks and record selection belong to the evaluator. This test-vector schema preserves the Core authority boundary.",
+  "type": "object",
+  "required": [
+    "sources",
+    "subject_ref",
+    "filters"
+  ],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_ref",
+          "window",
+          "cutoff_ordinal"
+        ],
+        "properties": {
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "window": {
+            "type": "object",
+            "required": [
+              "from_ordinal",
+              "through_ordinal"
+            ],
+            "properties": {
+              "from_ordinal": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "through_ordinal": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "cutoff_ordinal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    },
+    "subject_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "filters": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "patternProperties": {
+        "^": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

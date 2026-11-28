@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { E_MINUS_PROFILE_VERSION,digestEvaluationData,evaluateConstitutiveEMinus,replayConstitutiveEMinus,stableEvaluationData } from '../lib/e-minus-evaluator.mjs';
 
 const baseInput=()=>({
@@ -110,3 +111,97 @@ test('hostile values are rejected without executing traps or accessors',()=>{for
 test('future nested proxies and accessors remain globally hostile without executing code',()=>{for(const target of ['record','schema']){const proxyCounter={count:0},proxy=new Proxy({}, {get(){proxyCounter.count++;throw new Error('TRAP_EXECUTED');},ownKeys(){proxyCounter.count++;throw new Error('TRAP_EXECUTED');}}),proxyInput=baseInput();if(target==='record')proxyInput.snapshot.sources[0].records.push(proxy);else proxyInput.schema_history.push(proxy);assert.throws(()=>evaluateConstitutiveEMinus(proxyInput),/INVALID_E_MINUS_INPUT/);assert.equal(proxyCounter.count,0);const accessorCounter={count:0},accessor=ownAccessor(target==='record'?'ordinal':'applicable_from_ordinal','get',accessorCounter),accessorInput=baseInput();if(target==='record')accessorInput.snapshot.sources[0].records.push(accessor);else accessorInput.schema_history.push(accessor);assert.throws(()=>evaluateConstitutiveEMinus(accessorInput),/INVALID_E_MINUS_INPUT/);assert.equal(accessorCounter.count,0);}});
 test('functions symbols cycles sparse arrays custom prototypes and unstable numbers fail closed',()=>{for(const hostile of [()=>true,Symbol('x'),undefined,1n,NaN,Infinity,-Infinity,-0]){const input=baseInput();input.extra=hostile;assert.throws(()=>evaluateConstitutiveEMinus(input),/INVALID_E_MINUS_INPUT/);}const cycle=baseInput();cycle.self=cycle;assert.throws(()=>evaluateConstitutiveEMinus(cycle),/INVALID_E_MINUS_INPUT/);const symbol=baseInput();Object.defineProperty(symbol,Symbol('x'),{value:true,enumerable:true});assert.throws(()=>evaluateConstitutiveEMinus(symbol),/INVALID_E_MINUS_INPUT/);const sparse=baseInput();sparse.scopes=new Array(2);sparse.scopes[1]=baseInput().scopes[0];assert.throws(()=>evaluateConstitutiveEMinus(sparse),/INVALID_E_MINUS_INPUT/);const custom=Object.create({});Object.assign(custom,baseInput());assert.throws(()=>evaluateConstitutiveEMinus(custom),/INVALID_E_MINUS_INPUT/);});
 test('external mutation cannot alter frozen result or prior deterministic bytes',()=>{const input=baseInput(),result=evaluateConstitutiveEMinus(input),bytes=stableEvaluationData(result);input.snapshot.sources[0].records[0].identity='external-change';assert.equal(stableEvaluationData(result),bytes);assert.throws(()=>{result.proof.replay_digest='changed';});});
+
+const scopeFixtures=JSON.parse(readFileSync(new URL(
+ '../../../conformance/core-lite-v0.2/fixtures/deterministic-search-scope.cases.json',import.meta.url),'utf8')).cases;
+const scopeFixture=label=>structuredClone(scopeFixtures.find(item=>item.case_id==='deterministic-search-scope-'+label).instance);
+
+function runBoundScope(input){
+ const bytes=stableEvaluationData(input);
+ const output=evaluateConstitutiveEMinus(input);
+ assert.equal(stableEvaluationData(input),bytes);
+ assert.ok(Object.isFrozen(output));
+ return output;
+}
+
+function assertScopeFieldRequired(field,code){
+ const input=baseInput();
+ input.scopes[0]=scopeFixture('missing-'+field);
+ const {status,code:actual,candidate}=runBoundScope(input);
+ assert.deepEqual([status,actual,candidate],['INDETERMINATE',code,null]);
+ let executed=0;
+ const accessor={get hidden(){executed++;return true;}};
+ const proxy=new Proxy(scopeFixture('valid'),{ownKeys(){executed++;return [];}});
+ for(const hostile of [accessor,proxy]){
+  assert.throws(()=>evaluateConstitutiveEMinus({...input,scopes:[hostile]}),/INVALID_E_MINUS_INPUT/);
+ }
+ assert.equal(executed,0);
+}
+
+function declaredScope(){
+ const input=baseInput();
+ assert.deepEqual(input.scopes[0],scopeFixture('valid'));
+ input.scopes[0]=scopeFixture('valid');
+ return input;
+}
+
+function addMatch(input,ordinal){
+ input.snapshot.sources[0].records.push({identity:'in-scope-match',ordinal,
+  subject_ref:'subject-1',fields:{record_kind:'expected-kind'}});
+}
+
+function assertScopeSelection(input,alterScope,matchSource,matchIdentity){
+ const outside=structuredClone(input);
+ alterScope(outside.scopes[0]);
+ assert.deepEqual({...outside,scopes:input.scopes},input);
+ const present=runBoundScope(input);
+ assert.equal(present.status,'PRESENT');
+ assert.equal(present.candidate,null);
+ assert.deepEqual(present.observation.matches.map(({source_ref,identity})=>[source_ref,identity]),[[matchSource,matchIdentity]]);
+ const absent=runBoundScope(outside);
+ assert.equal(absent.status,'ABSENT');
+ assert.equal(absent.qualified_absence,true);
+ assert.deepEqual(absent.observation.matches,[]);
+ assert.deepEqual(replayConstitutiveEMinus(outside,absent.proof.replay_digest).matches,true);
+ return {present,absent};
+}
+
+test('D069-deterministic-scope-sources',()=>{
+ assertScopeFieldRequired('sources','SCOPE_SOURCES_INVALID');
+ const input=declaredScope(),source='AUDIT_LOG';
+ input.scopes[0].sources.push({source_ref:source,window:{from_ordinal:1,through_ordinal:9},cutoff_ordinal:9});
+ input.snapshot.sources.push({source_ref:source,complete_through_ordinal:9,records:[
+  {identity:'auxiliary-match',ordinal:4,subject_ref:'subject-1',fields:{record_kind:'expected-kind'}}
+ ]});
+ const context=schemaWithDigest({schema_context_ref:'audit-context',version:'v1',source_ref:source,
+  applicable_from_ordinal:1,applicable_through_ordinal:9});
+ input.schema_history.push(context);
+ input.scopes[0].schema_context_refs.push(context.schema_context_ref);
+ const {absent}=assertScopeSelection(input,scope=>scope.sources.pop(),source,'auxiliary-match');
+ assert.deepEqual(absent.observation.cutoffs.map(({source_ref})=>source_ref),['MANAGEMENT_LOG']);
+});
+test('D070-deterministic-scope-subject',()=>{
+ assertScopeFieldRequired('subject','SCOPE_INCOMPLETE');
+ const input=declaredScope();addMatch(input,24);
+ assertScopeSelection(input,scope=>{scope.subject_ref='unrelated-subject';},'MANAGEMENT_LOG','in-scope-match');
+});
+test('D071-deterministic-scope-filters',()=>{
+ assertScopeFieldRequired('filters','SCOPE_INCOMPLETE');
+ const input=declaredScope();addMatch(input,24);
+ assertScopeSelection(input,scope=>{scope.filters.record_kind='different-kind';},'MANAGEMENT_LOG','in-scope-match');
+});
+test('D072-deterministic-scope-window',()=>{
+ assertScopeFieldRequired('window','SCOPE_INCOMPLETE');
+ const input=declaredScope();input.snapshot.sources[0].records[0].ordinal=14;addMatch(input,12);
+ const {absent}=assertScopeSelection(input,scope=>{scope.sources[0].window.from_ordinal=13;},
+  'MANAGEMENT_LOG','in-scope-match');
+ assert.ok(absent.observation.inspected_records.every(({ordinal})=>ordinal>=13));
+});
+test('D073-deterministic-scope-cutoff',()=>{
+ assertScopeFieldRequired('cutoff','SCOPE_INCOMPLETE');
+ const input=declaredScope();addMatch(input,35);
+ const {absent}=assertScopeSelection(input,scope=>{scope.sources[0].cutoff_ordinal=34;},
+  'MANAGEMENT_LOG','in-scope-match');
+ assert.equal(absent.observation.cutoffs[0].cutoff_ordinal,34);
+ assert.equal(absent.observation.due_status,'DUE');
+});

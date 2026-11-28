@@ -20,20 +20,20 @@
     "REQUIREMENT_COMPLETE"
   ],
   "finding_counts": {
-    "MISSING_SCHEMA": 27,
-    "MISSING_POSITIVE_FIXTURE": 32,
-    "MISSING_NEGATIVE_FIXTURE": 32,
-    "MISSING_TEST": 59,
+    "MISSING_SCHEMA": 22,
+    "MISSING_POSITIVE_FIXTURE": 27,
+    "MISSING_NEGATIVE_FIXTURE": 27,
+    "MISSING_TEST": 54,
     "HUMAN_REVIEW_REQUIRED": 27,
     "FRAMEWORK_PROFILE_REQUIRED": 5,
     "NON_GATING_CAPABILITY": 2
   },
   "coverage_marker_counts": {
-    "STRUCTURAL_SCHEMA_COVERED": 21,
-    "PROJECTION_COVERED": 10,
+    "STRUCTURAL_SCHEMA_COVERED": 26,
+    "PROJECTION_COVERED": 5,
     "STATEFUL_SCENARIO_COVERED": 74,
     "STATEFUL_PROJECTION_COVERED": 0,
-    "REQUIREMENT_COMPLETE": 95
+    "REQUIREMENT_COMPLETE": 100
   },
   "entries": [
     {
@@ -3392,30 +3392,31 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "PROJECTION_COVERED",
+      "coverage_state": "REQUIREMENT_COMPLETE",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
       ],
       "positive_fixture_refs": [
-        "search-scope-valid-complete"
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
       ],
       "negative_fixture_refs": [
-        "search-scope-missing-sources"
+        "search-scope-missing-sources",
+        "deterministic-search-scope-missing-sources"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D069-deterministic-scope-sources",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
       ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3428,30 +3429,31 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "PROJECTION_COVERED",
+      "coverage_state": "REQUIREMENT_COMPLETE",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
       ],
       "positive_fixture_refs": [
-        "search-scope-valid-complete"
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
       ],
       "negative_fixture_refs": [
-        "search-scope-missing-subject"
+        "search-scope-missing-subject",
+        "deterministic-search-scope-missing-subject"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D070-deterministic-scope-subject",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
       ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3464,30 +3466,31 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "PROJECTION_COVERED",
+      "coverage_state": "REQUIREMENT_COMPLETE",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
       ],
       "positive_fixture_refs": [
-        "search-scope-valid-complete"
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
       ],
       "negative_fixture_refs": [
-        "search-scope-missing-filters"
+        "search-scope-missing-filters",
+        "deterministic-search-scope-missing-filters"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D071-deterministic-scope-filters",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
       ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3500,30 +3503,31 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "PROJECTION_COVERED",
+      "coverage_state": "REQUIREMENT_COMPLETE",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
       ],
       "positive_fixture_refs": [
-        "search-scope-valid-complete"
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
       ],
       "negative_fixture_refs": [
-        "search-scope-missing-window"
+        "search-scope-missing-window",
+        "deterministic-search-scope-missing-window"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D072-deterministic-scope-window",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
       ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3536,30 +3540,31 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "PROJECTION_COVERED",
+      "coverage_state": "REQUIREMENT_COMPLETE",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "findings": [],
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
       ],
       "positive_fixture_refs": [
-        "search-scope-valid-complete"
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
       ],
       "negative_fixture_refs": [
-        "search-scope-missing-cutoff"
+        "search-scope-missing-cutoff",
+        "deterministic-search-scope-missing-cutoff"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D073-deterministic-scope-cutoff",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
       ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],

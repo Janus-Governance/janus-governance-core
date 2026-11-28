@@ -12,6 +12,7 @@ const searchScopeId='https://janus.invalid/conformance/core-lite-v0.2/search-sco
 const profileDefsId='https://janus.invalid/conformance/core-lite-v0.2/profile-defs.schema.json';
 const expectedInventory=new Map([
  ['https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json','STRUCTURAL_PROFILE'],
+ ['https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json','STRUCTURAL_PROFILE'],
  [expectationId,'PROJECTION_ONLY'],
  ['https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json','STRUCTURAL_PROFILE'],
  ['https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json','STRUCTURAL_PROFILE'],

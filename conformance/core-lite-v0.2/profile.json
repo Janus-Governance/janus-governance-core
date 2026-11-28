@@ -47,10 +47,10 @@
     "direct_dependencies": {
       "ajv": "8.20.0"
     },
-    "schema_count": 6,
-    "fixture_case_count": 43,
-    "structurally_complete_requirements": 21,
-    "projection_covered_requirements": 10,
+    "schema_count": 7,
+    "fixture_case_count": 49,
+    "structurally_complete_requirements": 26,
+    "projection_covered_requirements": 5,
     "conformance_claimed": false
   },
   "stateful_history_reference_foundation": {
