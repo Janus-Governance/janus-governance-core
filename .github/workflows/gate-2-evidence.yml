@@ -10,6 +10,7 @@ on:
       - conformance/core-lite-v0.2/coverage-matrix.json
       - conformance/core-lite-v0.2/fixtures/manifest.json
       - conformance/core-lite-v0.2/fixtures/deterministic-search-scope.cases.json
+      - conformance/core-lite-v0.2/fixtures/versioned-e-minus-expectation.cases.json
       - conformance/core-lite-v0.2/fixtures/omission-detected.cases.json
       - conformance/core-lite-v0.2/profile.json
       - conformance/core-lite-v0.2/requirements.json
@@ -17,6 +18,7 @@ on:
       - conformance/core-lite-v0.2/scenarios/manifest.json
       - conformance/core-lite-v0.2/schemas/manifest.json
       - conformance/core-lite-v0.2/schemas/deterministic-search-scope.schema.json
+      - conformance/core-lite-v0.2/schemas/versioned-e-minus-expectation.schema.json
       - conformance/core-lite-v0.2/schemas/omission-detected.schema.json
       - tools/core-conformance/ci-gate2-evidence.mjs
       - tools/core-conformance/gate-2-status.mjs
