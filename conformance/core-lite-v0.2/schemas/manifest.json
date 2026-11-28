@@ -19,8 +19,8 @@
       "role": "STRUCTURAL_PROFILE",
       "dialect": "https://json-schema.org/draft/2020-12/schema",
       "algorithm": "sha256",
-      "digest": "1b7f3030e3805ecf6405688cdbb8b9704e9195a94d232e56c6036cd46d4f9b93",
-      "size_bytes": 2074
+      "digest": "20d3502f10c2e8c4a90898280c2beacc3324cb91946f19aea2ae818a7e9efc18",
+      "size_bytes": 2300
     },
     {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
@@ -57,6 +57,15 @@
       "algorithm": "sha256",
       "digest": "2ba03e788e8199f7bfa5490d1e1ce5f80b50459e97c6b6e8e26170e76937f118",
       "size_bytes": 874
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+      "path": "schemas/qualified-omission-references.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "c31d57799eb082affc1ec8cf2d6ef4661023ed1c41512398f86649a7cec035a0",
+      "size_bytes": 2100
     },
     {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",

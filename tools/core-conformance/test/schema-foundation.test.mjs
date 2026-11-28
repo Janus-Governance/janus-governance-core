@@ -44,8 +44,8 @@ test('D084-only-own-time',()=>{
  assert.equal(compile(true)(negative.instance),true);
 });
 test('exact dependency envelope and deterministic schema output',()=>{const lock=validateDependencyLock();assert.equal(lock.lockfileVersion,3);assert.deepEqual(lock.packages.map(x=>x.name),['ajv','fast-deep-equal','fast-uri','json-schema-traverse','require-from-string']);assert.equal(schemaFoundationOutput(),schemaFoundationOutput());});
-test('all manifest fixtures pass under strict Ajv 2020-12',()=>{const result=runSchemaFoundation();assert.equal(result.classification,'SCHEMA_FOUNDATION_PASS_NOT_CONFORMANCE');assert.equal(result.conformance_claimed,false);assert.equal(result.reciprocal_traceability,true);assert.equal(result.schema_count,8);assert.equal(result.fixture_count,53);assert.ok(result.results.every(x=>x.result==='PASS'));});
-test('fixture contract and coverage traceability are exact',()=>{const{catalog,matrix}=validateCatalog();const fixtureManifest=JSON.parse(fs.readFileSync(path.join(repoRoot,'conformance/core-lite-v0.2/fixtures/manifest.json'),'utf8')),omission=json('conformance/core-lite-v0.2/fixtures/omission-detected.cases.json'),d078=catalog.requirements.find(x=>x.requirement_id==='JN-CORE-0_2-REQ-D078'),entry=matrix.entries.find(x=>x.requirement_id===d078.requirement_id),positive=omission.cases.find(x=>x.case_id==='omission-detected-valid-minimal'),negative=omission.cases.find(x=>x.case_id==='omission-detected-wrong-event-type');assert.equal(fixtureManifest.authority,'AUTHORITATIVE_FOR_FIXTURE_EXECUTION');assert.equal(fixtureManifest.case_count,53);assert.equal(structuralCoverageIds.length,29);assert.equal(projectionCoverageIds.length,2);assert.deepEqual(d078.schema_refs,['https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json']);assert.deepEqual(d078.positive_fixture_refs,[positive.case_id]);assert.deepEqual(d078.negative_fixture_refs,[negative.case_id]);assert.ok(positive.requirement_ids.includes(d078.requirement_id));assert.ok(negative.requirement_ids.includes(d078.requirement_id));assert.equal(positive.instance.event_type,'OMISSION_DETECTED');assert.notEqual(negative.instance.event_type,'OMISSION_DETECTED');assert.deepEqual(entry.positive_fixture_refs,d078.positive_fixture_refs);assert.deepEqual(entry.negative_fixture_refs,d078.negative_fixture_refs);for(const id of [...structuralCoverageIds,...projectionCoverageIds]){const r=catalog.requirements.find(x=>x.requirement_id===id),e=matrix.entries.find(x=>x.requirement_id===id);assert.ok(r&&e&&r.schema_refs.length&&r.positive_fixture_refs.length&&r.test_refs.length);}});
+test('all manifest fixtures pass under strict Ajv 2020-12',()=>{const result=runSchemaFoundation();assert.equal(result.classification,'SCHEMA_FOUNDATION_PASS_NOT_CONFORMANCE');assert.equal(result.conformance_claimed,false);assert.equal(result.reciprocal_traceability,true);assert.equal(result.schema_count,9);assert.equal(result.fixture_count,59);assert.ok(result.results.every(x=>x.result==='PASS'));});
+test('fixture contract and coverage traceability are exact',()=>{const{catalog,matrix}=validateCatalog();const fixtureManifest=JSON.parse(fs.readFileSync(path.join(repoRoot,'conformance/core-lite-v0.2/fixtures/manifest.json'),'utf8')),omission=json('conformance/core-lite-v0.2/fixtures/omission-detected.cases.json'),d078=catalog.requirements.find(x=>x.requirement_id==='JN-CORE-0_2-REQ-D078'),entry=matrix.entries.find(x=>x.requirement_id===d078.requirement_id),positive=omission.cases.find(x=>x.case_id==='omission-detected-valid-minimal'),negative=omission.cases.find(x=>x.case_id==='omission-detected-wrong-event-type');assert.equal(fixtureManifest.authority,'AUTHORITATIVE_FOR_FIXTURE_EXECUTION');assert.equal(fixtureManifest.case_count,59);assert.equal(structuralCoverageIds.length,33);assert.equal(projectionCoverageIds.length,0);assert.deepEqual(d078.schema_refs,['https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json']);assert.deepEqual(d078.positive_fixture_refs,[positive.case_id]);assert.deepEqual(d078.negative_fixture_refs,[negative.case_id]);assert.ok(positive.requirement_ids.includes(d078.requirement_id));assert.ok(negative.requirement_ids.includes(d078.requirement_id));assert.equal(positive.instance.event_type,'OMISSION_DETECTED');assert.notEqual(negative.instance.event_type,'OMISSION_DETECTED');assert.deepEqual(entry.positive_fixture_refs,d078.positive_fixture_refs);assert.deepEqual(entry.negative_fixture_refs,d078.negative_fixture_refs);for(const id of [...structuralCoverageIds,...projectionCoverageIds]){const r=catalog.requirements.find(x=>x.requirement_id===id),e=matrix.entries.find(x=>x.requirement_id===id);assert.ok(r&&e&&r.schema_refs.length&&r.positive_fixture_refs.length&&r.test_refs.length);}});
 test('profile schemas do not claim forbidden Core semantics',()=>{const dir=path.join(repoRoot,'conformance/core-lite-v0.2/schemas');const text=fs.readdirSync(dir).filter(x=>x.endsWith('.schema.json')).map(x=>fs.readFileSync(path.join(dir,x),'utf8')).join('\n');for(const forbidden of ['HUMAN_VERDICT','AI_SUGGESTION','ACER','uniqueItems','additionalProperties'])assert.equal(text.includes(forbidden),false);assert.equal(text.includes('format'),false);});
 test('profile truthfully binds the locked schema foundation and governed state',()=>{const{catalog,profile}=validateCatalog(),inputs={schemaManifest:json('conformance/core-lite-v0.2/schemas/manifest.json'),fixtureManifest:json('conformance/core-lite-v0.2/fixtures/manifest.json'),pkg:json('tools/core-conformance/package.json'),lock:json('tools/core-conformance/package-lock.json')};const rejects=(change,inputChange=()=>{})=>{const p=structuredClone(profile),i=structuredClone(inputs);change(p);inputChange(i);assert.throws(()=>validateProfileConsistency(p,catalog,i));};assert.equal(validateProfileConsistency(profile,catalog,inputs),true);rejects(p=>p.dependencies={ajv:'8.19.0'});rejects(()=>{},i=>i.pkg.dependencies={ajv:'8.19.0'});rejects(()=>{},i=>i.lock.packages[''].dependencies={ajv:'8.19.0'});rejects(p=>p.schema_foundation.direct_dependencies={ajv:'8.19.0'});rejects(p=>p.excluded.unshift('CONFORMANCE_EVENT_SCHEMAS'));rejects(p=>p.excluded.unshift('CONFORMANCE_FIXTURES'));rejects(p=>p.schema_foundation.schema_count++);rejects(p=>p.schema_foundation.fixture_case_count++);rejects(p=>p.schema_foundation.structurally_complete_requirements++);rejects(p=>p.schema_foundation.projection_covered_requirements++);rejects(p=>p.schema_foundation.conformance_claimed=true);rejects(p=>p.gate_state.lifecycle='CLOSED');rejects(p=>p.gate_state.technical_verdict='PASS');});
 test('manifest resolver rejects traversal, symlinks, type confusion and inventory mutations',()=>{const temp=fs.mkdtempSync(path.join(os.tmpdir(),'janus-schema-containment-')),root=path.join(temp,'root'),outside=path.join(temp,'outside');try{fs.mkdirSync(path.join(root,'schemas'),{recursive:true});fs.mkdirSync(path.join(root,'fixtures'),{recursive:true});fs.mkdirSync(path.join(root,'nested','deep'),{recursive:true});fs.mkdirSync(path.join(root,'other'),{recursive:true});fs.mkdirSync(outside);const schema={$schema:'https://json-schema.org/draft/2020-12/schema',$id:'https://janus.invalid/test/a.schema.json',type:'object'};fs.writeFileSync(path.join(root,'schemas','a.schema.json'),JSON.stringify(schema));fs.writeFileSync(path.join(root,'fixtures','a.cases.json'),JSON.stringify({cases:[{case_id:'case-a'}]}));fs.writeFileSync(path.join(root,'nested','deep','valid.json'),JSON.stringify({valid:true}));fs.writeFileSync(path.join(root,'other','outside.schema.json'),JSON.stringify(schema));fs.writeFileSync(path.join(root,'other','outside.cases.json'),JSON.stringify({cases:[]}));fs.writeFileSync(path.join(outside,'linked.json'),JSON.stringify({linked:true}));fs.symlinkSync(path.join(outside,'linked.json'),path.join(root,'final-link.json'));fs.symlinkSync(outside,path.join(root,'intermediate-link'));
@@ -59,8 +59,8 @@ test('deterministic-scope-field-guards',()=>{
  const compile=value=>new Ajv2020({strict:true,allErrors:true,coerceTypes:false,useDefaults:false,removeAdditional:false}).compile(value);
  const validate=compile(schema);
  assert.equal(validate(positive.instance),true);
- assert.equal(negatives.length,5);
- const fields=['source_ref','subject_ref','filters','window','cutoff_ordinal'];
+ assert.equal(negatives.length,7);
+ const fields=['source_ref','subject_ref','filters','window','cutoff_ordinal','procedure_ref','procedure_version'];
  for(const [index,fixture] of negatives.entries()){
   const field=fields[index],nested=fixture.expected_instance_path==='/sources/0';
   const control=structuredClone(positive.instance);
@@ -95,6 +95,36 @@ test('versioned-expectation-field-guards',()=>{
    [['required',fixture.expected_instance_path,field]]);
   const ablated=structuredClone(schema);
   const group=parent?ablated.properties[parent]:ablated;
+  group.required=group.required.filter(item=>item!==field);
+  assert.equal(compile(ablated)(fixture.instance),true);
+ }
+});
+
+test('qualified-omission-reference-field-guards',()=>{
+ const dir='conformance/core-lite-v0.2/';
+ const schema=json(dir+'schemas/qualified-omission-references.schema.json');
+ const [positive,...negatives]=json(dir+'fixtures/qualified-omission-references.cases.json').cases;
+ const compile=value=>{
+  const ajv=new Ajv2020({strict:true,allErrors:true,coerceTypes:false,useDefaults:false,removeAdditional:false});
+  for(const name of ['profile-defs','audit-event','omission-detected']){
+   ajv.addSchema(json(dir+'schemas/'+name+'.schema.json'));
+  }
+  return ajv.compile(value);
+ };
+ const validate=compile(schema);
+ assert.equal(validate(positive.instance),true);
+ assert.equal(negatives.length,3);
+ const fields=['expectation_version','scope_version','cutoff_ordinal'];
+ for(const [index,fixture] of negatives.entries()){
+  const field=fields[index],nested=fixture.expected_instance_path==='/assertion_boundary/cutoffs/0';
+  const control=structuredClone(positive.instance);
+  delete (nested?control.assertion_boundary.cutoffs[0]:control)[field];
+  assert.deepEqual(control,fixture.instance);
+  assert.equal(validate(fixture.instance),false);
+  assert.deepEqual(validate.errors.map(({keyword,instancePath,params})=>[keyword,instancePath,params.missingProperty]),
+   [['required',fixture.expected_instance_path,field]]);
+  const ablated=structuredClone(schema),constraints=ablated.allOf[1];
+  const group=nested?constraints.properties.assertion_boundary.properties.cutoffs.items:constraints;
   group.required=group.required.filter(item=>item!==field);
   assert.equal(compile(ablated)(fixture.instance),true);
  }

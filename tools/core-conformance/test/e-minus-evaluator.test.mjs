@@ -281,3 +281,46 @@ test('D068-versioned-expectation-due',()=>{
  assert.equal(output.code,'EXPECTATION_NOT_DUE');
  assert.equal(output.candidate,null);
 });
+
+function assertResolvedProcedure(input){
+ const observed=runBoundScope(input);
+ assert.equal(observed.status,'ABSENT');
+ assert.equal(observed.qualified_absence,true);
+ assert.equal(observed.observation.inspected_records[0].identity,'noise-1');
+ assert.equal(observed.proof.component_digests.procedure,digestEvaluationData(input.procedures[0]));
+ assert.equal(replayConstitutiveEMinus(input,observed.proof.replay_digest).matches,true);
+ return observed;
+}
+
+function assertUnresolvedProcedure(input,code){
+ const output=runBoundScope(input);
+ assert.equal(output.status,'INDETERMINATE');
+ assert.equal(output.code,code);
+ assert.equal(output.candidate,null);
+}
+
+test('D074-resolved-scope-procedure',()=>{
+ assertScopeFieldRequired('procedure','SCOPE_INCOMPLETE');
+ const input=declaredScope();
+ input.procedures.push({procedure_ref:'other-procedure',version:'v1',kind:'UNSUPPORTED_IN_THIS_PROFILE'});
+ assert.equal(assertResolvedProcedure(input).candidate.procedure_ref,'procedure-1');
+ const other=structuredClone(input);
+ other.scopes[0].procedure_ref='other-procedure';
+ assertUnresolvedProcedure(other,'PROCEDURE_UNSUPPORTED');
+ const missing=structuredClone(input);
+ missing.scopes[0].procedure_ref='unknown-procedure';
+ assertUnresolvedProcedure(missing,'PROCEDURE_NOT_FOUND');
+});
+
+test('D075-resolved-scope-procedure-version',()=>{
+ assertScopeFieldRequired('procedure-version','SCOPE_INCOMPLETE');
+ const input=declaredScope();
+ input.procedures.push({procedure_ref:'procedure-1',version:'v2',kind:'UNSUPPORTED_IN_THIS_PROFILE'});
+ assert.equal(assertResolvedProcedure(input).candidate.procedure_version,'v1');
+ const other=structuredClone(input);
+ other.scopes[0].procedure_version='v2';
+ assertUnresolvedProcedure(other,'PROCEDURE_UNSUPPORTED');
+ const missing=structuredClone(input);
+ missing.scopes[0].procedure_version='v3';
+ assertUnresolvedProcedure(missing,'PROCEDURE_VERSION_MISMATCH');
+});

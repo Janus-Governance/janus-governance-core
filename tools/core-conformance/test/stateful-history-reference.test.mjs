@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createState,historyHash,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
 import { decodeCanonicalLog,encodeCanonicalLog } from '../lib/log-compaction.mjs';
 import { digestEvaluationData,evaluateConstitutiveEMinus } from '../lib/e-minus-evaluator.mjs';
+import { evaluateCanonicalOmission } from '../lib/canonical-omission-evidence.mjs';
 import { statefulCoverageIds,statefulProjectionIds,validateCatalog } from '../lib/contract.mjs';
 
 const toolDir=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),repoRoot=path.resolve(toolDir,'../..');
@@ -694,3 +695,83 @@ test('D047-D048-D051 object role boundaries are constitutive and fail closed',()
 test('E-plus support integration is read-only claim-bounded and hostile-input safe',()=>{const cases=load('conformance/core-lite-v0.2/scenarios/history-reference.cases.json'),claim=cases.scenarios.find(item=>item.scenario_id==='evaluate-e-plus-claim-support'),event=cases.scenarios.find(item=>item.scenario_id==='evaluate-e-plus-event-support');for(const scenario of [claim,event]){const copy=structuredClone(scenario),first=runScenario(scenario),second=runScenario(scenario);assert.deepEqual(first,second);assert.deepEqual(scenario,copy);assert.equal(first.accepted_steps,1);assert.equal(first.rejected_steps,1);assert.equal(stable(first.log_sizes),stable({MANAGEMENT_LOG:0,SCHEMA_LOG:0,AUDIT_LOG:0}));}const supplied=structuredClone(claim.preconditions),state=createState(supplied),before=historyHash(state),operation=structuredClone(claim.steps[0].operation),operationCopy=structuredClone(operation),accepted=applyOperation(state,operation);assert.equal(accepted.accepted,true);assert.equal(accepted.code,'E_PLUS_ARTIFACT_SUPPORT_VERIFIED');assert.equal(accepted.history_delta,0);assert.equal(accepted.before_hash,accepted.after_hash);assert.equal(historyHash(state),before);assert.deepEqual(operation,operationCopy);assert.equal(Object.isFrozen(state.preconditions.e_plus_registry),true);supplied.e_plus_registry.artifacts[0].version='changed';supplied.e_plus_registry.artifacts[0].content_base64='bXV0YXRlZA==';supplied.e_plus_registry.governance_events[0].subject_refs[0].subject_ref='changed';assert.equal(historyHash(state),before);assert.throws(()=>{state.preconditions.e_plus_registry.artifacts[0].version='mutated';});assert.equal(applyOperation(state,operation,{supports_claim:true}).code,'E_PLUS_CONTEXT_FIELDS');let getterCalls=0;const accessor=structuredClone(operation);Object.defineProperty(accessor,'subject_ref',{enumerable:true,get(){getterCalls++;return'claim-1';}});assert.throws(()=>applyOperation(state,accessor),{name:'TypeError',message:'INVALID_OPERATION_DATA'});assert.equal(getterCalls,0);let proxyTraps=0;const proxy=new Proxy(operation,{ownKeys(){proxyTraps++;return[];},getOwnPropertyDescriptor(){proxyTraps++;return undefined;}});assert.throws(()=>applyOperation(state,proxy),{name:'TypeError',message:'INVALID_OPERATION_DATA'});assert.equal(proxyTraps,0);const hostile={e_plus_registry:{}},nested=[];hostile.e_plus_registry.deep=nested;let cursor=nested;for(let index=0;index<80;index++){const next=[];cursor.push(next);cursor=next;}assert.throws(()=>createState(hostile),{name:'TypeError',message:'INVALID_PRECONDITIONS_DATA_DEPTH_LIMIT'});const{catalog}=validateCatalog();for(const id of claim.requirement_ids){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.ok(requirement.stateful_positive_scenario_refs.includes(claim.scenario_id));assert.ok(requirement.stateful_negative_scenario_refs.includes(claim.scenario_id));assert.deepEqual(requirement.stateful_test_refs,['tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration']);}assert.deepEqual(catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D101').stateful_positive_scenario_refs,[claim.scenario_id]);});
 test('D077-reproducible-observation-binding preserves exact stateful completion and projection allowlists',()=>{const{catalog}=validateCatalog();assert.equal(statefulCoverageIds.length,74);assert.equal(statefulProjectionIds.length,0);assert.deepEqual(statefulProjectionIds,[]);for(const id of statefulCoverageIds){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.ok(requirement.coverage_markers.includes('STATEFUL_SCENARIO_COVERED'));assert.ok(requirement.coverage_markers.includes('REQUIREMENT_COMPLETE'));assert.equal(requirement.coverage_status.length,0);}for(const id of statefulProjectionIds){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.deepEqual(requirement.coverage_markers,['STATEFUL_PROJECTION_COVERED']);assert.ok(requirement.coverage_status.length);}const d077=catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D077'),refs=['tools/core-conformance/test/e-minus-evaluator.test.mjs#D077-reproducible-observation','tools/core-conformance/test/stateful-history-reference.test.mjs#D077-reproducible-observation-binding'];assert.deepEqual(d077.coverage_markers,['STATEFUL_SCENARIO_COVERED','REQUIREMENT_COMPLETE']);assert.deepEqual(d077.stateful_coverage_markers,['STATEFUL_SCENARIO_COVERED']);assert.deepEqual(d077.stateful_positive_scenario_refs,['accept-fully-qualified-omission']);assert.deepEqual(d077.stateful_negative_scenario_refs,['reject-observation-nonreproducible']);assert.deepEqual(d077.test_refs,refs);assert.deepEqual(d077.stateful_test_refs,refs);const d010=catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D010');assert.equal(d010.implementation_status,'NOT_IMPLEMENTED');assert.deepEqual(d010.stateful_positive_scenario_refs,[]);assert.deepEqual(d010.stateful_negative_scenario_refs,[]);});
 test('check-stateful is byte-deterministic and does not claim conformance',()=>{const first=run(),second=run();assert.equal(first.status,0);assert.equal(second.status,0);assert.equal(first.stderr,'');assert.equal(second.stderr,'');assert.equal(first.stdout,second.stdout);const output=JSON.parse(first.stdout);assert.equal(output.scenario_count,86);assert.equal(output.scenario_runs_passed,86);assert.equal(output.stateful_complete_requirements,74);assert.equal(output.stateful_projection_requirements,0);assert.equal(output.technical_verdict,'NOT_EVALUATED');assert.equal(output.conformance_claimed,false);});
+
+function prepareQualifiedOmissionReferences(){
+ const {foundation,prepare}=canonicalOmissionVectors('record-the-material-e-minus-instance');
+ const {state:captured}=prepare();
+ const derived=evaluateCanonicalOmission(foundation.constitutive_evaluations[0],captured.logs);
+ assert.equal(derived.code,'CANONICAL_ABSENCE_EVIDENCE_DERIVED');
+ const {evidence_ref,version,digest}=derived.artifact;
+ const ref='writer-tech-1';
+ const writer=createAuditWriterFixture({
+  ...foundation,
+  constitutive_evaluations:[derived.evaluation],
+  evidence_artifacts:[{evidence_ref,version,digest,resolvable:true,immutable:true}]
+ },[ref]);
+ let state=writer.state;
+ for(const log of ['SCHEMA_LOG','MANAGEMENT_LOG']){
+  for(const record of captured.logs[log]){
+   const appended=applyOperation(state,{operation:'APPEND',log,record});
+   assert.equal(appended.code,'APPENDED');
+   state=appended.next_state;
+  }
+  assert.equal(stable(state.logs[log]),stable(captured.logs[log]));
+ }
+ const fixtures=load('conformance/core-lite-v0.2/fixtures/qualified-omission-references.cases.json').cases;
+ const payload=fixtures[0].instance;
+ assert.equal(stable(payload),stable({...derived.result.candidate,event_id:'bound-omission',recorded_at:'2026-11-08T00:00:00Z'}));
+ const write=(value,current=state)=>writer.writers[ref](current,{
+  operation:'APPEND',log:'AUDIT_LOG',record:{identity:'bound-omission',payload:value}
+ });
+ return {state,write,payload,derived,fixtures};
+}
+
+function assertOmissionRefRejected(state,write,payload,expected){
+ const before=stable(state),bytes=stable(payload);
+ const output=write(payload);
+ assert.equal(output.code,expected);
+ assertReevaluationUnchanged(state,output,expected,false);
+ assert.equal(stable(payload),bytes);
+ assert.equal(stable(state),before);
+}
+
+function assertOmissionRefAppended(state,write,payload){
+ const before=stable(state),bytes=stable(payload);
+ const outcome=write(payload);
+ assert.equal(outcome.code,'APPENDED');
+ assert.equal(outcome.accepted,true);
+ assert.equal(outcome.history_delta,1);
+ assert.equal(stable(outcome.next_state.logs.AUDIT_LOG[0].payload),bytes);
+ assert.equal(stable(state),before);
+ assert.equal(stable(payload),bytes);
+ let executed=0;
+ const getter={...payload,get expectation_ref(){executed++;return payload.expectation_ref;}};
+ const proxy=new Proxy(payload,{ownKeys(){executed++;return [];}});
+ for(const hostile of [getter,proxy])assert.throws(()=>write(hostile),/INVALID_OPERATION_DATA/);
+ assert.equal(executed,0);
+}
+
+test('D081-omission-binds-evaluated-expectation-version',()=>{
+ const {state,write,payload,derived,fixtures}=prepareQualifiedOmissionReferences();
+ const evaluated=derived.evaluation.expectations.find(row=>row.expectation_ref===derived.evaluation.expectation_ref&&
+  row.version===derived.evaluation.expectation_version);
+ assert.deepEqual([payload.expectation_ref,payload.expectation_version],[evaluated.expectation_ref,evaluated.version]);
+ assertOmissionRefRejected(state,write,{...payload,expectation_version:'v2'},'OMISSION_EVENT_REFS_MISMATCH');
+ assertOmissionRefRejected(state,write,fixtures[1].instance,'OMISSION_EVENT_REFS_MISMATCH');
+ assertOmissionRefAppended(state,write,payload);
+});
+
+test('D082-omission-binds-evaluated-scope-cutoff',()=>{
+ const {state,write,payload,derived,fixtures}=prepareQualifiedOmissionReferences();
+ const evaluated=derived.evaluation.scopes.find(row=>row.scope_ref===derived.evaluation.scope_ref&&
+  row.version===derived.evaluation.scope_version);
+ assert.deepEqual([payload.scope_ref,payload.scope_version],[evaluated.scope_ref,evaluated.version]);
+ assert.equal(stable(payload.assertion_boundary),stable({scope_ref:evaluated.scope_ref,cutoffs:derived.result.observation.cutoffs}));
+ assertOmissionRefRejected(state,write,{...payload,scope_version:'v2'},'OMISSION_EVENT_REFS_MISMATCH');
+ const outside=structuredClone(payload);
+ outside.assertion_boundary.cutoffs[0].cutoff_ordinal++;
+ assertOmissionRefRejected(state,write,outside,'OMISSION_ASSERTION_OUTSIDE_SCOPE_CUTOFF');
+ assertOmissionRefRejected(state,write,fixtures[2].instance,'OMISSION_EVENT_REFS_MISMATCH');
+ assertOmissionRefRejected(state,write,fixtures[3].instance,'OMISSION_ASSERTION_OUTSIDE_SCOPE_CUTOFF');
+ assertOmissionRefAppended(state,write,payload);
+});

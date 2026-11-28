@@ -2,12 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json",
   "title": "E− deterministic search scope for the ordinal test profile",
-  "$comment": "Validates the five scope fields consumed by the existing ordinal E− evaluator. Relational checks and record selection belong to the evaluator. This test-vector schema preserves the Core authority boundary.",
+  "$comment": "Validates the scope fields and procedure identity/version consumed by the existing ordinal E− evaluator. Relational checks and record selection belong to the evaluator. This test-vector schema preserves the Core authority boundary.",
   "type": "object",
   "required": [
     "sources",
     "subject_ref",
-    "filters"
+    "filters",
+    "procedure_ref",
+    "procedure_version"
   ],
   "properties": {
     "sources": {
@@ -77,6 +79,14 @@
           ]
         }
       }
+    },
+    "procedure_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "procedure_version": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }

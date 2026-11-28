@@ -1,0 +1,208 @@
+{
+  "schema_version": "janus-core-conformance-fixtures-v1",
+  "fixture_family": "QUALIFIED_OMISSION_REFERENCES",
+  "cases": [
+    {
+      "case_id": "qualified-omission-references-valid",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D081",
+        "JN-CORE-0_2-REQ-D082"
+      ],
+      "instance": {
+        "event_type": "OMISSION_DETECTED",
+        "evaluation_ref": "evaluation-1",
+        "proof_ref": "evaluation-1:proof:v1",
+        "expectation_ref": "expected-record-1",
+        "expectation_version": "v1",
+        "scope_ref": "scope-1",
+        "scope_version": "v1",
+        "procedure_ref": "procedure-1",
+        "procedure_version": "v1",
+        "schema_ref": "schema-context-1",
+        "schema_context_refs": [
+          "schema-context-1"
+        ],
+        "observation_ref": "observation-1",
+        "evidence_refs": [
+          {
+            "evidence_ref": "observation-1",
+            "version": "v1",
+            "digest": "8df940596dad9a55333bd64dc108064bbea7dc07a6d491be620fe37c3aa58880"
+          }
+        ],
+        "assertion_boundary": {
+          "scope_ref": "scope-1",
+          "cutoffs": [
+            {
+              "source_ref": "MANAGEMENT_LOG",
+              "cutoff_ordinal": 40
+            }
+          ]
+        },
+        "replay_digest": "f092d5818c44cadb9baa914afb00e512245eb48812f23d6dfea470ac68512400",
+        "event_id": "bound-omission",
+        "recorded_at": "2026-11-08T00:00:00Z"
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "qualified-omission-references-missing-expectation-version",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D081"
+      ],
+      "instance": {
+        "event_type": "OMISSION_DETECTED",
+        "evaluation_ref": "evaluation-1",
+        "proof_ref": "evaluation-1:proof:v1",
+        "expectation_ref": "expected-record-1",
+        "scope_ref": "scope-1",
+        "scope_version": "v1",
+        "procedure_ref": "procedure-1",
+        "procedure_version": "v1",
+        "schema_ref": "schema-context-1",
+        "schema_context_refs": [
+          "schema-context-1"
+        ],
+        "observation_ref": "observation-1",
+        "evidence_refs": [
+          {
+            "evidence_ref": "observation-1",
+            "version": "v1",
+            "digest": "8df940596dad9a55333bd64dc108064bbea7dc07a6d491be620fe37c3aa58880"
+          }
+        ],
+        "assertion_boundary": {
+          "scope_ref": "scope-1",
+          "cutoffs": [
+            {
+              "source_ref": "MANAGEMENT_LOG",
+              "cutoff_ordinal": 40
+            }
+          ]
+        },
+        "replay_digest": "f092d5818c44cadb9baa914afb00e512245eb48812f23d6dfea470ac68512400",
+        "event_id": "bound-omission",
+        "recorded_at": "2026-11-08T00:00:00Z"
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    },
+    {
+      "case_id": "qualified-omission-references-missing-scope-version",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D082"
+      ],
+      "instance": {
+        "event_type": "OMISSION_DETECTED",
+        "evaluation_ref": "evaluation-1",
+        "proof_ref": "evaluation-1:proof:v1",
+        "expectation_ref": "expected-record-1",
+        "expectation_version": "v1",
+        "scope_ref": "scope-1",
+        "procedure_ref": "procedure-1",
+        "procedure_version": "v1",
+        "schema_ref": "schema-context-1",
+        "schema_context_refs": [
+          "schema-context-1"
+        ],
+        "observation_ref": "observation-1",
+        "evidence_refs": [
+          {
+            "evidence_ref": "observation-1",
+            "version": "v1",
+            "digest": "8df940596dad9a55333bd64dc108064bbea7dc07a6d491be620fe37c3aa58880"
+          }
+        ],
+        "assertion_boundary": {
+          "scope_ref": "scope-1",
+          "cutoffs": [
+            {
+              "source_ref": "MANAGEMENT_LOG",
+              "cutoff_ordinal": 40
+            }
+          ]
+        },
+        "replay_digest": "f092d5818c44cadb9baa914afb00e512245eb48812f23d6dfea470ac68512400",
+        "event_id": "bound-omission",
+        "recorded_at": "2026-11-08T00:00:00Z"
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    },
+    {
+      "case_id": "qualified-omission-references-missing-cutoff",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D082"
+      ],
+      "instance": {
+        "event_type": "OMISSION_DETECTED",
+        "evaluation_ref": "evaluation-1",
+        "proof_ref": "evaluation-1:proof:v1",
+        "expectation_ref": "expected-record-1",
+        "expectation_version": "v1",
+        "scope_ref": "scope-1",
+        "scope_version": "v1",
+        "procedure_ref": "procedure-1",
+        "procedure_version": "v1",
+        "schema_ref": "schema-context-1",
+        "schema_context_refs": [
+          "schema-context-1"
+        ],
+        "observation_ref": "observation-1",
+        "evidence_refs": [
+          {
+            "evidence_ref": "observation-1",
+            "version": "v1",
+            "digest": "8df940596dad9a55333bd64dc108064bbea7dc07a6d491be620fe37c3aa58880"
+          }
+        ],
+        "assertion_boundary": {
+          "scope_ref": "scope-1",
+          "cutoffs": [
+            {
+              "source_ref": "MANAGEMENT_LOG"
+            }
+          ]
+        },
+        "replay_digest": "f092d5818c44cadb9baa914afb00e512245eb48812f23d6dfea470ac68512400",
+        "event_id": "bound-omission",
+        "recorded_at": "2026-11-08T00:00:00Z"
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "/assertion_boundary/cutoffs/0",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        "/assertion_boundary/cutoffs/0"
+      ]
+    }
+  ]
+}

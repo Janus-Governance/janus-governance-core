@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+  "title": "References of a qualified E− omission in the ordinal test profile",
+  "$comment": "Structural view of the canonical writer candidate. The writer separately verifies the evaluated version, scope and exact cutoff against its observation and replay proof.",
+  "allOf": [
+    {
+      "$ref": "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "expectation_ref",
+        "expectation_version",
+        "scope_ref",
+        "scope_version",
+        "assertion_boundary"
+      ],
+      "properties": {
+        "expectation_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectation_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertion_boundary": {
+          "type": "object",
+          "required": [
+            "scope_ref",
+            "cutoffs"
+          ],
+          "properties": {
+            "scope_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cutoffs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "source_ref",
+                  "cutoff_ordinal"
+                ],
+                "properties": {
+                  "source_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "cutoff_ordinal": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

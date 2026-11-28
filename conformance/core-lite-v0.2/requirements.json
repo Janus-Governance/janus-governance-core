@@ -6426,25 +6426,25 @@
       "atomic_predicate": "identify the evaluation procedure",
       "governed_object": "evaluation procedure identity",
       "verification_class": "SCHEMA",
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
       ],
       "positive_fixture_refs": [
-        "search-scope-valid-complete"
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
       ],
       "negative_fixture_refs": [
-        "search-scope-missing-evaluation-procedure-identity"
+        "search-scope-missing-evaluation-procedure-identity",
+        "deterministic-search-scope-missing-procedure"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D074-resolved-scope-procedure",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
       ],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -6453,7 +6453,8 @@
       ],
       "constraint_family": "E_MINUS_EVALUATION_PROCEDURE_IDENTITY",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
@@ -6481,25 +6482,25 @@
       "atomic_predicate": "identify the evaluation procedure version",
       "governed_object": "evaluation procedure version",
       "verification_class": "SCHEMA",
-      "implementation_status": "PROJECTION_PROFILE_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "schema_refs": [
-        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json"
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
       ],
       "positive_fixture_refs": [
-        "search-scope-valid-complete"
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
       ],
       "negative_fixture_refs": [
-        "search-scope-missing-evaluation-procedure-version"
+        "search-scope-missing-evaluation-procedure-version",
+        "deterministic-search-scope-missing-procedure-version"
       ],
       "test_refs": [
-        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D075-resolved-scope-procedure-version",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
       ],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
-      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -6508,7 +6509,8 @@
       ],
       "constraint_family": "E_MINUS_EVALUATION_PROCEDURE_VERSION",
       "coverage_markers": [
-        "PROJECTION_COVERED"
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
@@ -6770,17 +6772,21 @@
       "atomic_predicate": "reference the expectation version evaluated",
       "governed_object": "OMISSION_DETECTED expectation reference",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json"
       ],
+      "positive_fixture_refs": [
+        "qualified-omission-references-valid"
+      ],
+      "negative_fixture_refs": [
+        "qualified-omission-references-missing-expectation-version"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D081-omission-binds-evaluated-expectation-version",
+        "tools/core-conformance/test/schema-foundation.test.mjs#qualified-omission-reference-field-guards"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -6788,7 +6794,10 @@
         "SCHEMA"
       ],
       "constraint_family": "DECLARATIVE_JN-CORE-0_2-REQ-D041",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -6815,17 +6824,22 @@
       "atomic_predicate": "reference deterministic search scope including cutoff",
       "governed_object": "OMISSION_DETECTED scope reference",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json"
       ],
+      "positive_fixture_refs": [
+        "qualified-omission-references-valid"
+      ],
+      "negative_fixture_refs": [
+        "qualified-omission-references-missing-scope-version",
+        "qualified-omission-references-missing-cutoff"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D082-omission-binds-evaluated-scope-cutoff",
+        "tools/core-conformance/test/schema-foundation.test.mjs#qualified-omission-reference-field-guards"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -6833,7 +6847,10 @@
         "SCHEMA"
       ],
       "constraint_family": "DECLARATIVE_JN-CORE-0_2-REQ-D042",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
