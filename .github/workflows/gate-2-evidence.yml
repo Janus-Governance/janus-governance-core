@@ -9,6 +9,7 @@ on:
       - .github/workflows/gate-2-evidence.yml
       - conformance/core-lite-v0.2/coverage-matrix.json
       - conformance/core-lite-v0.2/fixtures/manifest.json
+      - conformance/core-lite-v0.2/fixtures/temporal-source.cases.json
       - conformance/core-lite-v0.2/fixtures/decision-role-review.cases.json
       - conformance/core-lite-v0.2/fixtures/evidence-material.cases.json
       - conformance/core-lite-v0.2/fixtures/deterministic-search-scope.cases.json
@@ -21,6 +22,8 @@ on:
       - conformance/core-lite-v0.2/scenarios/history-reference.cases.json
       - conformance/core-lite-v0.2/scenarios/manifest.json
       - conformance/core-lite-v0.2/schemas/manifest.json
+      - conformance/core-lite-v0.2/schemas/timed-decision-record.schema.json
+      - conformance/core-lite-v0.2/schemas/timed-search-observation.schema.json
       - conformance/core-lite-v0.2/schemas/decision-role-review.schema.json
       - conformance/core-lite-v0.2/schemas/recorded-e-plus-material.schema.json
       - conformance/core-lite-v0.2/schemas/derived-e-minus-material.schema.json
