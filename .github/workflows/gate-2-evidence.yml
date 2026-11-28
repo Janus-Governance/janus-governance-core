@@ -43,6 +43,9 @@ on:
       - tools/core-conformance/lib/log-compaction.mjs
       - tools/core-conformance/lib/reevaluation-view.mjs
       - tools/core-conformance/lib/later-omission-support.mjs
+      - tools/core-conformance/lib/canonical-storage-fixture.mjs
+      - conformance/core-lite-v0.2/schemas/accountability-record.schema.json
+      - conformance/core-lite-v0.2/fixtures/accountability-record.cases.json
       - tools/core-conformance/lib/canonical-omission-evidence.mjs
       - tools/core-conformance/lib/governance-evidence-flow.mjs
       - tools/core-conformance/lib/canonical-record-routing.mjs
