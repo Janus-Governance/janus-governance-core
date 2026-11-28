@@ -100,6 +100,11 @@
     "record-only-qualified-canonical-omission",
     "reflect-later-evidence-in-rebuilt-omission-view",
     "support-only-the-e-minus-bound-claim",
-    "evaluate-evidence-through-bound-governance-flows"
+    "evaluate-evidence-through-bound-governance-flows",
+    "route-later-interpretation-through-human-decision",
+    "route-later-authorization-through-human-decision",
+    "route-later-declaration-through-human-decision",
+    "route-domain-activity-to-management-log",
+    "route-governance-results-to-audit-log"
   ]
 }

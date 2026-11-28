@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createState,historyHash,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
+import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createState,historyHash,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
 import { decodeCanonicalLog,encodeCanonicalLog } from '../lib/log-compaction.mjs';
 import { digestEvaluationData,evaluateConstitutiveEMinus } from '../lib/e-minus-evaluator.mjs';
 import { statefulCoverageIds,statefulProjectionIds,validateCatalog } from '../lib/contract.mjs';
@@ -25,6 +25,77 @@ function assertGovernanceHostile(fn,state,request){
  for(const input of [accessor,proxy])assert.throws(()=>fn(state,input),TypeError);
  assert.equal(traps,0);
 }
+function assertCanonicalRecordRoute(id, positiveLogs, rejectedCodes){
+ const suite=load('conformance/core-lite-v0.2/scenarios/history-reference.cases.json');
+ const scenario=suite.scenarios.find(item=>item.scenario_id===id);
+ const sourceBytes=stable(scenario.record_routing_inputs);
+ let sourceTraps=0;
+ const hostileSource=new Proxy(scenario.record_routing_inputs.sources,{ownKeys(){sourceTraps++;return [];}});
+ assert.throws(()=>createRecordRoutingFixture({...scenario.record_routing_inputs,sources:hostileSource}),
+  /INVALID_RECORD_ROUTING_INPUT/);
+ assert.equal(sourceTraps,0);
+ const fixture=createRecordRoutingFixture(scenario.record_routing_inputs);
+ let state=fixture.state;
+ const positives=[],negatives=[];
+ for(const {operation,expected} of scenario.steps){
+  const historyBytes=stable(state),requestBytes=stable(operation);
+  const outcome=fixture.append(state,operation);
+  assert.equal(outcome.code,expected.code);
+  assert.equal(outcome.accepted,expected.accepted);
+  assert.equal(stable(state),historyBytes);
+  assert.equal(stable(operation),requestBytes);
+  assertGovernanceHostile(fixture.append,state,operation);
+  if(expected.accepted){
+   positives.push(operation.log);
+   assert.equal(outcome.history_delta,1);
+   for(const log of Object.keys(state.logs)){
+    const appended=outcome.next_state.logs[log];
+    const records=log===operation.log?[...state.logs[log],operation.record]:state.logs[log];
+    assert.equal(stable(appended),stable(records));
+   }
+  }else{
+   negatives.push(outcome.code);
+   assertReevaluationUnchanged(state,outcome,expected.code,false);
+  }
+  state=outcome.next_state;
+ }
+ assert.deepEqual(positives,positiveLogs);
+ assert.deepEqual(negatives,rejectedCodes);
+ if(positiveLogs.length===1&&positiveLogs[0]==='AUDIT_LOG'){
+  const changed=structuredClone(scenario.record_routing_inputs);
+  const antecedent=changed.preexisting_governance_event;
+  antecedent.identity=antecedent.payload.event_id='unrelated-governance-event';
+  const {state,append}=createRecordRoutingFixture(changed);
+  const request=scenario.steps.find(item=>item.expected.accepted).operation;
+  assertReevaluationUnchanged(state,append(state,request),'LATER_ASSERTION_ANTECEDENT_UNRESOLVED',false);
+ }
+ assert.equal(stable(scenario.record_routing_inputs),sourceBytes);
+ const outcome=runScenario(scenario);
+ assert.equal(outcome.accepted_steps,positives.length);
+ assert.equal(outcome.rejected_steps,negatives.length);
+}
+
+test('L007-A01-interpretation-through-human-decision routes the same interpretation only as a human decision',()=>{
+ assertCanonicalRecordRoute('route-later-interpretation-through-human-decision',['AUDIT_LOG'],
+  ['LATER_INTERPRETATION_REQUIRES_HUMAN_DECISION','RECORD_ROUTING_MATERIAL_MISMATCH']);
+});
+test('L007-A02-authorization-through-human-decision routes the same authorization only as a human decision',()=>{
+ assertCanonicalRecordRoute('route-later-authorization-through-human-decision',['AUDIT_LOG'],
+  ['LATER_AUTHORIZATION_REQUIRES_HUMAN_DECISION','RECORD_ROUTING_MATERIAL_MISMATCH']);
+});
+test('L007-A03-declaration-through-human-decision routes the same declaration only as a human decision',()=>{
+ assertCanonicalRecordRoute('route-later-declaration-through-human-decision',['AUDIT_LOG'],
+  ['LATER_DECLARATION_REQUIRES_HUMAN_DECISION','RECORD_ROUTING_MATERIAL_MISMATCH']);
+});
+test('D021-domain-activity-to-management-log routes the same domain operation only to its canonical log',()=>{
+ assertCanonicalRecordRoute('route-domain-activity-to-management-log',['MANAGEMENT_LOG'],
+  Array(2).fill('DOMAIN_ACTIVITY_REQUIRES_MANAGEMENT_LOG'));
+});
+test('D022-evaluations-and-findings-to-audit-log routes both kinds of governance results only to the audit writer',()=>{
+ assertCanonicalRecordRoute('route-governance-results-to-audit-log',['AUDIT_LOG','AUDIT_LOG'],
+  Array(4).fill('GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG'));
+});
+
 test('D080-qualification-before-canonical-record blocks each failed qualification and stale replay',()=>{
  const {suite,scenario,foundation,inputs,prepare}=canonicalOmissionVectors('record-only-qualified-canonical-omission');
  const total=runScenario(scenario,foundation,suite.omission_foundation_event);
@@ -621,5 +692,5 @@ test('D047-D048-D051 object role boundaries are constitutive and fail closed',()
  const cases=load('conformance/core-lite-v0.2/scenarios/history-reference.cases.json'),scenario=cases.scenarios.find(item=>item.scenario_id==='enforce-human-decision-object-role-boundaries'),{catalog}=validateCatalog(),ids=['JN-CORE-0_2-REQ-D047','JN-CORE-0_2-REQ-D048','JN-CORE-0_2-REQ-D051-A','JN-CORE-0_2-REQ-D051-B','JN-CORE-0_2-REQ-D053'];assert.deepEqual(scenario.requirement_ids,ids);const scenarioDual=scenario.steps.find(item=>item.operation.record?.identity==='decision-dual-role-shared-target'),scenarioBoundary=scenario.steps.find(item=>item.operation.record?.identity==='decision-dual-role-unresolved-companion');assert.equal(stable(scenarioDual.operation.record.payload.object_refs),stable(scenarioDual.operation.record.payload.evidence_refs));assert.equal(scenarioDual.expected.accepted,true);assert.equal(scenarioBoundary.expected.code,'UNRESOLVED_REFERENCE');assert.equal(scenarioBoundary.expected.history_delta,0);for(const id of ids){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.deepEqual(requirement.stateful_positive_scenario_refs,[scenario.scenario_id]);assert.deepEqual(requirement.stateful_negative_scenario_refs,[scenario.scenario_id]);assert.deepEqual(requirement.stateful_test_refs,['tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries']);}assert.match(catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D047').ambiguity_notes,/not a claimed canonical Core serialization/);assert.match(catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D048').ambiguity_notes,/not a claimed canonical Core serialization/);assert.match(catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D051-A').ambiguity_notes,/opaque context/);assert.ok(catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D051-B').explicit_non_goals.includes('do not claim D054 or evidentiary sufficiency'));const d053=catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D053');assert.match(d053.ambiguity_notes,/Acceptance proves only/);assert.ok(d053.explicit_non_goals.some(item=>/E\+.*truth.*sufficiency.*D058.*human authority/.test(item)));
 });
 test('E-plus support integration is read-only claim-bounded and hostile-input safe',()=>{const cases=load('conformance/core-lite-v0.2/scenarios/history-reference.cases.json'),claim=cases.scenarios.find(item=>item.scenario_id==='evaluate-e-plus-claim-support'),event=cases.scenarios.find(item=>item.scenario_id==='evaluate-e-plus-event-support');for(const scenario of [claim,event]){const copy=structuredClone(scenario),first=runScenario(scenario),second=runScenario(scenario);assert.deepEqual(first,second);assert.deepEqual(scenario,copy);assert.equal(first.accepted_steps,1);assert.equal(first.rejected_steps,1);assert.equal(stable(first.log_sizes),stable({MANAGEMENT_LOG:0,SCHEMA_LOG:0,AUDIT_LOG:0}));}const supplied=structuredClone(claim.preconditions),state=createState(supplied),before=historyHash(state),operation=structuredClone(claim.steps[0].operation),operationCopy=structuredClone(operation),accepted=applyOperation(state,operation);assert.equal(accepted.accepted,true);assert.equal(accepted.code,'E_PLUS_ARTIFACT_SUPPORT_VERIFIED');assert.equal(accepted.history_delta,0);assert.equal(accepted.before_hash,accepted.after_hash);assert.equal(historyHash(state),before);assert.deepEqual(operation,operationCopy);assert.equal(Object.isFrozen(state.preconditions.e_plus_registry),true);supplied.e_plus_registry.artifacts[0].version='changed';supplied.e_plus_registry.artifacts[0].content_base64='bXV0YXRlZA==';supplied.e_plus_registry.governance_events[0].subject_refs[0].subject_ref='changed';assert.equal(historyHash(state),before);assert.throws(()=>{state.preconditions.e_plus_registry.artifacts[0].version='mutated';});assert.equal(applyOperation(state,operation,{supports_claim:true}).code,'E_PLUS_CONTEXT_FIELDS');let getterCalls=0;const accessor=structuredClone(operation);Object.defineProperty(accessor,'subject_ref',{enumerable:true,get(){getterCalls++;return'claim-1';}});assert.throws(()=>applyOperation(state,accessor),{name:'TypeError',message:'INVALID_OPERATION_DATA'});assert.equal(getterCalls,0);let proxyTraps=0;const proxy=new Proxy(operation,{ownKeys(){proxyTraps++;return[];},getOwnPropertyDescriptor(){proxyTraps++;return undefined;}});assert.throws(()=>applyOperation(state,proxy),{name:'TypeError',message:'INVALID_OPERATION_DATA'});assert.equal(proxyTraps,0);const hostile={e_plus_registry:{}},nested=[];hostile.e_plus_registry.deep=nested;let cursor=nested;for(let index=0;index<80;index++){const next=[];cursor.push(next);cursor=next;}assert.throws(()=>createState(hostile),{name:'TypeError',message:'INVALID_PRECONDITIONS_DATA_DEPTH_LIMIT'});const{catalog}=validateCatalog();for(const id of claim.requirement_ids){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.ok(requirement.stateful_positive_scenario_refs.includes(claim.scenario_id));assert.ok(requirement.stateful_negative_scenario_refs.includes(claim.scenario_id));assert.deepEqual(requirement.stateful_test_refs,['tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration']);}assert.deepEqual(catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D101').stateful_positive_scenario_refs,[claim.scenario_id]);});
-test('D077-reproducible-observation-binding preserves exact stateful completion and projection allowlists',()=>{const{catalog}=validateCatalog();assert.equal(statefulCoverageIds.length,69);assert.equal(statefulProjectionIds.length,0);assert.deepEqual(statefulProjectionIds,[]);for(const id of statefulCoverageIds){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.ok(requirement.coverage_markers.includes('STATEFUL_SCENARIO_COVERED'));assert.ok(requirement.coverage_markers.includes('REQUIREMENT_COMPLETE'));assert.equal(requirement.coverage_status.length,0);}for(const id of statefulProjectionIds){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.deepEqual(requirement.coverage_markers,['STATEFUL_PROJECTION_COVERED']);assert.ok(requirement.coverage_status.length);}const d077=catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D077'),refs=['tools/core-conformance/test/e-minus-evaluator.test.mjs#D077-reproducible-observation','tools/core-conformance/test/stateful-history-reference.test.mjs#D077-reproducible-observation-binding'];assert.deepEqual(d077.coverage_markers,['STATEFUL_SCENARIO_COVERED','REQUIREMENT_COMPLETE']);assert.deepEqual(d077.stateful_coverage_markers,['STATEFUL_SCENARIO_COVERED']);assert.deepEqual(d077.stateful_positive_scenario_refs,['accept-fully-qualified-omission']);assert.deepEqual(d077.stateful_negative_scenario_refs,['reject-observation-nonreproducible']);assert.deepEqual(d077.test_refs,refs);assert.deepEqual(d077.stateful_test_refs,refs);const d021=catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D021');assert.equal(d021.implementation_status,'NOT_IMPLEMENTED');assert.deepEqual(d021.stateful_positive_scenario_refs,[]);assert.deepEqual(d021.stateful_negative_scenario_refs,[]);});
-test('check-stateful is byte-deterministic and does not claim conformance',()=>{const first=run(),second=run();assert.equal(first.status,0);assert.equal(second.status,0);assert.equal(first.stderr,'');assert.equal(second.stderr,'');assert.equal(first.stdout,second.stdout);const output=JSON.parse(first.stdout);assert.equal(output.scenario_count,81);assert.equal(output.scenario_runs_passed,81);assert.equal(output.stateful_complete_requirements,69);assert.equal(output.stateful_projection_requirements,0);assert.equal(output.technical_verdict,'NOT_EVALUATED');assert.equal(output.conformance_claimed,false);});
+test('D077-reproducible-observation-binding preserves exact stateful completion and projection allowlists',()=>{const{catalog}=validateCatalog();assert.equal(statefulCoverageIds.length,74);assert.equal(statefulProjectionIds.length,0);assert.deepEqual(statefulProjectionIds,[]);for(const id of statefulCoverageIds){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.ok(requirement.coverage_markers.includes('STATEFUL_SCENARIO_COVERED'));assert.ok(requirement.coverage_markers.includes('REQUIREMENT_COMPLETE'));assert.equal(requirement.coverage_status.length,0);}for(const id of statefulProjectionIds){const requirement=catalog.requirements.find(item=>item.requirement_id===id);assert.deepEqual(requirement.coverage_markers,['STATEFUL_PROJECTION_COVERED']);assert.ok(requirement.coverage_status.length);}const d077=catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D077'),refs=['tools/core-conformance/test/e-minus-evaluator.test.mjs#D077-reproducible-observation','tools/core-conformance/test/stateful-history-reference.test.mjs#D077-reproducible-observation-binding'];assert.deepEqual(d077.coverage_markers,['STATEFUL_SCENARIO_COVERED','REQUIREMENT_COMPLETE']);assert.deepEqual(d077.stateful_coverage_markers,['STATEFUL_SCENARIO_COVERED']);assert.deepEqual(d077.stateful_positive_scenario_refs,['accept-fully-qualified-omission']);assert.deepEqual(d077.stateful_negative_scenario_refs,['reject-observation-nonreproducible']);assert.deepEqual(d077.test_refs,refs);assert.deepEqual(d077.stateful_test_refs,refs);const d010=catalog.requirements.find(item=>item.requirement_id==='JN-CORE-0_2-REQ-D010');assert.equal(d010.implementation_status,'NOT_IMPLEMENTED');assert.deepEqual(d010.stateful_positive_scenario_refs,[]);assert.deepEqual(d010.stateful_negative_scenario_refs,[]);});
+test('check-stateful is byte-deterministic and does not claim conformance',()=>{const first=run(),second=run();assert.equal(first.status,0);assert.equal(second.status,0);assert.equal(first.stderr,'');assert.equal(second.stderr,'');assert.equal(first.stdout,second.stdout);const output=JSON.parse(first.stdout);assert.equal(output.scenario_count,86);assert.equal(output.scenario_runs_passed,86);assert.equal(output.stateful_complete_requirements,74);assert.equal(output.stateful_projection_requirements,0);assert.equal(output.technical_verdict,'NOT_EVALUATED');assert.equal(output.conformance_claimed,false);});

@@ -967,17 +967,17 @@
       "atomic_predicate": "record later interpretation about a governance event only through HUMAN_DECISION",
       "governed_object": "governance event",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A01-interpretation-through-human-decision"
       ],
-      "dependencies_adapters": [],
+      "coverage_status": [],
+      "dependencies_adapters": [
+        "TEST_ONLY_CANONICAL_RECORD_ROUTING"
+      ],
       "ambiguity_notes": "The statement governs later assertions about governance events.",
       "explicit_non_goals": [
         "creating new canonical event types"
@@ -986,12 +986,23 @@
         "STATEFUL"
       ],
       "constraint_family": "LEXICAL_JN-CORE-0_2-MUST-007",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": [
+        "route-later-interpretation-through-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-later-interpretation-through-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A01-interpretation-through-human-decision"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-L007-A02",
@@ -1013,17 +1024,17 @@
       "atomic_predicate": "record later authorization about a governance event only through HUMAN_DECISION",
       "governed_object": "governance event",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A02-authorization-through-human-decision"
       ],
-      "dependencies_adapters": [],
+      "coverage_status": [],
+      "dependencies_adapters": [
+        "TEST_ONLY_CANONICAL_RECORD_ROUTING"
+      ],
       "ambiguity_notes": "The statement governs later assertions about governance events.",
       "explicit_non_goals": [
         "creating new canonical event types"
@@ -1032,12 +1043,23 @@
         "STATEFUL"
       ],
       "constraint_family": "LEXICAL_JN-CORE-0_2-MUST-007",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": [
+        "route-later-authorization-through-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-later-authorization-through-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A02-authorization-through-human-decision"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-L007-A03",
@@ -1059,17 +1081,17 @@
       "atomic_predicate": "record later declaration about a governance event only through HUMAN_DECISION",
       "governed_object": "governance event",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A03-declaration-through-human-decision"
       ],
-      "dependencies_adapters": [],
+      "coverage_status": [],
+      "dependencies_adapters": [
+        "TEST_ONLY_CANONICAL_RECORD_ROUTING"
+      ],
       "ambiguity_notes": "The statement governs later assertions about governance events.",
       "explicit_non_goals": [
         "creating new canonical event types"
@@ -1078,12 +1100,23 @@
         "STATEFUL"
       ],
       "constraint_family": "LEXICAL_JN-CORE-0_2-MUST-007",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": [
+        "route-later-declaration-through-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-later-declaration-through-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A03-declaration-through-human-decision"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-L008-A01",
@@ -3487,29 +3520,40 @@
       "atomic_predicate": "record domain activity in MANAGEMENT_LOG",
       "governed_object": "MANAGEMENT_LOG",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D021-domain-activity-to-management-log"
       ],
-      "dependencies_adapters": [],
+      "coverage_status": [],
+      "dependencies_adapters": [
+        "TEST_ONLY_CANONICAL_RECORD_ROUTING"
+      ],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
       "verification_classes": [
         "STATEFUL"
       ],
       "constraint_family": "DOMAIN_GOVERNANCE_SEPARATION",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": [
+        "route-domain-activity-to-management-log"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-domain-activity-to-management-log"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D021-domain-activity-to-management-log"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D022",
@@ -3531,29 +3575,40 @@
       "atomic_predicate": "record governance evaluations and findings in AUDIT_LOG",
       "governed_object": "AUDIT_LOG",
       "verification_class": "STATEFUL",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
       "schema_refs": [],
       "positive_fixture_refs": [],
       "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D022-evaluations-and-findings-to-audit-log"
       ],
-      "dependencies_adapters": [],
+      "coverage_status": [],
+      "dependencies_adapters": [
+        "TEST_ONLY_CANONICAL_RECORD_ROUTING"
+      ],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
       "verification_classes": [
         "STATEFUL"
       ],
       "constraint_family": "DOMAIN_GOVERNANCE_SEPARATION",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
-      "stateful_positive_scenario_refs": [],
-      "stateful_negative_scenario_refs": [],
-      "stateful_test_refs": [],
-      "stateful_coverage_markers": []
+      "stateful_positive_scenario_refs": [
+        "route-governance-results-to-audit-log"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-governance-results-to-audit-log"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D022-evaluations-and-findings-to-audit-log"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
     },
     {
       "requirement_id": "JN-CORE-0_2-REQ-D023",
