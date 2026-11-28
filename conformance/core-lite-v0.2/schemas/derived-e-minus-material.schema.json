@@ -38,8 +38,7 @@
     },
     "component_digests": {
       "type": "object"
-    },
-    "system_of_record_ref": {}
+    }
   },
   "required": [
     "evaluation_ref",
@@ -51,6 +50,10 @@
     "component_digests"
   ],
   "not": {
+    "type": "object",
+    "properties": {
+      "system_of_record_ref": {}
+    },
     "required": [
       "system_of_record_ref"
     ]

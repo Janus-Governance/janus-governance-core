@@ -190,7 +190,11 @@ test('evidence-material-role-separation',()=>{
   assert.equal(validate(negative.instance),false);
   assert.deepEqual(validate.errors.map(({keyword,instancePath,schemaPath})=>[keyword,instancePath,schemaPath]),[['not','','#/not']]);
   const {not:roleGuard,...ablated}=schema;
-  assert.deepEqual(roleGuard,{required:[field]});
+  assert.deepEqual(roleGuard,{type:'object',properties:{[field]:{}},required:[field]});
+  for(const present of [null,false,0,'',[],{}]){
+   assert.equal(validate({...positive.instance,[field]:present}),false);
+   assert.deepEqual(validate.errors.map(({keyword,instancePath,schemaPath})=>[keyword,instancePath,schemaPath]),[['not','','#/not']]);
+  }
   assert.equal(compile(ablated)(negative.instance),true);
  }
 });

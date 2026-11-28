@@ -31,8 +31,7 @@
         "type": "object"
       },
       "minItems": 1
-    },
-    "inspected_records": {}
+    }
   },
   "required": [
     "system_of_record_ref",
@@ -43,6 +42,10 @@
     "subject_refs"
   ],
   "not": {
+    "type": "object",
+    "properties": {
+      "inspected_records": {}
+    },
     "required": [
       "inspected_records"
     ]

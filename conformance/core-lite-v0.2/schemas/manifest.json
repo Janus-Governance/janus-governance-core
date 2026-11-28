@@ -37,8 +37,8 @@
       "role": "STRUCTURAL_PROFILE",
       "dialect": "https://json-schema.org/draft/2020-12/schema",
       "algorithm": "sha256",
-      "digest": "1ba9226b009bcce2ee472e072ee6eb4a13e92137901c5ac2558bb6de440fc691",
-      "size_bytes": 1280
+      "digest": "0d275087b8095547c503bbbf47a3b9b757926b3241f9a6860ab2f26995d36f54",
+      "size_bytes": 1330
     },
     {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json",
@@ -109,8 +109,8 @@
       "role": "STRUCTURAL_PROFILE",
       "dialect": "https://json-schema.org/draft/2020-12/schema",
       "algorithm": "sha256",
-      "digest": "46fd57c4567fdd222b1249917969eadf41931c68a4253afb2473491cd0910ba4",
-      "size_bytes": 1159
+      "digest": "617cffbd1947a41b3d07e42ff16fa76a972326d52d12a9da1479318a6e3c6b01",
+      "size_bytes": 1209
     },
     {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",

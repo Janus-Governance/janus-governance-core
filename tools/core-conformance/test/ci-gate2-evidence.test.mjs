@@ -1047,3 +1047,45 @@ test('protected cleanup rejects missing or incorrect sentinel without deleting',
 test('protected work root rejects symlink resolution outside RUNNER_TEMP',()=>withTemp(root=>{const runner=path.join(root,'runner'),source=path.join(root,'source'),evidenceDir=path.join(root,'evidence'),external=path.join(root,'external');for(const dir of [runner,source,evidenceDir,external])fs.mkdirSync(dir);fs.symlinkSync(external,path.join(runner,'escape'));errorCode(()=>prepareWorkRoot({runnerTemp:runner,workRoot:path.join(runner,'escape','task'),source,evidence:evidenceDir}),'WORK_ROOT_UNSAFE');}));
 test('protected work root rejects ancestors and descendants of protected paths',()=>withTemp(root=>{const runner=path.join(root,'runner'),container=path.join(runner,'container'),source=path.join(container,'source'),evidenceDir=path.join(runner,'evidence');for(const dir of [runner,container,source,evidenceDir])if(!fs.existsSync(dir))fs.mkdirSync(dir);errorCode(()=>prepareWorkRoot({runnerTemp:runner,workRoot:path.join(source,'child'),source,evidence:evidenceDir}),'WORK_ROOT_OVERLAP');errorCode(()=>prepareWorkRoot({runnerTemp:runner,workRoot:container,source,evidence:evidenceDir}),'WORK_ROOT_OVERLAP');}));
 test('protected cleanup rejects a symlinked sentinel without deleting',()=>withTemp(root=>{const runner=path.join(root,'runner'),source=path.join(root,'source'),evidenceDir=path.join(root,'evidence'),work=path.join(runner,'task'),outside=path.join(root,'outside');for(const dir of [runner,source,evidenceDir])fs.mkdirSync(dir);fs.writeFileSync(outside,'{}');const guard=prepareWorkRoot({runnerTemp:runner,workRoot:work,source,evidence:evidenceDir});fs.rmSync(guard.sentinel);fs.symlinkSync(outside,guard.sentinel);errorCode(()=>cleanupWorkRoot(guard),'WORK_ROOT_SENTINEL');assert.equal(fs.existsSync(work),true);}));
+
+const recoveryPaths=["conformance/core-lite-v0.2/schemas/derived-e-minus-material.schema.json","conformance/core-lite-v0.2/schemas/manifest.json","conformance/core-lite-v0.2/schemas/recorded-e-plus-material.schema.json","tools/core-conformance/ci-gate2-evidence.mjs","tools/core-conformance/test/ci-gate2-evidence.test.mjs","tools/core-conformance/test/schema-foundation.test.mjs"];
+const recoveryHashes={"conformance/core-lite-v0.2/schemas/derived-e-minus-material.schema.json":{"before":"1ba9226b009bcce2ee472e072ee6eb4a13e92137901c5ac2558bb6de440fc691","after":"0d275087b8095547c503bbbf47a3b9b757926b3241f9a6860ab2f26995d36f54"},"conformance/core-lite-v0.2/schemas/manifest.json":{"before":"a0da8978a38ffe01feb6c74bb385a9ce78f18f1c27af9fbc80bc7f40bb791e06","after":"b37ad54abe6b550597527a6a665e18c512b26671501d65812a99bc8cd50c8f42"},"conformance/core-lite-v0.2/schemas/recorded-e-plus-material.schema.json":{"before":"46fd57c4567fdd222b1249917969eadf41931c68a4253afb2473491cd0910ba4","after":"617cffbd1947a41b3d07e42ff16fa76a972326d52d12a9da1479318a6e3c6b01"},"tools/core-conformance/test/schema-foundation.test.mjs":{"before":"cb178bccb3ace656de459381bd19396e6a45259d786cbb211a7792d04c5c2e09","after":"956eaf0839d45864e78f35df0f436ebb92330e6cf9fd336ce977663643bbb87a"}};
+test('L008 recovery comparison binds only the authorized parent, paths, blobs and 114 model',()=>withTemp(root=>{
+ const leftRoot=path.join(root,'left'),rightRoot=path.join(root,'right');
+ const epoch='DISTINCT_EVIDENCE_MATERIAL';
+ const hash=paths=>sha256(Buffer.from(paths.join('\0')+'\0'));
+ assert.equal(hash(recoveryPaths),'b0c4249e1bb5bfdf310f01f6febdb490274b89fd4429117b96781e8822791c9d');
+ for(const [directory,replica] of [[leftRoot,'replica-1'],[rightRoot,'replica-2']]){
+  evidence(directory,replica,DISTINCT_EVIDENCE_MATERIAL_CONTENT_PATHS,epoch);
+  const value=summary(replica,DISTINCT_EVIDENCE_MATERIAL_CONTENT_PATHS,epoch);
+  Object.assign(value.change_envelope,{
+   profile:'L008_STRICT_REQUIRED_RECOVERY',parent:'6fda517ab0ae2342c3337d9e7cfac77d28b643c7',
+   changed_paths:recoveryPaths,changed_path_count:recoveryPaths.length,
+   changed_paths_sha256:hash(recoveryPaths),recovery_blob_sha256:recoveryHashes
+  });
+  replaceSummary(directory,value);
+ }
+ const compare=()=>compareReplicaEvidence({leftRoot,rightRoot,leftDigest:digest,rightDigest:digest});
+ const accepted=compare();
+ assert.equal(accepted.normalized_results.run.requirement_complete_total,114);
+ assert.equal(accepted.normalized_results['gate-2-controller-json'].model_sha256,'a5dd28aa3e3fc325eabea2d6e041ce0db3b5b63dd13c4a57ea40a173b145a31b');
+ const verify=(mutate,code)=>{
+  const copy=structuredClone(accepted);
+  mutate(copy.change_envelope,copy);
+  errorCode(()=>validateComparisonDocument(copy),code);
+ };
+ verify(value=>value.parent='b'.repeat(40),'L008_RECOVERY_PARENT');
+ verify(value=>value.content_epoch='CANONICAL_LOG_MATERIAL','L008_RECOVERY_BINDING');
+ for(const relative of Object.keys(recoveryHashes)){
+  for(const image of ['before','after'])verify(value=>value.recovery_blob_sha256[relative][image]=digest,'L008_RECOVERY_BINDING');
+ }
+ for(const paths of [recoveryPaths.slice(1),[...recoveryPaths,'.github/workflows/gate-2-evidence.yml'].sort()]){
+  verify(value=>Object.assign(value,{changed_paths:paths,changed_path_count:paths.length,changed_paths_sha256:hash(paths)}),'CHANGE_PROFILE_FORBIDDEN');
+ }
+ verify(value=>{value.changed_paths.push(value.changed_paths[0]);value.changed_path_count++;},'CHANGE_ENVELOPE_VALUE');
+ verify((_,value)=>value.run_attempt=2,'COMPARISON_IDENTITY');
+ verify((_,value)=>{
+  value.normalized_results['gate-2-controller-json'].model_sha256=digest;
+  value.normalized_results['gate-2-controller-markdown'].model_sha256=digest;
+ },'L008_RECOVERY_MODEL');
+}));
