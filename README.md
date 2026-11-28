@@ -6,6 +6,8 @@ Janus is a stack-agnostic governance layer for AI-assisted systems. It is not a 
 
 The primary internal normative baseline is [Core Lite v0.2](core/lite/JANUS_CORE_LITE_v0.2.md), whose document status remains Draft. The [glossary](docs/glossary.md) is subordinate to it. RFC 0001–0008 remain Draft, nonnormative proposals; architecture, explanatory, demo, and runtime documents are informative.
 
+The [documentation index](docs/index.md) locates the Core specification for this repository revision.
+
 Core defines canonical semantics. Framework owns operational profiles and runtimes that apply approved Core contracts. Runtimes and demos may illustrate an implementation but do not redefine or prove Core conformance.
 
 ## Core model
