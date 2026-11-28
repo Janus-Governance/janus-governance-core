@@ -1,7 +1,7 @@
 {
   "schema_version": "janus-stateful-history-reference-cases-v1",
   "manifest_ref": "JN-CORE-LITE-0_2-STATEFUL-HISTORY-REFERENCE-001",
-  "scenario_count": 86,
+  "scenario_count": 89,
   "omission_foundation_preconditions": {
     "authorized_audit_writer_refs": ["writer-tech-1"],
     "reference_aliases": [],
@@ -2650,6 +2650,522 @@
     {"scenario_id":"route-later-authorization-through-human-decision","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-L007-A02"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_id":"review-evaluation-001","event_type":"GOVERNANCE_EVALUATION","evaluated_object":"inventory-snapshot-17","result":"REVIEW_REQUIRED"}},"sources":{"later_authorizations":[{"record":{"identity":"test-authorization-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-authorization-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:authorization@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}},"material":{"ref":"test-only:prior-act:authorization@1","target":"review-evaluation-001","authorization":"Authorize collecting the missing inventory records for this review."}}]}},"steps":[{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-authorization-001","payload":{"event_type":"GOVERNANCE_NOTE","event_id":"test-authorization-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:authorization@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"LATER_AUTHORIZATION_REQUIRES_HUMAN_DECISION","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-authorization-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-authorization-001","actor_ref":"test-only-source-actor","scope_ref":"foreign-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:authorization@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"RECORD_ROUTING_MATERIAL_MISMATCH","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-authorization-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-authorization-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:authorization@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]},
     {"scenario_id":"route-later-declaration-through-human-decision","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-L007-A03"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_id":"review-evaluation-001","event_type":"GOVERNANCE_EVALUATION","evaluated_object":"inventory-snapshot-17","result":"REVIEW_REQUIRED"}},"sources":{"later_declarations":[{"record":{"identity":"test-declaration-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-declaration-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:declaration@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}},"material":{"ref":"test-only:prior-act:declaration@1","target":"review-evaluation-001","declaration":"Declare inventory snapshot 17 outside the audited population."}}]}},"steps":[{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-declaration-001","payload":{"event_type":"GOVERNANCE_NOTE","event_id":"test-declaration-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:declaration@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"LATER_DECLARATION_REQUIRES_HUMAN_DECISION","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-declaration-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-declaration-001","actor_ref":"test-only-source-actor","scope_ref":"foreign-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:declaration@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"RECORD_ROUTING_MATERIAL_MISMATCH","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-declaration-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-declaration-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:declaration@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]},
     {"scenario_id":"route-domain-activity-to-management-log","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D021"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_id":"review-evaluation-001","event_type":"GOVERNANCE_EVALUATION","evaluated_object":"inventory-snapshot-17","result":"REVIEW_REQUIRED"}},"sources":{"domain_actions":[{"record":{"identity":"domain-inventory-receipt-001","payload":{"event_type":"INVENTORY_RECEIPT","event_id":"domain-inventory-receipt-001","sku":"part-17","warehouse_ref":"store-03","units_received":14}}}]}},"steps":[{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"domain-inventory-receipt-001","payload":{"event_type":"INVENTORY_RECEIPT","event_id":"domain-inventory-receipt-001","sku":"part-17","warehouse_ref":"store-03","units_received":14}}},"expected":{"accepted":false,"code":"DOMAIN_ACTIVITY_REQUIRES_MANAGEMENT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"SCHEMA_LOG","record":{"identity":"domain-inventory-receipt-001","payload":{"event_type":"INVENTORY_RECEIPT","event_id":"domain-inventory-receipt-001","sku":"part-17","warehouse_ref":"store-03","units_received":14}}},"expected":{"accepted":false,"code":"DOMAIN_ACTIVITY_REQUIRES_MANAGEMENT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"MANAGEMENT_LOG","record":{"identity":"domain-inventory-receipt-001","payload":{"event_type":"INVENTORY_RECEIPT","event_id":"domain-inventory-receipt-001","sku":"part-17","warehouse_ref":"store-03","units_received":14}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]},
-    {"scenario_id":"route-governance-results-to-audit-log","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D022"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_id":"review-evaluation-001","event_type":"GOVERNANCE_EVALUATION","evaluated_object":"inventory-snapshot-17","result":"REVIEW_REQUIRED"}},"sources":{"governance_evaluations":[{"record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}}],"governance_findings":[{"record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}}]}},"steps":[{"operation":{"operation":"APPEND","log":"MANAGEMENT_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":false,"code":"GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"SCHEMA_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":false,"code":"GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}},{"operation":{"operation":"APPEND","log":"MANAGEMENT_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":false,"code":"GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"SCHEMA_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":false,"code":"GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]}
+    {"scenario_id":"route-governance-results-to-audit-log","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D022"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_id":"review-evaluation-001","event_type":"GOVERNANCE_EVALUATION","evaluated_object":"inventory-snapshot-17","result":"REVIEW_REQUIRED"}},"sources":{"governance_evaluations":[{"record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}}],"governance_findings":[{"record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}}]}},"steps":[{"operation":{"operation":"APPEND","log":"MANAGEMENT_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":false,"code":"GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"SCHEMA_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":false,"code":"GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}},{"operation":{"operation":"APPEND","log":"MANAGEMENT_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":false,"code":"GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"SCHEMA_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":false,"code":"GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]},
+    {
+      "scenario_id": "independent-material-for-later-omission-evidence",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L021-A01"
+      ],
+      "foundation_profile": "SUPPORTED_OMISSION_VIEW_V1",
+      "preconditions": {
+        "e_plus_registry": {
+          "artifacts": [
+            {
+              "system_of_record_ref": "independent-fixture-measurements",
+              "artifact_ref": "independent-material-for-later-omission-evidence-verified-fact",
+              "version": "v1",
+              "digest": "c0245eb32e42fd8dee1fa8705b69ba653e0b6d6c1bdccc56c05f3a2accf28350",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "content_base64": "eyJvYnNlcnZlZCI6eyJmaWVsZHMiOnsicmVjb3JkX2tpbmQiOiJleHBlY3RlZC1raW5kIn0sImlkZW50aXR5IjoicmVzb2x1dGlvbi1tYXRjaC12MSIsIm9yaWdpbl9sb2ciOiJNQU5BR0VNRU5UX0xPRyIsInN1YmplY3RfcmVmIjoic3ViamVjdC0xIn0sIm9taXNzaW9uX2V2ZW50X2lkIjoib21pc3Npb24tZDA5MS10YXJnZXQiLCJyZXNvbHV0aW9uX2V2YWx1YXRpb25fcmVmIjoicmVzb2x1dGlvbi1ldmFsdWF0aW9uLXYxIn0="
+            },
+            {
+              "system_of_record_ref": "independent-fixture-measurements",
+              "artifact_ref": "independent-material-for-later-omission-evidence-valid-artifact-wrong-fact",
+              "version": "v1",
+              "digest": "ceb587d174d1e463b1be24576da883df843e78fd2697511441698e81526fae65",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "content_base64": "eyJvYnNlcnZlZCI6eyJmaWVsZHMiOnsicmVjb3JkX2tpbmQiOiJ1bnJlbGF0ZWQtbWVhc3VyZW1lbnQifSwiaWRlbnRpdHkiOiJyZXNvbHV0aW9uLW1hdGNoLXYxIiwib3JpZ2luX2xvZyI6Ik1BTkFHRU1FTlRfTE9HIiwic3ViamVjdF9yZWYiOiJzdWJqZWN0LTEifSwib21pc3Npb25fZXZlbnRfaWQiOiJvbWlzc2lvbi1kMDkxLXRhcmdldCIsInJlc29sdXRpb25fZXZhbHVhdGlvbl9yZWYiOiJyZXNvbHV0aW9uLWV2YWx1YXRpb24tdjEifQ=="
+            }
+          ],
+          "governance_events": [
+            {
+              "event_ref": "recorded-independent-material-for-later-omission-evidence-verified-fact",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "evidence_refs": [
+                {
+                  "system_of_record_ref": "independent-fixture-measurements",
+                  "artifact_ref": "independent-material-for-later-omission-evidence-verified-fact",
+                  "version": "v1",
+                  "digest": "c0245eb32e42fd8dee1fa8705b69ba653e0b6d6c1bdccc56c05f3a2accf28350"
+                }
+              ]
+            },
+            {
+              "event_ref": "recorded-independent-material-for-later-omission-evidence-valid-artifact-wrong-fact",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "evidence_refs": [
+                {
+                  "system_of_record_ref": "independent-fixture-measurements",
+                  "artifact_ref": "independent-material-for-later-omission-evidence-valid-artifact-wrong-fact",
+                  "version": "v1",
+                  "digest": "ceb587d174d1e463b1be24576da883df843e78fd2697511441698e81526fae65"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "operation": {
+            "omission_event_profile": "QUALIFIED_E_MINUS_V1",
+            "log": "AUDIT_LOG",
+            "identity": "omission-d091-target"
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "resolution-match-v1",
+              "payload": {
+                "subject_ref": "subject-1",
+                "fields": {
+                  "record_kind": "expected-kind"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "later_support_fixture": true,
+            "request": {
+              "omission_event_id": "omission-d091-target",
+              "resolution_evaluation_ref": "resolution-evaluation-v1",
+              "support_kind": "LATER_OBSERVATION",
+              "support_event_ref": "recorded-independent-material-for-later-omission-evidence-valid-artifact-wrong-fact"
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "LATER_SUPPORT_MATERIAL_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "later_support_fixture": true,
+            "request": {
+              "omission_event_id": "omission-d091-target",
+              "resolution_evaluation_ref": "resolution-evaluation-v1",
+              "support_kind": "LATER_OBSERVATION",
+              "support_event_ref": "recorded-independent-material-for-later-omission-evidence-verified-fact"
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "LATER_SUPPORT_MATERIAL_VERIFIED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "independent-material-for-omission-correction",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L021-A02"
+      ],
+      "foundation_profile": "SUPPORTED_OMISSION_VIEW_V1",
+      "preconditions": {
+        "e_plus_registry": {
+          "artifacts": [
+            {
+              "system_of_record_ref": "independent-fixture-measurements",
+              "artifact_ref": "independent-material-for-omission-correction-verified-fact",
+              "version": "v1",
+              "digest": "335ad941cdc2ca5e2a61e9d8d9d7d391bd90cb6d0751cd3a6d550fa9ea13d0de",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "content_base64": "eyJiZWZvcmUiOnsiZmllbGRzIjp7InJlY29yZF9raW5kIjoib3RoZXIta2luZCJ9LCJpZGVudGl0eSI6Im5vaXNlLTEiLCJvcmlnaW5fbG9nIjoiTUFOQUdFTUVOVF9MT0ciLCJzdWJqZWN0X3JlZiI6Im90aGVyLXN1YmplY3QifSwib2JzZXJ2ZWQiOnsiZmllbGRzIjp7InJlY29yZF9raW5kIjoiZXhwZWN0ZWQta2luZCJ9LCJpZGVudGl0eSI6InJlc29sdXRpb24tbWF0Y2gtdjEiLCJvcmlnaW5fbG9nIjoiTUFOQUdFTUVOVF9MT0ciLCJzdWJqZWN0X3JlZiI6InN1YmplY3QtMSJ9LCJvbWlzc2lvbl9ldmVudF9pZCI6Im9taXNzaW9uLWQwOTEtdGFyZ2V0IiwicmVzb2x1dGlvbl9ldmFsdWF0aW9uX3JlZiI6InJlc29sdXRpb24tZXZhbHVhdGlvbi12MSJ9"
+            },
+            {
+              "system_of_record_ref": "independent-fixture-measurements",
+              "artifact_ref": "independent-material-for-omission-correction-valid-artifact-wrong-fact",
+              "version": "v1",
+              "digest": "5b645b43b456db81ed2453a893fdd525693e1cc85cddaa818adc5eca2d26d408",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "content_base64": "eyJiZWZvcmUiOnsiZmllbGRzIjp7InJlY29yZF9raW5kIjoidW5yZWxhdGVkLW1lYXN1cmVtZW50In0sImlkZW50aXR5Ijoibm9pc2UtMSIsIm9yaWdpbl9sb2ciOiJNQU5BR0VNRU5UX0xPRyIsInN1YmplY3RfcmVmIjoib3RoZXItc3ViamVjdCJ9LCJvYnNlcnZlZCI6eyJmaWVsZHMiOnsicmVjb3JkX2tpbmQiOiJleHBlY3RlZC1raW5kIn0sImlkZW50aXR5IjoicmVzb2x1dGlvbi1tYXRjaC12MSIsIm9yaWdpbl9sb2ciOiJNQU5BR0VNRU5UX0xPRyIsInN1YmplY3RfcmVmIjoic3ViamVjdC0xIn0sIm9taXNzaW9uX2V2ZW50X2lkIjoib21pc3Npb24tZDA5MS10YXJnZXQiLCJyZXNvbHV0aW9uX2V2YWx1YXRpb25fcmVmIjoicmVzb2x1dGlvbi1ldmFsdWF0aW9uLXYxIn0="
+            }
+          ],
+          "governance_events": [
+            {
+              "event_ref": "recorded-independent-material-for-omission-correction-verified-fact",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "evidence_refs": [
+                {
+                  "system_of_record_ref": "independent-fixture-measurements",
+                  "artifact_ref": "independent-material-for-omission-correction-verified-fact",
+                  "version": "v1",
+                  "digest": "335ad941cdc2ca5e2a61e9d8d9d7d391bd90cb6d0751cd3a6d550fa9ea13d0de"
+                }
+              ]
+            },
+            {
+              "event_ref": "recorded-independent-material-for-omission-correction-valid-artifact-wrong-fact",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "evidence_refs": [
+                {
+                  "system_of_record_ref": "independent-fixture-measurements",
+                  "artifact_ref": "independent-material-for-omission-correction-valid-artifact-wrong-fact",
+                  "version": "v1",
+                  "digest": "5b645b43b456db81ed2453a893fdd525693e1cc85cddaa818adc5eca2d26d408"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "operation": {
+            "omission_event_profile": "QUALIFIED_E_MINUS_V1",
+            "log": "AUDIT_LOG",
+            "identity": "omission-d091-target"
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "resolution-match-v1",
+              "payload": {
+                "subject_ref": "subject-1",
+                "fields": {
+                  "record_kind": "expected-kind"
+                },
+                "kind": "CORRECTION",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "noise-1"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "later_support_fixture": true,
+            "request": {
+              "omission_event_id": "omission-d091-target",
+              "resolution_evaluation_ref": "resolution-evaluation-v1",
+              "support_kind": "CORRECTION",
+              "support_event_ref": "recorded-independent-material-for-omission-correction-valid-artifact-wrong-fact"
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "LATER_SUPPORT_MATERIAL_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "later_support_fixture": true,
+            "request": {
+              "omission_event_id": "omission-d091-target",
+              "resolution_evaluation_ref": "resolution-evaluation-v1",
+              "support_kind": "CORRECTION",
+              "support_event_ref": "recorded-independent-material-for-omission-correction-verified-fact"
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "LATER_SUPPORT_MATERIAL_VERIFIED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "synthetic-decision-prior-exact-version",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D058"
+      ],
+      "foundation_profile": "AUDIT_WRITER_AUTHORITY_V1",
+      "fixture_writer_refs": [
+        "synthetic-version-writer"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "synthetic-version-writer"
+        ]
+      },
+      "prior_version_fixture": {
+        "identity": "fixture-schema-v2",
+        "decision_ref": "fixture-version-decision",
+        "version": "v2",
+        "definition": {
+          "record_kind": "number"
+        }
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "fixture-nonversioned-record",
+              "payload": {
+                "note": "fixture without schema version"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "fixture-schema-v1",
+              "payload": {
+                "version": "v1",
+                "definition": {
+                  "record_kind": "string"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "fixture-version-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "fixture-version-decision",
+                "actor_ref": "synthetic-actor",
+                "scope_ref": "synthetic-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "fixture-schema-v2"
+                  }
+                ],
+                "recorded_at": "2026-11-28T00:00:09Z",
+                "occurred_at": "2026-11-28T00:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "CONSTITUTIVE_TARGET_NOT_PRIOR",
+            "history_delta": 0,
+            "before_equals_after": true
+          },
+          "fixture_writer_ref": "synthetic-version-writer"
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "fixture-schema-v2",
+              "payload": {
+                "version": "v2",
+                "definition": {
+                  "record_kind": "number"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "fixture-version-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "fixture-version-decision",
+                "actor_ref": "synthetic-actor",
+                "scope_ref": "synthetic-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "fixture-nonversioned-record"
+                  }
+                ],
+                "recorded_at": "2026-11-28T00:00:09Z",
+                "occurred_at": "2026-11-28T00:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "CONSTITUTIVE_TARGET_NOT_VERSION",
+            "history_delta": 0,
+            "before_equals_after": true
+          },
+          "fixture_writer_ref": "synthetic-version-writer"
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "fixture-version-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "fixture-version-decision",
+                "actor_ref": "synthetic-actor",
+                "scope_ref": "synthetic-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "fixture-schema-v1"
+                  }
+                ],
+                "recorded_at": "2026-11-28T00:00:09Z",
+                "occurred_at": "2026-11-28T00:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "CONSTITUTIVE_VERSION_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          },
+          "fixture_writer_ref": "synthetic-version-writer"
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "fixture-version-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "fixture-version-decision",
+                "actor_ref": "synthetic-actor",
+                "scope_ref": "synthetic-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "fixture-schema-v2"
+                  }
+                ],
+                "recorded_at": "2026-11-28T00:00:09Z",
+                "occurred_at": "2026-11-28T00:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          },
+          "fixture_writer_ref": "synthetic-version-writer"
+        }
+      ]
+    }
   ]
 }

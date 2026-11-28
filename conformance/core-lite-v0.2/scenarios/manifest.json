@@ -105,6 +105,9 @@
     "route-later-authorization-through-human-decision",
     "route-later-declaration-through-human-decision",
     "route-domain-activity-to-management-log",
-    "route-governance-results-to-audit-log"
+    "route-governance-results-to-audit-log",
+    "independent-material-for-later-omission-evidence",
+    "independent-material-for-omission-correction",
+    "synthetic-decision-prior-exact-version"
   ]
 }
