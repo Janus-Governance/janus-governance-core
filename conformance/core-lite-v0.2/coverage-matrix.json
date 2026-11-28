@@ -20,20 +20,20 @@
     "REQUIREMENT_COMPLETE"
   ],
   "finding_counts": {
-    "MISSING_SCHEMA": 8,
-    "MISSING_POSITIVE_FIXTURE": 13,
-    "MISSING_NEGATIVE_FIXTURE": 13,
-    "MISSING_TEST": 40,
+    "MISSING_SCHEMA": 4,
+    "MISSING_POSITIVE_FIXTURE": 9,
+    "MISSING_NEGATIVE_FIXTURE": 9,
+    "MISSING_TEST": 36,
     "HUMAN_REVIEW_REQUIRED": 27,
     "FRAMEWORK_PROFILE_REQUIRED": 5,
     "NON_GATING_CAPABILITY": 2
   },
   "coverage_marker_counts": {
-    "STRUCTURAL_SCHEMA_COVERED": 40,
+    "STRUCTURAL_SCHEMA_COVERED": 44,
     "PROJECTION_COVERED": 0,
     "STATEFUL_SCENARIO_COVERED": 74,
     "STATEFUL_PROJECTION_COVERED": 0,
-    "REQUIREMENT_COMPLETE": 114
+    "REQUIREMENT_COMPLETE": 118
   },
   "entries": [
     {
@@ -2506,21 +2506,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "decision-role-set"
+      ],
+      "negative_fixture_refs": [
+        "decision-role-ordered-object-list"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D041-decision-role-review",
+        "tools/core-conformance/test/schema-foundation.test.mjs#decision-role-review-material"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],
@@ -2798,21 +2805,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "decision-role-evidence"
+      ],
+      "negative_fixture_refs": [
+        "decision-role-evidence-with-domain-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D049-decision-role-review",
+        "tools/core-conformance/test/schema-foundation.test.mjs#decision-role-review-material"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],
@@ -2824,21 +2838,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "decision-role-domain"
+      ],
+      "negative_fixture_refs": [
+        "decision-role-domain-with-schema-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D050-decision-role-review",
+        "tools/core-conformance/test/schema-foundation.test.mjs#decision-role-review-material"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],
@@ -2918,21 +2939,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "decision-role-interpretation"
+      ],
+      "negative_fixture_refs": [
+        "decision-role-interpretation-with-evidence-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D052-decision-role-review",
+        "tools/core-conformance/test/schema-foundation.test.mjs#decision-role-review-material"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],

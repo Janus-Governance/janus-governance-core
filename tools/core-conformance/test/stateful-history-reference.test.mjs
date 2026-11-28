@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createState,historyHash,inspectCanonicalRecordSchema,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
+import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createState,historyHash,inspectCanonicalRecordSchema,inspectDecisionReview,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
 import { decodeCanonicalLog,encodeCanonicalLog } from '../lib/log-compaction.mjs';
 import { digestEvaluationData,evaluateConstitutiveEMinus } from '../lib/e-minus-evaluator.mjs';
 import { evaluateCanonicalOmission } from '../lib/canonical-omission-evidence.mjs';
@@ -850,7 +851,7 @@ function assertCanonicalInterpretation(state,request,code,version){
  if(version)assert.equal(outcome.schema_identity,'schema-'+(request.log==='AUDIT_LOG'?'audit':'management')+'-'+version);
  assert.equal(stable(state),before);
  assert.equal(stable(request),bytes);
- assertGovernanceHostile(inspectCanonicalRecordSchema,state,request);
+ assertGovernanceHostile(inspectCanonicalRecordSchema,inspectDecisionReview,state,request);
 }
 
 test('D012-schema-log-versioned-interpretation',()=>{
@@ -959,4 +960,91 @@ test('L008-A02-uses-derived-E-minus-material',()=>{
  assert.equal(calls,0);
  assert.equal(stable({request,swapped}),requestBytes);
  assert.equal(stable({input,inputs}),before);
+});
+
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const eventId='synthetic-review-decision';
+function reviewFixture(change=()=>{}){
+ const subject={subject_ref:eventId,subject_type:'EVENT'};
+ const sources=['evidence-A','evidence-B'].map((artifact_ref,index)=>{
+  const raw=Buffer.from(index?'separate measured material B':'measured material A');
+  const reference={system_of_record_ref:'fixture-record-store',artifact_ref,version:'v1',digest:digest(raw)};
+  return {artifact:{...reference,content_base64:raw.toString('base64'),subject_refs:[subject]},
+   link:{event_ref:'registered-'+artifact_ref,evidence_refs:[reference],subject_refs:[subject]}};
+ });
+ const registry={artifacts:sources.map(x=>x.artifact),governance_events:sources.map(x=>x.link)};
+ const writer='fixture-audit-writer', fixture=createAuditWriterFixture({authorized_audit_writer_refs:[writer],e_plus_registry:registry},[writer]);
+ let state=fixture.state;
+ const seed=[
+  ['MANAGEMENT_LOG','object-A',{fields:{record_kind:'receipt'}}],['MANAGEMENT_LOG','object-B',{fields:{record_kind:3}}],
+  ['MANAGEMENT_LOG','domain-A',{units_received:12}],['MANAGEMENT_LOG','domain-B',{units_received:24}],
+  ['SCHEMA_LOG','schema-A',{definition:{record_kind:'string'}}],['SCHEMA_LOG','schema-B',{definition:{record_kind:'number'}}]
+ ];
+ for(const [log,identity,payload] of seed){
+  const next=applyOperation(state,{operation:'APPEND',log,record:{identity,payload}});
+  if(!next.accepted)throw Error(next.code);
+  state=next.next_state;
+ }
+ const payload={event_id:eventId,event_type:'HUMAN_DECISION',actor_ref:'synthetic-actor',scope_ref:'synthetic-scope',
+  occurred_at:'2026-11-28T01:00:00Z',recorded_at:'2026-11-28T01:00:01Z',object_refs:['object-A','object-B'].map(identity=>canonical('MANAGEMENT_LOG',identity)),
+  evidence_refs:['evidence-A'],management_refs:['domain-A'],schema_ref:'schema-A'};
+ change(payload);
+ const append=fixture.writers[writer](state,{operation:'APPEND',log:'AUDIT_LOG',record:{identity:eventId,payload}});
+ if(!append.accepted)throw Error(append.code);
+ return {state:append.next_state,request:{decision_ref:eventId},payload};
+}
+function inspectReviewFixture(fixture){
+ const {state,request,payload}=fixture;
+ const before=stable({state,request,payload}),history=historyHash(state);
+ try{return inspectDecisionReview(state,request);}
+ finally{
+  assert.equal(stable({state,request,payload}),before);
+  assert.equal(historyHash(state),history);
+ }
+}
+const roleCases=()=>load('conformance/core-lite-v0.2/fixtures/decision-role-review.cases.json').cases;
+function inspectRoleChange(positive,field,value,expected){
+ const base=reviewFixture(), changed=reviewFixture(record=>record[field]=value);
+ assert.deepEqual({...changed.payload,[field]:base.payload[field]},base.payload);
+ const original=inspectReviewFixture(base), modified=inspectReviewFixture(changed);
+ assert.equal(stable(original),stable(roleCases().find(entry=>entry.case_id===positive).instance));
+ assert.equal(stable({...modified,[field]:original[field]}),stable(original),'ROLE_SUBSTITUTED_DECIDED_OBJECT');
+ assert.notEqual(stable(modified[field]),stable(original[field]));
+ assert.equal(stable(modified[field]),stable(expected));
+ assert.ok(Object.isFrozen(original)&&Object.isFrozen(original.object_refs));
+ assertGovernanceHostile(inspectDecisionReview,base.state,base.request);
+ return original;
+}
+test('D041-decision-role-review',()=>{
+ const original=inspectReviewFixture(reviewFixture());
+ const reversed=reviewFixture(record=>record.object_refs.reverse());
+ assert.deepEqual(reversed.payload.object_refs.map(x=>x.identity),['object-B','object-A']);
+ assert.equal(stable(original),stable(roleCases().find(x=>x.case_id==='decision-role-set').instance));
+ assert.equal(JSON.stringify(inspectReviewFixture(reversed)),JSON.stringify(original),'OBJECT_MEMBERSHIP_ORDER_DEPENDENCE');
+ assertGovernanceHostile(inspectDecisionReview,reversed.state,reversed.request);
+ const removed=inspectReviewFixture(reviewFixture(record=>record.object_refs.pop()));
+ assert.notDeepEqual(removed.object_refs,original.object_refs);
+ assert.deepEqual(Object.keys(removed.object_refs),['["MANAGEMENT_LOG","object-A"]']);
+ assert.deepEqual(removed.schema_ref,original.schema_ref);
+});
+test('D049-decision-role-review',()=>{
+ inspectRoleChange('decision-role-evidence','evidence_refs',['evidence-B'],[{
+  governance_event_ref:'registered-evidence-B',subject_type:'EVENT',subject_ref:'synthetic-review-decision',
+  system_of_record_ref:'fixture-record-store',artifact_ref:'evidence-B',artifact_version:'v1',
+  artifact_digest:digest(Buffer.from('separate measured material B')),content_byte_length:28
+ }]);
+ assert.throws(()=>inspectReviewFixture(reviewFixture(record=>record.evidence_refs=['object-A'])),
+  {message:'DECISION_REVIEW_EVIDENCE_UNRESOLVED'});
+});
+test('D050-decision-role-review',()=>{
+ inspectRoleChange('decision-role-domain','management_refs',['domain-B'],[{record_ref:'domain-B',units_received:24}]);
+ assert.throws(()=>inspectReviewFixture(reviewFixture(record=>record.management_refs=['schema-A'])),
+  {message:'DECISION_REVIEW_DOMAIN_UNRESOLVED'});
+});
+test('D052-decision-role-review',()=>{
+ inspectRoleChange('decision-role-interpretation','schema_ref','schema-B',{
+  schema_ref:'schema-B',record_kind:'number',matching_object_refs:['["MANAGEMENT_LOG","object-B"]']
+ });
+ assert.throws(()=>inspectReviewFixture(reviewFixture(record=>record.schema_ref='domain-A')),
+  {message:'DECISION_REVIEW_SCHEMA_UNRESOLVED'});
 });

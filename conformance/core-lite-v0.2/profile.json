@@ -47,9 +47,9 @@
     "direct_dependencies": {
       "ajv": "8.20.0"
     },
-    "schema_count": 14,
-    "fixture_case_count": 77,
-    "structurally_complete_requirements": 40,
+    "schema_count": 15,
+    "fixture_case_count": 85,
+    "structurally_complete_requirements": 44,
     "projection_covered_requirements": 0,
     "conformance_claimed": false
   },

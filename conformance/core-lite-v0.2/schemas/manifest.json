@@ -32,6 +32,15 @@
       "size_bytes": 1208
     },
     {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "path": "schemas/decision-role-review.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "85586bdfe0a5c8f41b077613f8ee4697344fb4c68b988fa1c088a9de75d78000",
+      "size_bytes": 2394
+    },
+    {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json",
       "path": "schemas/derived-e-minus-material.schema.json",
       "role": "STRUCTURAL_PROFILE",

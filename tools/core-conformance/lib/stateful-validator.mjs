@@ -83,9 +83,47 @@ function canonicalizeRef(ref,registry){
  return{ok:false,code:'INVALID_OBJECT_REF'};
 }
 function validateObjectRefs(state,refs,{selfLog=null,selfIdentity=null}={}){
- if(!Array.isArray(refs))return{ok:false,code:'OBJECT_REFS_NOT_ARRAY'};const registry=aliasRegistry(state);if(!registry.ok)return registry;const resolved=new Set();
- for(const ref of refs){const canonical=canonicalizeRef(ref,registry);if(!canonical.ok)return canonical;const{origin_log,identity}=canonical.target,key=`${origin_log}\u0000${identity}`;if(origin_log===selfLog&&identity===selfIdentity)return{ok:false,code:'SELF_REFERENCE'};if(resolved.has(key))return{ok:false,code:'DUPLICATE_TARGET'};resolved.add(key);if(!state.logs[origin_log].some(record=>record.identity===identity))return{ok:false,code:'UNRESOLVED_REFERENCE'};}
- return{ok:true,code:'REFERENCES_RESOLVED'};
+ if(!Array.isArray(refs))return{ok:false,code:'OBJECT_REFS_NOT_ARRAY'};const registry=aliasRegistry(state);if(!registry.ok)return registry;const resolved=new Set(),targets=[];
+ for(const ref of refs){const canonical=canonicalizeRef(ref,registry);if(!canonical.ok)return canonical;const{origin_log,identity}=canonical.target,key=`${origin_log}\u0000${identity}`;if(origin_log===selfLog&&identity===selfIdentity)return{ok:false,code:'SELF_REFERENCE'};if(resolved.has(key))return{ok:false,code:'DUPLICATE_TARGET'};resolved.add(key);const record=state.logs[origin_log].find(item=>item.identity===identity);if(!record)return{ok:false,code:'UNRESOLVED_REFERENCE'};targets.push({origin_log,identity,record});}
+ return{ok:true,code:'REFERENCES_RESOLVED',targets};
+}
+// This read-only fixture projection consumes role material from a recorded synthetic decision.
+export function inspectDecisionReview(state,request){
+ assertTrustedState(state);
+ request=normalizeData(request,'INVALID_DECISION_REVIEW_DATA');
+ if(!request||Object.keys(request).length!==1||typeof request.decision_ref!=='string')fail('INVALID_DECISION_REVIEW_REQUEST');
+ const decision=state.logs.AUDIT_LOG.find(record=>record.identity===request.decision_ref&&record.payload.event_type==='HUMAN_DECISION');
+ if(!decision)fail('DECISION_REVIEW_NOT_RECORDED');
+ const payload=decision.payload, resolved=validateObjectRefs(state,payload.object_refs,{selfLog:'AUDIT_LOG',selfIdentity:decision.identity});
+ if(!resolved.ok)fail(resolved.code);
+ const entries=resolved.targets.map(({origin_log,identity})=>[JSON.stringify([origin_log,identity]),{origin_log,identity}]);
+ entries.sort(([a],[b])=>a<b?-1:a>b?1:0);
+ const objects=Object.fromEntries(entries);
+ const registry=state.preconditions.e_plus_registry;
+ const evidence=(payload.evidence_refs??[]).map(ref=>{
+  const links=registry?.governance_events?.filter(event=>event.evidence_refs.some(item=>item.artifact_ref===ref)&&
+   event.subject_refs.some(subject=>subject.subject_type==='EVENT'&&subject.subject_ref===decision.identity));
+  if(links?.length!==1)fail('DECISION_REVIEW_EVIDENCE_UNRESOLVED');
+  const checked=evaluateConstitutiveEPlus({registry,governance_event_ref:links[0].event_ref,
+   subject_type:'EVENT',subject_ref:decision.identity});
+  if(checked.status!=='SUPPORTED'||checked.binding.artifact_ref!==ref)fail('DECISION_REVIEW_EVIDENCE_UNRESOLVED');
+  return checked.binding;
+ });
+ const management=(payload.management_refs??[]).map(ref=>{
+  const domain=state.logs.MANAGEMENT_LOG.find(record=>record.identity===ref);
+  if(!domain||!Number.isSafeInteger(domain.payload.units_received))fail('DECISION_REVIEW_DOMAIN_UNRESOLVED');
+  return {record_ref:domain.identity,units_received:domain.payload.units_received};
+ });
+ let interpretation=null;
+ if(payload.schema_ref!==undefined){
+  const schema=state.logs.SCHEMA_LOG.find(record=>record.identity===payload.schema_ref);
+  const kind=schema?.payload.definition?.record_kind;
+  if(!['string','number'].includes(kind))fail('DECISION_REVIEW_SCHEMA_UNRESOLVED');
+  const matching=resolved.targets.filter(({record})=>typeof record.payload.fields?.record_kind===kind);
+  interpretation={schema_ref:schema.identity,record_kind:kind,
+   matching_object_refs:matching.map(({origin_log,identity})=>JSON.stringify([origin_log,identity])).sort()};
+ }
+ return deepFreeze(clone({object_refs:objects,evidence_refs:evidence,management_refs:management,schema_ref:interpretation}));
 }
 function humanDecisionShape(payload){const fields=['event_type','event_id','actor_ref','scope_ref','object_refs','occurred_at','recorded_at'];if(fields.some(field=>!hasOwnData(payload,field))||payload.event_type!=='HUMAN_DECISION'||typeof payload.event_id!=='string'||!payload.event_id.length||!Array.isArray(payload.object_refs)||!payload.object_refs.length||typeof payload.occurred_at!=='string'||typeof payload.recorded_at!=='string')return false;return payload.actor_ref!==null&&payload.scope_ref!==null;}
 const preconditionOverrideKeys=Object.freeze([...preconditionKeys,'e_minus_proofs','expectations','scopes','procedures','schema_contexts','observations']);

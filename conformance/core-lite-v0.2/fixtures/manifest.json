@@ -11,9 +11,10 @@
     "fixtures/versioned-e-minus-expectation.cases.json",
     "fixtures/qualified-omission-references.cases.json",
     "fixtures/canonical-log-records.cases.json",
-    "fixtures/evidence-material.cases.json"
+    "fixtures/evidence-material.cases.json",
+    "fixtures/decision-role-review.cases.json"
   ],
-  "case_count": 77,
+  "case_count": 85,
   "case_ids": [
     "audit-event-missing-event-id",
     "audit-event-missing-event-type",
@@ -32,6 +33,14 @@
     "canonical-schema-management-v2",
     "canonical-schema-missing-definition-field",
     "canonical-schema-missing-version",
+    "decision-role-domain",
+    "decision-role-domain-with-schema-material",
+    "decision-role-evidence",
+    "decision-role-evidence-with-domain-material",
+    "decision-role-interpretation",
+    "decision-role-interpretation-with-evidence-material",
+    "decision-role-ordered-object-list",
+    "decision-role-set",
     "deterministic-search-scope-missing-cutoff",
     "deterministic-search-scope-missing-filters",
     "deterministic-search-scope-missing-procedure",

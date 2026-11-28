@@ -14,6 +14,7 @@ const expectedInventory=new Map([
  ['https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json','STRUCTURAL_PROFILE'],
  ['https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json','STRUCTURAL_PROFILE'],
  ['https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json','STRUCTURAL_PROFILE'],
+ ['https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json','STRUCTURAL_PROFILE'],
  ['https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json','STRUCTURAL_PROFILE'],
  ['https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json','STRUCTURAL_PROFILE'],
  ['https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json','STRUCTURAL_PROFILE'],
