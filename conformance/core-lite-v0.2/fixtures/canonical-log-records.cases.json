@@ -1,0 +1,375 @@
+{
+  "schema_version": "janus-core-conformance-fixtures-v1",
+  "fixture_family": "CANONICAL_LOG_RECORDS",
+  "cases": [
+    {
+      "case_id": "canonical-management-receipt-valid",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D011"
+      ],
+      "instance": {
+        "event_type": "INVENTORY_RECEIPT",
+        "event_id": "domain-inventory-receipt-001",
+        "sku": "part-17",
+        "warehouse_ref": "store-03",
+        "units_received": 14
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "canonical-management-receipt-missing-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D011"
+      ],
+      "instance": {
+        "event_type": "INVENTORY_RECEIPT",
+        "event_id": "domain-inventory-receipt-001",
+        "sku": "part-17",
+        "units_received": 14
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    },
+    {
+      "case_id": "canonical-management-adjustment-valid",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D011"
+      ],
+      "instance": {
+        "sku": "part-17",
+        "warehouse_ref": "store-03",
+        "event_id": "domain-inventory-adjustment-001",
+        "event_type": "INVENTORY_ADJUSTMENT",
+        "units_delta": -2
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "canonical-management-adjustment-missing-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D011"
+      ],
+      "instance": {
+        "sku": "part-17",
+        "event_id": "domain-inventory-adjustment-001",
+        "event_type": "INVENTORY_ADJUSTMENT",
+        "units_delta": -2
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    },
+    {
+      "case_id": "canonical-schema-management-v1",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D012",
+        "JN-CORE-0_2-REQ-D013"
+      ],
+      "instance": {
+        "source_ref": "MANAGEMENT_LOG",
+        "version": "v1",
+        "applicable_from_ordinal": 1,
+        "applicable_through_ordinal": 20,
+        "definition": {
+          "record_kind": "string"
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "canonical-schema-management-v2",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D012",
+        "JN-CORE-0_2-REQ-D013"
+      ],
+      "instance": {
+        "source_ref": "MANAGEMENT_LOG",
+        "version": "v2",
+        "applicable_from_ordinal": 21,
+        "applicable_through_ordinal": 40,
+        "definition": {
+          "record_kind": "number"
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "canonical-schema-missing-version",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D012"
+      ],
+      "instance": {
+        "source_ref": "MANAGEMENT_LOG",
+        "applicable_from_ordinal": 21,
+        "applicable_through_ordinal": 40,
+        "definition": {
+          "record_kind": "number"
+        }
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    },
+    {
+      "case_id": "canonical-schema-missing-definition-field",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D013"
+      ],
+      "instance": {
+        "source_ref": "MANAGEMENT_LOG",
+        "version": "v2",
+        "applicable_from_ordinal": 21,
+        "applicable_through_ordinal": 40,
+        "definition": {}
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "/definition",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        "/definition"
+      ]
+    },
+    {
+      "case_id": "canonical-schema-audit-v1",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D012",
+        "JN-CORE-0_2-REQ-D013"
+      ],
+      "instance": {
+        "source_ref": "AUDIT_LOG",
+        "version": "v1",
+        "applicable_from_ordinal": 1,
+        "applicable_through_ordinal": 20,
+        "definition": {
+          "record_kind": "string"
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "canonical-schema-audit-v2",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D012",
+        "JN-CORE-0_2-REQ-D013"
+      ],
+      "instance": {
+        "source_ref": "AUDIT_LOG",
+        "version": "v2",
+        "applicable_from_ordinal": 21,
+        "applicable_through_ordinal": 40,
+        "definition": {
+          "record_kind": "number"
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "canonical-audit-finding-valid",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D015"
+      ],
+      "instance": {
+        "event_type": "GOVERNANCE_FINDING",
+        "event_id": "finding-inventory-002",
+        "evaluated_policy": "minimum-audit-sample",
+        "deficiency": "evidence from a required store is missing",
+        "affected_store": "store-03"
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "canonical-audit-finding-missing-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D015"
+      ],
+      "instance": {
+        "event_type": "GOVERNANCE_FINDING",
+        "event_id": "finding-inventory-002",
+        "evaluated_policy": "minimum-audit-sample",
+        "affected_store": "store-03"
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    },
+    {
+      "case_id": "canonical-audit-governance-event-valid",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D016"
+      ],
+      "instance": {
+        "event_type": "OMISSION_DETECTED",
+        "evaluation_ref": "evaluation-1",
+        "proof_ref": "evaluation-1:proof:v1",
+        "expectation_ref": "expected-record-1",
+        "expectation_version": "v1",
+        "scope_ref": "scope-1",
+        "scope_version": "v1",
+        "procedure_ref": "procedure-1",
+        "procedure_version": "v1",
+        "schema_ref": "schema-context-1",
+        "schema_context_refs": [
+          "schema-context-1"
+        ],
+        "observation_ref": "observation-1",
+        "evidence_refs": [
+          {
+            "evidence_ref": "observation-1",
+            "version": "v1",
+            "digest": "8df940596dad9a55333bd64dc108064bbea7dc07a6d491be620fe37c3aa58880"
+          }
+        ],
+        "assertion_boundary": {
+          "scope_ref": "scope-1",
+          "cutoffs": [
+            {
+              "source_ref": "MANAGEMENT_LOG",
+              "cutoff_ordinal": 40
+            }
+          ]
+        },
+        "replay_digest": "f092d5818c44cadb9baa914afb00e512245eb48812f23d6dfea470ac68512400",
+        "event_id": "bound-omission",
+        "recorded_at": "2026-11-08T00:00:00Z"
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "canonical-audit-governance-event-missing-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D016"
+      ],
+      "instance": {
+        "event_type": "OMISSION_DETECTED",
+        "evaluation_ref": "evaluation-1",
+        "expectation_ref": "expected-record-1",
+        "expectation_version": "v1",
+        "scope_ref": "scope-1",
+        "scope_version": "v1",
+        "procedure_ref": "procedure-1",
+        "procedure_version": "v1",
+        "schema_ref": "schema-context-1",
+        "schema_context_refs": [
+          "schema-context-1"
+        ],
+        "observation_ref": "observation-1",
+        "evidence_refs": [
+          {
+            "evidence_ref": "observation-1",
+            "version": "v1",
+            "digest": "8df940596dad9a55333bd64dc108064bbea7dc07a6d491be620fe37c3aa58880"
+          }
+        ],
+        "assertion_boundary": {
+          "scope_ref": "scope-1",
+          "cutoffs": [
+            {
+              "source_ref": "MANAGEMENT_LOG",
+              "cutoff_ordinal": 40
+            }
+          ]
+        },
+        "replay_digest": "f092d5818c44cadb9baa914afb00e512245eb48812f23d6dfea470ac68512400",
+        "event_id": "bound-omission",
+        "recorded_at": "2026-11-08T00:00:00Z"
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    }
+  ]
+}

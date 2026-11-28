@@ -14,6 +14,24 @@
       "size_bytes": 820
     },
     {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json",
+      "path": "schemas/audit-finding-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "5fec343e3a6f2e25f72e8d5cb2af08dce1ad1272a53705aa8ad0babf5c1e8181",
+      "size_bytes": 818
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+      "path": "schemas/canonical-schema-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "cdc1aa57bb19ee4492f4193c755f763b91530cdfbc210db53e8bff08c224c20a",
+      "size_bytes": 1208
+    },
+    {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json",
       "path": "schemas/deterministic-search-scope.schema.json",
       "role": "STRUCTURAL_PROFILE",
@@ -41,6 +59,15 @@
       "size_bytes": 2241
     },
     {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json",
+      "path": "schemas/management-inventory-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "070109e6df562c9844ccbace8a11383d8ae63cf9d578659b60d5e064ac9fb47e",
+      "size_bytes": 1734
+    },
+    {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json",
       "path": "schemas/omission-detected.schema.json",
       "role": "STRUCTURAL_PROFILE",
@@ -64,8 +91,8 @@
       "role": "STRUCTURAL_PROFILE",
       "dialect": "https://json-schema.org/draft/2020-12/schema",
       "algorithm": "sha256",
-      "digest": "c31d57799eb082affc1ec8cf2d6ef4661023ed1c41512398f86649a7cec035a0",
-      "size_bytes": 2100
+      "digest": "ed0fff4af3cce70ca92eda4f4d8a781e584f35cfdf49a54b8cf2e4347194e77d",
+      "size_bytes": 2208
     },
     {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",

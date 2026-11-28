@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json",
+  "title": "Material audit finding",
+  "$comment": "Concrete in-memory test profile of material stored or interpreted by the Core harness.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "evaluated_policy",
+    "deficiency",
+    "affected_store"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "const": "GOVERNANCE_FINDING"
+    },
+    "evaluated_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deficiency": {
+      "type": "string",
+      "minLength": 1
+    },
+    "affected_store": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

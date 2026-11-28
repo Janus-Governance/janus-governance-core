@@ -539,6 +539,34 @@ export function createRecordRoutingFixture(input){
  return Object.freeze({state:seeded.next_state,append});
 }
 
+// Read the captured structural definition for one canonical record in the ordinal test profile.
+export function inspectCanonicalRecordSchema(state,request){
+ assertTrustedState(state);
+ request=normalizeData(request,'INVALID_CANONICAL_SCHEMA_REQUEST');
+ const before=trustedHash(state);
+ if(!request||!['MANAGEMENT_LOG','AUDIT_LOG'].includes(request.log)||
+    typeof request.identity!=='string'||Object.keys(request).some(key=>key!=='log'&&key!=='identity')){
+  return reject(state,before,'CANONICAL_SCHEMA_REQUEST_INVALID');
+ }
+ const record=state.logs[request.log].find(item=>item.identity===request.identity);
+ if(!record||!Number.isSafeInteger(record.payload.ordinal)||record.payload.ordinal<0){
+  return reject(state,before,'CANONICAL_SCHEMA_RECORD_UNBOUND');
+ }
+ const ordinal=record.payload.ordinal;
+ const applicable=state.logs.SCHEMA_LOG.filter(({payload})=>payload.source_ref===request.log&&
+  Number.isSafeInteger(payload.applicable_from_ordinal)&&Number.isSafeInteger(payload.applicable_through_ordinal)&&
+  payload.applicable_from_ordinal<=ordinal&&ordinal<=payload.applicable_through_ordinal);
+ if(applicable.length!==1)return reject(state,before,'CANONICAL_SCHEMA_RECORD_UNBOUND');
+ const {identity,payload}=applicable[0];
+ const fieldType=payload.definition?.record_kind;
+ if(typeof payload.version!=='string'||!payload.version.length||!['string','number'].includes(fieldType)){
+  return reject(state,before,'CANONICAL_SCHEMA_DEFINITION_INVALID');
+ }
+ if(typeof record.payload.fields?.record_kind!==fieldType)return reject(state,before,'CANONICAL_SCHEMA_RECORD_INVALID');
+ return {...result(state,before,true,'CANONICAL_SCHEMA_RECORD_INTERPRETED',0),
+  schema_identity:identity,schema_version:payload.version};
+}
+
 export function runScenario(scenario,foundationPreconditions={},foundationEvent={}){
  scenario=normalizeData(scenario,'INVALID_SCENARIO_DATA');foundationPreconditions=normalizeData(foundationPreconditions,'INVALID_FOUNDATION_PRECONDITIONS_DATA');foundationEvent=normalizeData(foundationEvent,'INVALID_FOUNDATION_EVENT_DATA');
  const scenarioPreconditions=ownValue(scenario,'preconditions',Object.create(null)),mergedPreconditions=['E_MINUS_OMISSION_V1','AUDIT_WRITER_AUTHORITY_V1'].includes(scenario.foundation_profile)?mergeData(foundationPreconditions,scenarioPreconditions):scenario.foundation_profile==='E_MINUS_RESOLUTION_V1'?mergeData(buildResolutionFixturePreconditions(foundationPreconditions),scenarioPreconditions):scenarioPreconditions;const canonicalOmission=scenario.foundation_profile==='CANONICAL_OMISSION_EVIDENCE_V1'?createCanonicalOmissionFixture(mergeData(foundationPreconditions,scenarioPreconditions),scenario.canonical_omission_inputs):null;const writerFixture=scenario.foundation_profile==='AUDIT_WRITER_AUTHORITY_V1'?createAuditWriterFixture(mergedPreconditions,scenario.fixture_writer_refs):null;const recordRouting=scenario.foundation_profile==='CANONICAL_RECORD_ROUTING_V1'?createRecordRoutingFixture(scenario.record_routing_inputs):null;let state=recordRouting?.state??canonicalOmission?.state??writerFixture?.state??(['D091_CANONICAL_SOURCE_V1','DETERMINISTIC_REEVALUATION_V1'].includes(scenario.foundation_profile)?createD091FixtureState(foundationPreconditions):createState(mergedPreconditions));const results=[];

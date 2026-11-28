@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createState,historyHash,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
+import { applyOperation,captureLogCompaction,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createState,historyHash,inspectCanonicalRecordSchema,reevaluateOmissionFixture,rebuildResolvedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
 import { decodeCanonicalLog,encodeCanonicalLog } from '../lib/log-compaction.mjs';
 import { digestEvaluationData,evaluateConstitutiveEMinus } from '../lib/e-minus-evaluator.mjs';
 import { evaluateCanonicalOmission } from '../lib/canonical-omission-evidence.mjs';
@@ -774,4 +774,118 @@ test('D082-omission-binds-evaluated-scope-cutoff',()=>{
  assertOmissionRefRejected(state,write,fixtures[2].instance,'OMISSION_EVENT_REFS_MISMATCH');
  assertOmissionRefRejected(state,write,fixtures[3].instance,'OMISSION_ASSERTION_OUTSIDE_SCOPE_CUTOFF');
  assertOmissionRefAppended(state,write,payload);
+});
+
+const logMaterial=load('conformance/core-lite-v0.2/fixtures/canonical-log-records.cases.json').cases;
+const materialFixture=caseId=>structuredClone(logMaterial.find(item=>item.case_id===caseId).instance);
+
+function assertCapturedMaterialRoute(scenarioId,source,log,cases){
+ const suite=load('conformance/core-lite-v0.2/scenarios/history-reference.cases.json');
+ const inputs=structuredClone(suite.scenarios.find(item=>item.scenario_id===scenarioId).record_routing_inputs);
+ const trusted=inputs.sources[source],known=trusted[0].record.payload;
+ assert.equal(stable(known),stable(materialFixture(cases[0]+'-valid')));
+ for(const prefix of cases.slice(1)){
+  const payload=materialFixture(prefix+'-valid');
+  trusted.push({record:{identity:payload.event_id,payload}});
+ }
+ const fixture=createRecordRoutingFixture(inputs);
+ let state=fixture.state;
+ for(const prefix of cases){
+  const value=materialFixture(prefix+'-valid');
+  const make=(payload,origin=log)=>({operation:'APPEND',log:origin,record:{identity:payload.event_id,payload}});
+  const request=make(value),negative=make(materialFixture(prefix+'-missing-material'));
+  const before=stable(state),sourceBytes=stable(request),invalidBytes=stable(negative);
+  const rejected=fixture.append(state,negative);
+  assert.equal(rejected.code,'RECORD_ROUTING_MATERIAL_MISMATCH');
+  assertReevaluationUnchanged(state,rejected,'RECORD_ROUTING_MATERIAL_MISMATCH',false);
+  assert.equal(stable(negative),invalidBytes);
+  const wrongLog=log==='AUDIT_LOG'?'MANAGEMENT_LOG':'AUDIT_LOG';
+  const expected=log==='AUDIT_LOG'?'GOVERNANCE_RESULTS_REQUIRE_AUDIT_LOG':'DOMAIN_ACTIVITY_REQUIRES_MANAGEMENT_LOG';
+  assertReevaluationUnchanged(state,fixture.append(state,make(value,wrongLog)),expected,false);
+  assertGovernanceHostile(fixture.append,state,request);
+  const appended=fixture.append(state,request);
+  assert.equal(appended.code,'APPENDED');
+  assert.equal(appended.history_delta,1);
+  assert.equal(stable(appended.next_state.logs[log].at(-1).payload),stable(value));
+  assert.equal(stable(state),before);
+  assert.equal(stable(request),sourceBytes);
+  state=appended.next_state;
+ }
+}
+
+test('D011-management-log-domain-material',()=>{
+ assertCapturedMaterialRoute('route-domain-activity-to-management-log','domain_actions','MANAGEMENT_LOG',
+  ['canonical-management-receipt','canonical-management-adjustment']);
+});
+
+function canonicalInterpretationState(log,ordinal,value,{schemaIssue}={}){
+ const writer=createAuditWriterFixture({authorized_audit_writer_refs:['writer-tech-1']},['writer-tech-1']);
+ let state=writer.state;
+ for(const origin of ['management','audit']){
+  for(const version of ['v1','v2']){
+   const tag=origin+'-'+version;
+   const payload=schemaIssue&&tag==='management-v2'?
+    materialFixture('canonical-schema-missing-'+schemaIssue):materialFixture('canonical-schema-'+tag);
+   const result=applyOperation(state,{operation:'APPEND',log:'SCHEMA_LOG',record:{identity:'schema-'+tag,payload}});
+   assert.equal(result.code,'APPENDED');
+   state=result.next_state;
+  }
+ }
+ const identity='record-for-interpretation';
+ const source={operation:'APPEND',log,record:{identity,payload:{
+  ordinal,fields:{record_kind:value},event_id:identity,
+  event_type:log==='AUDIT_LOG'?'GOVERNANCE_EVALUATION':'INVENTORY_MEASUREMENT'
+ }}};
+ const result=log==='AUDIT_LOG'?writer.writers['writer-tech-1'](state,source):applyOperation(state,source);
+ assert.equal(result.code,'APPENDED');
+ return {state:result.next_state,request:{log,identity}};
+}
+
+function assertCanonicalInterpretation(state,request,code,version){
+ const before=stable(state),bytes=stable(request);
+ const outcome=inspectCanonicalRecordSchema(state,request);
+ assert.equal(outcome.code,code);
+ assertReevaluationUnchanged(state,outcome,code,version!==undefined);
+ assert.equal(outcome.schema_version,version);
+ if(version)assert.equal(outcome.schema_identity,'schema-'+(request.log==='AUDIT_LOG'?'audit':'management')+'-'+version);
+ assert.equal(stable(state),before);
+ assert.equal(stable(request),bytes);
+ assertGovernanceHostile(inspectCanonicalRecordSchema,state,request);
+}
+
+test('D012-schema-log-versioned-interpretation',()=>{
+ for(const log of ['MANAGEMENT_LOG','AUDIT_LOG']){
+  const old=canonicalInterpretationState(log,15,'original');
+  assertCanonicalInterpretation(old.state,old.request,'CANONICAL_SCHEMA_RECORD_INTERPRETED','v1');
+  const newer=canonicalInterpretationState(log,25,5);
+  assertCanonicalInterpretation(newer.state,newer.request,'CANONICAL_SCHEMA_RECORD_INTERPRETED','v2');
+  const beforeBoundary=canonicalInterpretationState(log,15,5);
+  assertCanonicalInterpretation(beforeBoundary.state,beforeBoundary.request,'CANONICAL_SCHEMA_RECORD_INVALID');
+ }
+ const unversioned=canonicalInterpretationState('MANAGEMENT_LOG',25,5,{schemaIssue:'version'});
+ assertCanonicalInterpretation(unversioned.state,unversioned.request,'CANONICAL_SCHEMA_DEFINITION_INVALID');
+});
+
+test('D013-schema-log-structural-definition',()=>{
+ const log='MANAGEMENT_LOG';
+ const good=canonicalInterpretationState(log,25,5);
+ assertCanonicalInterpretation(good.state,good.request,'CANONICAL_SCHEMA_RECORD_INTERPRETED','v2');
+ const wrong=canonicalInterpretationState(log,25,'5');
+ assertCanonicalInterpretation(wrong.state,wrong.request,'CANONICAL_SCHEMA_RECORD_INVALID');
+ const incomplete=canonicalInterpretationState(log,25,5,{schemaIssue:'definition-field'});
+ assertCanonicalInterpretation(incomplete.state,incomplete.request,'CANONICAL_SCHEMA_DEFINITION_INVALID');
+});
+
+test('D015-audit-log-finding-material',()=>{
+ assertCapturedMaterialRoute('route-governance-results-to-audit-log','governance_findings','AUDIT_LOG',
+  ['canonical-audit-finding']);
+});
+
+test('D016-audit-log-governance-event',()=>{
+ const {state,write,payload,derived}=prepareQualifiedOmissionReferences();
+ const positive=materialFixture('canonical-audit-governance-event-valid');
+ assert.equal(stable(payload),stable(positive));
+ assert.equal(positive.proof_ref,derived.result.proof.proof_ref);
+ assertOmissionRefRejected(state,write,materialFixture('canonical-audit-governance-event-missing-material'),'OMISSION_EVENT_REFS_MISMATCH');
+ assertOmissionRefAppended(state,write,positive);
 });

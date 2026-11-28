@@ -13,7 +13,7 @@ const sourceProfile=path.join(repoRoot,'conformance/core-lite-v0.2');
 const manifestPath=path.join(sourceProfile,'schemas/manifest.json');
 const loadJson=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const digest=buffer=>crypto.createHash('sha256').update(buffer).digest('hex');
-const schemaNames=['audit-event.schema.json','deterministic-search-scope.schema.json','expectation.schema.json','human-decision.schema.json','omission-detected.schema.json','profile-defs.schema.json','qualified-omission-references.schema.json','search-scope.schema.json','versioned-e-minus-expectation.schema.json'];
+const schemaNames=['audit-event.schema.json','deterministic-search-scope.schema.json','expectation.schema.json','human-decision.schema.json','omission-detected.schema.json','profile-defs.schema.json','qualified-omission-references.schema.json','search-scope.schema.json','versioned-e-minus-expectation.schema.json','audit-finding-record.schema.json','canonical-schema-record.schema.json','management-inventory-record.schema.json'];
 const envelopeKeys=['authoritative','binding_domain','canonical_output','canonical_sha256','manifest_schema_version','schemas','toctou_boundary'];
 const bindingKeys=['algorithm','dialect','digest','path','role','schema','schema_id','size_bytes'];
 const prohibitedSiblingKeys=['schema_history','schema_context_ref','observation','replay','cutoff','promotion','conformance_claimed'];
@@ -36,9 +36,9 @@ function writeSchema(workspace,name,change){const file=path.join(workspace.root,
 function bindTest(workspace){return loadSchemaContentBindingsForTest({profileRoot:workspace.root,manifest:workspace.manifest});}
 function assertDeepFrozen(value){if(value&&typeof value==='object'){assert.equal(Object.isFrozen(value),true);for(const child of Object.values(value))assertDeepFrozen(child);}}
 
-test('governed entry point binds the exact nine-schema inventory deterministically',()=>{
+test('governed entry point binds the exact twelve-schema inventory deterministically',()=>{
  const first=loadConformanceProfileSchemaBindings(),second=loadConformanceProfileSchemaBindings();
- assert.equal(first.binding_domain,'CONFORMANCE_PROFILE_SCHEMA_BINDING');assert.equal(first.authoritative,true);assert.equal(first.schemas.length,9);
+ assert.equal(first.binding_domain,'CONFORMANCE_PROFILE_SCHEMA_BINDING');assert.equal(first.authoritative,true);assert.equal(first.schemas.length,12);
  assert.deepEqual(first.schemas.map(item=>item.path),[...first.schemas.map(item=>item.path)].sort());
  assert.equal(first.canonical_output,second.canonical_output);assert.equal(first.canonical_sha256,second.canonical_sha256);assert.match(first.canonical_sha256,/^[a-f0-9]{64}$/);
  assert.equal(first.toctou_boundary,'QUIESCENT_GOVERNED_WORKTREE_REQUIRED_RESIDUAL_MULTICOMPONENT_TOCTOU');assertDeepFrozen(first);

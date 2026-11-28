@@ -17,6 +17,9 @@ const governedManifestIdentity={
 };
 const governedPolicy=new Map([
  ['https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json',['schemas/audit-event.schema.json','STRUCTURAL_PROFILE']],
+ ['https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json',['schemas/audit-finding-record.schema.json','STRUCTURAL_PROFILE']],
+ ['https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json',['schemas/canonical-schema-record.schema.json','STRUCTURAL_PROFILE']],
+ ['https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json',['schemas/management-inventory-record.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json',['schemas/deterministic-search-scope.schema.json','STRUCTURAL_PROFILE']],
  ['https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json',['schemas/expectation.schema.json','PROJECTION_ONLY']],
  ['https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json',['schemas/human-decision.schema.json','STRUCTURAL_PROFILE']],

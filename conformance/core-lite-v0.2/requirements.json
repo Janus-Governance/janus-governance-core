@@ -3068,17 +3068,23 @@
       "atomic_predicate": "contain domain events and actions within the management context",
       "governed_object": "domain activity",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json"
       ],
+      "positive_fixture_refs": [
+        "canonical-management-receipt-valid",
+        "canonical-management-adjustment-valid"
+      ],
+      "negative_fixture_refs": [
+        "canonical-management-receipt-missing-material",
+        "canonical-management-adjustment-missing-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D011-management-log-domain-material",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -3086,7 +3092,10 @@
         "SCHEMA"
       ],
       "constraint_family": "DECLARATIVE_JN-CORE-0_2-REQ-D003",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3113,17 +3122,24 @@
       "atomic_predicate": "contain schema evolution used to interpret MANAGEMENT_LOG and AUDIT_LOG",
       "governed_object": "schema evolution",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json"
       ],
+      "positive_fixture_refs": [
+        "canonical-schema-management-v1",
+        "canonical-schema-management-v2",
+        "canonical-schema-audit-v1",
+        "canonical-schema-audit-v2"
+      ],
+      "negative_fixture_refs": [
+        "canonical-schema-missing-version"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D012-schema-log-versioned-interpretation",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -3131,7 +3147,10 @@
         "SCHEMA"
       ],
       "constraint_family": "SCHEMA_LOG_CONTENT",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3158,17 +3177,24 @@
       "atomic_predicate": "contain structural definitions",
       "governed_object": "structural definitions",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json"
       ],
+      "positive_fixture_refs": [
+        "canonical-schema-management-v1",
+        "canonical-schema-management-v2",
+        "canonical-schema-audit-v1",
+        "canonical-schema-audit-v2"
+      ],
+      "negative_fixture_refs": [
+        "canonical-schema-missing-definition-field"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D013-schema-log-structural-definition",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -3176,7 +3202,10 @@
         "SCHEMA"
       ],
       "constraint_family": "SCHEMA_LOG_CONTENT",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3248,17 +3277,21 @@
       "atomic_predicate": "contain audit findings",
       "governed_object": "audit findings",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json"
       ],
+      "positive_fixture_refs": [
+        "canonical-audit-finding-valid"
+      ],
+      "negative_fixture_refs": [
+        "canonical-audit-finding-missing-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D015-audit-log-finding-material",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -3266,7 +3299,10 @@
         "SCHEMA"
       ],
       "constraint_family": "AUDIT_LOG_CONTENT",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
@@ -3293,17 +3329,21 @@
       "atomic_predicate": "contain governance events",
       "governed_object": "governance events",
       "verification_class": "SCHEMA",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
-      "coverage_status": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json"
       ],
+      "positive_fixture_refs": [
+        "canonical-audit-governance-event-valid"
+      ],
+      "negative_fixture_refs": [
+        "canonical-audit-governance-event-missing-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D016-audit-log-governance-event",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "coverage_status": [],
       "dependencies_adapters": [],
       "ambiguity_notes": "none",
       "explicit_non_goals": [],
@@ -3311,7 +3351,10 @@
         "SCHEMA"
       ],
       "constraint_family": "AUDIT_LOG_CONTENT",
-      "coverage_markers": [],
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
       "fixture_polarity_requirement": "BOTH",
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],

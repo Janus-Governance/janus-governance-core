@@ -14,7 +14,8 @@
         "expectation_version",
         "scope_ref",
         "scope_version",
-        "assertion_boundary"
+        "assertion_boundary",
+        "proof_ref"
       ],
       "properties": {
         "expectation_ref": {
@@ -67,6 +68,10 @@
               }
             }
           }
+        },
+        "proof_ref": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }
