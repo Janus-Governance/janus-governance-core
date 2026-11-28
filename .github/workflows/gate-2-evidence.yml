@@ -12,6 +12,7 @@ on:
       - conformance/core-lite-v0.2/fixtures/deterministic-search-scope.cases.json
       - conformance/core-lite-v0.2/fixtures/versioned-e-minus-expectation.cases.json
       - conformance/core-lite-v0.2/fixtures/qualified-omission-references.cases.json
+      - conformance/core-lite-v0.2/fixtures/canonical-log-records.cases.json
       - conformance/core-lite-v0.2/fixtures/omission-detected.cases.json
       - conformance/core-lite-v0.2/profile.json
       - conformance/core-lite-v0.2/requirements.json
@@ -21,6 +22,9 @@ on:
       - conformance/core-lite-v0.2/schemas/deterministic-search-scope.schema.json
       - conformance/core-lite-v0.2/schemas/versioned-e-minus-expectation.schema.json
       - conformance/core-lite-v0.2/schemas/qualified-omission-references.schema.json
+      - conformance/core-lite-v0.2/schemas/audit-finding-record.schema.json
+      - conformance/core-lite-v0.2/schemas/canonical-schema-record.schema.json
+      - conformance/core-lite-v0.2/schemas/management-inventory-record.schema.json
       - conformance/core-lite-v0.2/schemas/omission-detected.schema.json
       - tools/core-conformance/ci-gate2-evidence.mjs
       - tools/core-conformance/gate-2-status.mjs
