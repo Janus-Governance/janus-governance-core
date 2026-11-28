@@ -20,20 +20,20 @@
     "REQUIREMENT_COMPLETE"
   ],
   "finding_counts": {
-    "MISSING_SCHEMA": 10,
-    "MISSING_POSITIVE_FIXTURE": 15,
-    "MISSING_NEGATIVE_FIXTURE": 15,
-    "MISSING_TEST": 42,
+    "MISSING_SCHEMA": 8,
+    "MISSING_POSITIVE_FIXTURE": 13,
+    "MISSING_NEGATIVE_FIXTURE": 13,
+    "MISSING_TEST": 40,
     "HUMAN_REVIEW_REQUIRED": 27,
     "FRAMEWORK_PROFILE_REQUIRED": 5,
     "NON_GATING_CAPABILITY": 2
   },
   "coverage_marker_counts": {
-    "STRUCTURAL_SCHEMA_COVERED": 38,
+    "STRUCTURAL_SCHEMA_COVERED": 40,
     "PROJECTION_COVERED": 0,
     "STATEFUL_SCENARIO_COVERED": 74,
     "STATEFUL_PROJECTION_COVERED": 0,
-    "REQUIREMENT_COMPLETE": 112
+    "REQUIREMENT_COMPLETE": 114
   },
   "entries": [
     {
@@ -487,21 +487,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "e-plus-recorded-material"
+      ],
+      "negative_fixture_refs": [
+        "e-plus-replaced-by-absence"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L008-A01-uses-recorded-E-plus-material",
+        "tools/core-conformance/test/schema-foundation.test.mjs#evidence-material-role-separation"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],
@@ -513,21 +520,28 @@
       "verification_classes": [
         "SCHEMA"
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
       "mandatory": true,
-      "coverage_state": "UNRESOLVED",
-      "coverage_markers": [],
-      "fixture_polarity_requirement": "BOTH",
-      "findings": [
-        "MISSING_SCHEMA",
-        "MISSING_POSITIVE_FIXTURE",
-        "MISSING_NEGATIVE_FIXTURE",
-        "MISSING_TEST"
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
       ],
-      "schema_refs": [],
-      "positive_fixture_refs": [],
-      "negative_fixture_refs": [],
-      "test_refs": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "e-minus-derived-material"
+      ],
+      "negative_fixture_refs": [
+        "e-minus-replaced-by-recorded-artifact"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L008-A02-uses-derived-E-minus-material",
+        "tools/core-conformance/test/schema-foundation.test.mjs#evidence-material-role-separation"
+      ],
       "stateful_positive_scenario_refs": [],
       "stateful_negative_scenario_refs": [],
       "stateful_test_refs": [],

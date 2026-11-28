@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json",
+  "title": "recorded e plus material",
+  "$comment": "Distinguishes the material of the two existing synthetic evidence paths in this profile only. Source and derivation are checked by the corresponding evaluator.",
+  "type": "object",
+  "properties": {
+    "system_of_record_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "content_base64": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "inspected_records": {}
+  },
+  "required": [
+    "system_of_record_ref",
+    "artifact_ref",
+    "version",
+    "digest",
+    "content_base64",
+    "subject_refs"
+  ],
+  "not": {
+    "required": [
+      "inspected_records"
+    ]
+  }
+}

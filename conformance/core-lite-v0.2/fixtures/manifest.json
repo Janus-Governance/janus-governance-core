@@ -10,9 +10,10 @@
     "fixtures/deterministic-search-scope.cases.json",
     "fixtures/versioned-e-minus-expectation.cases.json",
     "fixtures/qualified-omission-references.cases.json",
-    "fixtures/canonical-log-records.cases.json"
+    "fixtures/canonical-log-records.cases.json",
+    "fixtures/evidence-material.cases.json"
   ],
-  "case_count": 73,
+  "case_count": 77,
   "case_ids": [
     "audit-event-missing-event-id",
     "audit-event-missing-event-type",
@@ -39,6 +40,10 @@
     "deterministic-search-scope-missing-subject",
     "deterministic-search-scope-missing-window",
     "deterministic-search-scope-valid",
+    "e-minus-derived-material",
+    "e-minus-replaced-by-recorded-artifact",
+    "e-plus-recorded-material",
+    "e-plus-replaced-by-absence",
     "expectation-missing-both-due-triggers",
     "expectation-missing-provenance",
     "expectation-missing-temporal-applicability",

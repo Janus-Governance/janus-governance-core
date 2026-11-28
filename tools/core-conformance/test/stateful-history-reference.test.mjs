@@ -889,3 +889,74 @@ test('D016-audit-log-governance-event',()=>{
  assertOmissionRefRejected(state,write,materialFixture('canonical-audit-governance-event-missing-material'),'OMISSION_EVENT_REFS_MISMATCH');
  assertOmissionRefAppended(state,write,positive);
 });
+
+test('L008-A01-uses-recorded-E-plus-material',()=>{
+ const {scenario,foundation,inputs}=canonicalOmissionVectors('evaluate-evidence-through-bound-governance-flows');
+ const registry=structuredClone(scenario.preconditions.e_plus_registry);
+ const request=scenario.steps[2].operation.request;
+ const fixtures=load('conformance/core-lite-v0.2/fixtures/evidence-material.cases.json').cases;
+ const before=stable({registry,request,foundation,inputs});
+ const recorded=createCanonicalOmissionFixture({...foundation,e_plus_registry:registry},inputs);
+ assert.deepEqual(registry.artifacts[0],fixtures.find(value=>value.case_id==='e-plus-recorded-material').instance);
+ const support=recorded.support(recorded.state,request);
+ assertReevaluationUnchanged(recorded.state,support,'E_PLUS_ARTIFACT_SUPPORT_VERIFIED',true);
+
+ // Capturing the same verified absence does not create an entry in the system of record.
+ const substituted=createCanonicalOmissionFixture({...foundation,e_plus_registry:{...registry,artifacts:[]}},inputs);
+ assert.equal(stable(substituted.observed.artifact),stable(recorded.observed.artifact));
+ assert.equal(stable(substituted.state.preconditions.e_plus_registry.governance_events),stable(registry.governance_events));
+ const missing=substituted.support(substituted.state,request);
+ assert.equal(missing.code,'E_PLUS_ARTIFACT_NOT_RECORDED');
+ assertReevaluationUnchanged(substituted.state,missing,
+  'E_PLUS_ARTIFACT_NOT_RECORDED',false);
+ assertReevaluationUnchanged(substituted.state,substituted.support(substituted.state,scenario.steps[3].operation.request),
+  'E_MINUS_CLAIM_SUPPORTED',true);
+ assertGovernanceHostile(recorded.support,recorded.state,request);
+ assert.equal(stable({registry,request,foundation,inputs}),before);
+});
+
+test('L008-A02-uses-derived-E-minus-material',()=>{
+ const {scenario,foundation,inputs}=canonicalOmissionVectors('evaluate-evidence-through-bound-governance-flows');
+ const input={...foundation,...scenario.preconditions};
+ const before=stable({input,inputs});
+ const absent=createCanonicalOmissionFixture(input,inputs);
+ const present=createCanonicalOmissionFixture(input,inputs,'PRESENT');
+ const fixtures=load('conformance/core-lite-v0.2/fixtures/evidence-material.cases.json').cases;
+ const {bytes,evidence_ref,version,digest}=absent.observed.artifact;
+ assert.deepEqual(JSON.parse(bytes),fixtures.find(value=>value.case_id==='e-minus-derived-material').instance);
+ assert.equal(digestEvaluationData(JSON.parse(bytes)),digest);
+ assertReevaluationUnchanged(absent.state,absent.support(absent.state,scenario.steps[3].operation.request),
+  'E_MINUS_CLAIM_SUPPORTED',true);
+ assert.equal(present.observed.code,'MATCH_PRESENT');
+ assert.equal(present.observed.artifact,null);
+ assert.equal(present.observed.result.observation.matches[0].identity,'second-considered');
+ const ePlusState=createState({e_plus_registry:input.e_plus_registry});
+ const {governance_event_ref,subject_ref}=scenario.steps[2].operation.request;
+ assertReevaluationUnchanged(ePlusState,applyOperation(ePlusState,{
+  operation:'CHECK_E_PLUS_SUPPORT',subject_type:'CLAIM',governance_event_ref,subject_ref
+ }),'E_PLUS_ARTIFACT_SUPPORT_VERIFIED',true);
+
+ const [explicit]=input.e_plus_registry.artifacts;
+ const request={identity:'distinct-evidence-omission',recorded_at:'2026-11-28T00:00:00Z',evidence_ref,version,digest};
+ const swapped={...request,evidence_ref:explicit.artifact_ref,version:explicit.version,digest:explicit.digest};
+ const requestBytes=stable({request,swapped});
+ const rejected=absent.record(absent.state,swapped);
+ assert.equal(rejected.code,'CANONICAL_OMISSION_EVIDENCE_UNBOUND');
+ assertReevaluationUnchanged(absent.state,rejected,'CANONICAL_OMISSION_EVIDENCE_UNBOUND',false);
+ assertReevaluationUnchanged(present.state,present.record(present.state,request),'MATCH_PRESENT',false);
+ const accepted=absent.record(absent.state,request);
+ assert.equal(accepted.code,'APPENDED');
+ assert.equal(accepted.history_delta,1);
+ assert.equal(stable(accepted.next_state.logs.AUDIT_LOG[0].payload.evidence_refs[0]),stable({evidence_ref,version,digest}));
+ assert.equal(stable(accepted.next_state.logs.MANAGEMENT_LOG),stable(absent.state.logs.MANAGEMENT_LOG));
+ assert.equal(stable(accepted.next_state.logs.SCHEMA_LOG),stable(absent.state.logs.SCHEMA_LOG));
+ assert.equal(absent.state.logs.AUDIT_LOG.length,0);
+ let calls=0;
+ for(const hostile of [{...request,get evidence_ref(){calls++;return evidence_ref;}},
+  new Proxy(request,{ownKeys(){calls++;return [];}})]){
+  assert.throws(()=>absent.record(absent.state,hostile),{name:'TypeError',message:'INVALID_CANONICAL_OMISSION_REQUEST'});
+ }
+ assert.equal(calls,0);
+ assert.equal(stable({request,swapped}),requestBytes);
+ assert.equal(stable({input,inputs}),before);
+});

@@ -1,0 +1,251 @@
+{
+  "schema_version": "janus-core-conformance-fixtures-v1",
+  "fixture_family": "DISTINCT_EVIDENCE_MATERIAL",
+  "cases": [
+    {
+      "case_id": "e-plus-recorded-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L008-A01"
+      ],
+      "instance": {
+        "system_of_record_ref": "governance-records-1",
+        "artifact_ref": "claim-artifact-1",
+        "version": "v1",
+        "digest": "ca328aee73b28da81da6459459a3101f1b6c90325745ee6dc7d133e10dd79363",
+        "content_base64": "Y2xhaW0tYXJ0aWZhY3QtYnl0ZXMtdjE=",
+        "subject_refs": [
+          {
+            "subject_type": "CLAIM",
+            "subject_ref": "claim-1"
+          }
+        ]
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "e-plus-replaced-by-absence",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L008-A01"
+      ],
+      "instance": {
+        "system_of_record_ref": "governance-records-1",
+        "artifact_ref": "claim-artifact-1",
+        "version": "v1",
+        "digest": "ca328aee73b28da81da6459459a3101f1b6c90325745ee6dc7d133e10dd79363",
+        "content_base64": "Y2xhaW0tYXJ0aWZhY3QtYnl0ZXMtdjE=",
+        "subject_refs": [
+          {
+            "subject_type": "CLAIM",
+            "subject_ref": "claim-1"
+          }
+        ],
+        "inspected_records": [
+          {
+            "identity": "first-considered",
+            "ordinal": 12,
+            "record_digest": "93ef3bdfad6a8ff45ea80610ae770099e34313571cff148a2063e112c1bbd519",
+            "source_ref": "MANAGEMENT_LOG"
+          },
+          {
+            "identity": "second-considered",
+            "ordinal": 18,
+            "record_digest": "e2023afc31b13305ad0febc7301af6fb66bd971de4fdbe5e7401a6b498c697f3",
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ]
+      },
+      "expected_keyword": "not",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/not",
+      "allowed_keywords": [
+        "not"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    },
+    {
+      "case_id": "e-minus-derived-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L008-A02"
+      ],
+      "instance": {
+        "component_digests": {
+          "considered_records": "aebaf60ed3287075c48fdb56276d50109ccd26d4c6b88a6e8fc58e6c1693a2f6",
+          "cutoffs": "10bcdeffa6bd1d2750a9404040df435d820751c6104a60865bae58c3a5231403",
+          "effective_schemas": "4176be9ba6ec5f0a3cfeab9fd816a9377ed7a98284e59ce7de7a5304abcc7947",
+          "effective_snapshot": "c586764834f7c470de5dd3d8b0ec083bea35ccaf9f594819a7ec87a37f104cf3",
+          "expectation": "8630a9a13adfdbdc1ce85fec0642574a9a4fdbb3de332dddd913a7cef2834aca",
+          "inspected_records": "aebaf60ed3287075c48fdb56276d50109ccd26d4c6b88a6e8fc58e6c1693a2f6",
+          "matches": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "prior_expectation": "6d6012ae8e61e7bb492f74a663567e8fd8e713158823508f5e217b5e3cdf20b2",
+          "procedure": "cf65ae705623439f143ab0355b3d9d1cd91664627fe719045b5bf316ba85c4ab",
+          "provenance": "b368618e195b1300fce9f3c89cee97434e9577f42231897bf1bbe2eca758b6f1",
+          "scope": "2d0bb29bb6589c2312692a0764e2ef87873e78df1861fbe017709755b2434e22"
+        },
+        "considered_records": [
+          {
+            "identity": "first-considered",
+            "ordinal": 12,
+            "record_digest": "93ef3bdfad6a8ff45ea80610ae770099e34313571cff148a2063e112c1bbd519",
+            "source_ref": "MANAGEMENT_LOG"
+          },
+          {
+            "identity": "second-considered",
+            "ordinal": 18,
+            "record_digest": "e2023afc31b13305ad0febc7301af6fb66bd971de4fdbe5e7401a6b498c697f3",
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ],
+        "cutoffs": [
+          {
+            "cutoff_ordinal": 40,
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ],
+        "due_status": "DUE",
+        "evaluation_ref": "evaluation-1",
+        "inspected_records": [
+          {
+            "identity": "first-considered",
+            "ordinal": 12,
+            "record_digest": "93ef3bdfad6a8ff45ea80610ae770099e34313571cff148a2063e112c1bbd519",
+            "source_ref": "MANAGEMENT_LOG"
+          },
+          {
+            "identity": "second-considered",
+            "ordinal": 18,
+            "record_digest": "e2023afc31b13305ad0febc7301af6fb66bd971de4fdbe5e7401a6b498c697f3",
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ],
+        "matches": [],
+        "observation_ref": "observation-1",
+        "schema_bindings": [
+          {
+            "identity": "first-considered",
+            "schema_context_ref": "schema-context-1",
+            "schema_digest": "b296fa7986ba90b9e6dc987137dbf16be274510923fde1829b1bf438abaf89b0",
+            "schema_version": "v1",
+            "source_ref": "MANAGEMENT_LOG"
+          },
+          {
+            "identity": "second-considered",
+            "schema_context_ref": "schema-context-1",
+            "schema_digest": "b296fa7986ba90b9e6dc987137dbf16be274510923fde1829b1bf438abaf89b0",
+            "schema_version": "v1",
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ],
+        "schema_ref": "schema-context-1",
+        "schema_version": "v1",
+        "status": "ABSENT"
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "e-minus-replaced-by-recorded-artifact",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L008-A02"
+      ],
+      "instance": {
+        "component_digests": {
+          "considered_records": "aebaf60ed3287075c48fdb56276d50109ccd26d4c6b88a6e8fc58e6c1693a2f6",
+          "cutoffs": "10bcdeffa6bd1d2750a9404040df435d820751c6104a60865bae58c3a5231403",
+          "effective_schemas": "4176be9ba6ec5f0a3cfeab9fd816a9377ed7a98284e59ce7de7a5304abcc7947",
+          "effective_snapshot": "c586764834f7c470de5dd3d8b0ec083bea35ccaf9f594819a7ec87a37f104cf3",
+          "expectation": "8630a9a13adfdbdc1ce85fec0642574a9a4fdbb3de332dddd913a7cef2834aca",
+          "inspected_records": "aebaf60ed3287075c48fdb56276d50109ccd26d4c6b88a6e8fc58e6c1693a2f6",
+          "matches": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "prior_expectation": "6d6012ae8e61e7bb492f74a663567e8fd8e713158823508f5e217b5e3cdf20b2",
+          "procedure": "cf65ae705623439f143ab0355b3d9d1cd91664627fe719045b5bf316ba85c4ab",
+          "provenance": "b368618e195b1300fce9f3c89cee97434e9577f42231897bf1bbe2eca758b6f1",
+          "scope": "2d0bb29bb6589c2312692a0764e2ef87873e78df1861fbe017709755b2434e22"
+        },
+        "considered_records": [
+          {
+            "identity": "first-considered",
+            "ordinal": 12,
+            "record_digest": "93ef3bdfad6a8ff45ea80610ae770099e34313571cff148a2063e112c1bbd519",
+            "source_ref": "MANAGEMENT_LOG"
+          },
+          {
+            "identity": "second-considered",
+            "ordinal": 18,
+            "record_digest": "e2023afc31b13305ad0febc7301af6fb66bd971de4fdbe5e7401a6b498c697f3",
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ],
+        "cutoffs": [
+          {
+            "cutoff_ordinal": 40,
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ],
+        "due_status": "DUE",
+        "evaluation_ref": "evaluation-1",
+        "inspected_records": [
+          {
+            "identity": "first-considered",
+            "ordinal": 12,
+            "record_digest": "93ef3bdfad6a8ff45ea80610ae770099e34313571cff148a2063e112c1bbd519",
+            "source_ref": "MANAGEMENT_LOG"
+          },
+          {
+            "identity": "second-considered",
+            "ordinal": 18,
+            "record_digest": "e2023afc31b13305ad0febc7301af6fb66bd971de4fdbe5e7401a6b498c697f3",
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ],
+        "matches": [],
+        "observation_ref": "observation-1",
+        "schema_bindings": [
+          {
+            "identity": "first-considered",
+            "schema_context_ref": "schema-context-1",
+            "schema_digest": "b296fa7986ba90b9e6dc987137dbf16be274510923fde1829b1bf438abaf89b0",
+            "schema_version": "v1",
+            "source_ref": "MANAGEMENT_LOG"
+          },
+          {
+            "identity": "second-considered",
+            "schema_context_ref": "schema-context-1",
+            "schema_digest": "b296fa7986ba90b9e6dc987137dbf16be274510923fde1829b1bf438abaf89b0",
+            "schema_version": "v1",
+            "source_ref": "MANAGEMENT_LOG"
+          }
+        ],
+        "schema_ref": "schema-context-1",
+        "schema_version": "v1",
+        "status": "ABSENT",
+        "system_of_record_ref": "governance-records-1"
+      },
+      "expected_keyword": "not",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/not",
+      "allowed_keywords": [
+        "not"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    }
+  ]
+}

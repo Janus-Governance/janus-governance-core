@@ -32,6 +32,15 @@
       "size_bytes": 1208
     },
     {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json",
+      "path": "schemas/derived-e-minus-material.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "1ba9226b009bcce2ee472e072ee6eb4a13e92137901c5ac2558bb6de440fc691",
+      "size_bytes": 1280
+    },
+    {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json",
       "path": "schemas/deterministic-search-scope.schema.json",
       "role": "STRUCTURAL_PROFILE",
@@ -93,6 +102,15 @@
       "algorithm": "sha256",
       "digest": "ed0fff4af3cce70ca92eda4f4d8a781e584f35cfdf49a54b8cf2e4347194e77d",
       "size_bytes": 2208
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json",
+      "path": "schemas/recorded-e-plus-material.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "46fd57c4567fdd222b1249917969eadf41931c68a4253afb2473491cd0910ba4",
+      "size_bytes": 1159
     },
     {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",

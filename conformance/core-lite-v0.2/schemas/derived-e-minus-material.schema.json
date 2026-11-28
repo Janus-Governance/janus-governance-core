@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json",
+  "title": "derived e minus material",
+  "$comment": "Distinguishes the material of the two existing synthetic evidence paths in this profile only. Source and derivation are checked by the corresponding evaluator.",
+  "type": "object",
+  "properties": {
+    "evaluation_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "ABSENT"
+    },
+    "cutoffs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "inspected_records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 0
+    },
+    "component_digests": {
+      "type": "object"
+    },
+    "system_of_record_ref": {}
+  },
+  "required": [
+    "evaluation_ref",
+    "observation_ref",
+    "status",
+    "cutoffs",
+    "inspected_records",
+    "matches",
+    "component_digests"
+  ],
+  "not": {
+    "required": [
+      "system_of_record_ref"
+    ]
+  }
+}
