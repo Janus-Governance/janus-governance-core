@@ -2906,7 +2906,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology",
       "exact_quote": "The system is defined around three canonical append-only logs.\n\nThese logs are conceptual and may be implemented over any storage or transport,\nprovided the invariants in this document are preserved.",
       "line_span": {
         "start": 52,
@@ -2951,7 +2951,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology",
       "exact_quote": "The system is defined around three canonical append-only logs.\n\nThese logs are conceptual and may be implemented over any storage or transport,\nprovided the invariants in this document are preserved.",
       "line_span": {
         "start": 52,
@@ -2996,7 +2996,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology",
       "exact_quote": "The system is defined around three canonical append-only logs.\n\nThese logs are conceptual and may be implemented over any storage or transport,\nprovided the invariants in this document are preserved.",
       "line_span": {
         "start": 52,
@@ -3041,7 +3041,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology",
       "exact_quote": "The system is defined around three canonical append-only logs.\n\nThese logs are conceptual and may be implemented over any storage or transport,\nprovided the invariants in this document are preserved.",
       "line_span": {
         "start": 52,
@@ -3096,7 +3096,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology — `MANAGEMENT_LOG`",
       "exact_quote": "### `MANAGEMENT_LOG`\n\nDomain events and actions within the management context.",
       "line_span": {
         "start": 57,
@@ -3150,7 +3150,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology — `SCHEMA_LOG`",
       "exact_quote": "### `SCHEMA_LOG`\n\nStructural definitions and schema evolution used to interpret\nrecords in MANAGEMENT_LOG and AUDIT_LOG.",
       "line_span": {
         "start": 61,
@@ -3205,7 +3205,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology — `SCHEMA_LOG`",
       "exact_quote": "### `SCHEMA_LOG`\n\nStructural definitions and schema evolution used to interpret\nrecords in MANAGEMENT_LOG and AUDIT_LOG.",
       "line_span": {
         "start": 61,
@@ -3260,7 +3260,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology — `AUDIT_LOG`",
       "exact_quote": "### `AUDIT_LOG`\n\nGovernance events, accountability records, and audit findings.",
       "line_span": {
         "start": 66,
@@ -3312,7 +3312,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology — `AUDIT_LOG`",
       "exact_quote": "### `AUDIT_LOG`\n\nGovernance events, accountability records, and audit findings.",
       "line_span": {
         "start": 66,
@@ -3364,7 +3364,7 @@
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": "8aae702a1bb11032f86a8a32e164e3a68fc961da",
       "core_sha256": "709279f32abe18d792c68299b080c349e1ed0c45780775581aacf32484e78b0b",
-      "section_anchor": "§4 Invariants — Append-only logs",
+      "section_anchor": "§3 Ontology — `AUDIT_LOG`",
       "exact_quote": "### `AUDIT_LOG`\n\nGovernance events, accountability records, and audit findings.",
       "line_span": {
         "start": 66,
