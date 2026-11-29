@@ -5,6 +5,7 @@ on:
     # Closed content epochs are derived by the runner; workflow inputs never select one.
     branches:
       - codex/gate-2-conformance-contract
+    # The catalog, contract, controller and baseline test also cover citation-anchor corrections.
     paths:
       - .github/workflows/gate-2-evidence.yml
       - conformance/core-lite-v0.2/coverage-matrix.json
