@@ -199,7 +199,8 @@ export function expectedResultsForEnvelope(envelope){
  const l008Recovery=envelope.profile===L008_RECOVERY_PROFILE;
  const citationAnchors=envelope.profile==='CONFORMANCE_CONTENT'&&isPathSet(envelope,CITATION_ANCHOR_CONTENT_PATHS);
  const d035=envelope.profile==='CONFORMANCE_CONTENT'&&isPathSet(envelope,D035_CONTENT_PATHS);
- if(d035!==(envelope.content_epoch===D035_EPOCH))fail('CONTENT_EPOCH_PROFILE_MISMATCH');
+ if(d035&&envelope.content_epoch!==D035_EPOCH||
+  envelope.content_epoch===D035_EPOCH&&!d035&&!(maintenance&&envelope.profile==='CI_MAINTENANCE'))fail('CONTENT_EPOCH_PROFILE_MISMATCH');
  if(!epoch||(!d035&&!maintenance&&!l008Recovery&&!(ePlus&&envelope.content_epoch==='E_PLUS_006')&&!(bounded&&envelope.content_epoch==='D092_D095_009')&&!(d053&&envelope.content_epoch==='D053_SINGLETON')&&!(d077&&envelope.content_epoch==='D077_SINGLETON')&&!(controller&&envelope.content_epoch==='GATE_2_CONTROLLER')&&!(d084&&envelope.content_epoch==='D084_STRUCTURAL')&&!(d091&&['D091_STATEFUL','AUDIT_WRITER_AUTHORITY'].includes(envelope.content_epoch))&&!(l019&&envelope.content_epoch==='L019_A01_DUE_SOURCE')&&!(compaction&&envelope.content_epoch==='CANONICAL_LOG_COMPACTION')&&!(reevaluation&&envelope.content_epoch==='DETERMINISTIC_REEVALUATION')&&!(canonicalOmission&&envelope.content_epoch==='CANONICAL_OMISSION_EVIDENCE')&&!(governanceEvidence&&envelope.content_epoch==='GOVERNANCE_EVIDENCE_FLOW')&&!(recordRouting&&envelope.content_epoch==='CANONICAL_RECORD_ROUTING')&&!(deterministicScope&&envelope.content_epoch==='DETERMINISTIC_E_MINUS_SCOPE')&&!(versionedExpectation&&envelope.content_epoch==='VERSIONED_E_MINUS_EXPECTATION')&&!(boundReferences&&envelope.content_epoch==='BOUND_E_MINUS_REFERENCES')&&!(canonicalLogMaterial&&envelope.content_epoch==='CANONICAL_LOG_MATERIAL')&&!(distinctEvidenceMaterial&&envelope.content_epoch==='DISTINCT_EVIDENCE_MATERIAL')&&!(humanDecisionRoles&&envelope.content_epoch==='HUMAN_DECISION_REFERENCE_ROLES')&&!(governedTemporalSources&&envelope.content_epoch==='GOVERNED_TEMPORAL_SOURCES')&&!(boundLaterMaterial&&envelope.content_epoch==='BOUND_LATER_MATERIAL')&&!((storageAccountability||citationAnchors)&&envelope.content_epoch==='CANONICAL_STORAGE_ACCOUNTABILITY')))fail('CONTENT_EPOCH_PROFILE_MISMATCH');
  const structural=epoch.structurally_complete_requirements??20,schemaProjections=epoch.schema_projection_requirements??10,complete=structural+epoch.statefully_complete_requirements,derived=156-complete-schemaProjections-epoch.stateful_projection_requirements;
  const technicalNotImplemented=epoch.technical_not_implemented??38;
@@ -215,15 +216,20 @@ export function deriveContentEpoch(source,changedPaths=CI_MAINTENANCE_PATHS){
  for(const item of catalog.requirements){const markers=item.coverage_markers;if(markers.some(marker=>typeof marker!=='string'||!allowedMarkers.has(marker)))fail('CONTENT_EPOCH_MARKER');if(new Set(markers).size!==markers.length)fail('CONTENT_EPOCH_DUPLICATE');const complete=markers.includes('REQUIREMENT_COMPLETE'),constitutive=Number(markers.includes('STRUCTURAL_SCHEMA_COVERED'))+Number(markers.includes('STATEFUL_SCENARIO_COVERED'));if(complete!==(constitutive===1))fail('CONTENT_EPOCH_COHERENCE');}
  const ids=marker=>catalog.requirements.filter(item=>item.coverage_markers.includes(marker)).map(item=>item.requirement_id).sort(byteCompare);
  const identity={all_requirement_ids:[...requirementIds].sort(byteCompare),requirement_complete_ids:ids('REQUIREMENT_COMPLETE'),structural_complete_ids:ids('STRUCTURAL_SCHEMA_COVERED'),stateful_complete_ids:ids('STATEFUL_SCENARIO_COVERED'),schema_projection_ids:ids('PROJECTION_COVERED'),stateful_projection_ids:ids('STATEFUL_PROJECTION_COVERED'),scenario_ids:manifest.scenario_ids};
- const digest=sha256(Buffer.from(JSON.stringify(identity),'utf8')),match=Object.entries(CONTENT_EPOCHS).filter(([,value])=>value.identity_sha256===digest);if(match.length!==1)fail('CONTENT_EPOCH_UNKNOWN');const base=match[0][0];if(isPathSet({changed_paths:[...changedPaths].sort(byteCompare)},D035_CONTENT_PATHS)){
-  if(base!=='CANONICAL_STORAGE_ACCOUNTABILITY')fail('CONTENT_EPOCH_PROFILE_MISMATCH');
+ const digest=sha256(Buffer.from(JSON.stringify(identity),'utf8')),match=Object.entries(CONTENT_EPOCHS).filter(([,value])=>value.identity_sha256===digest);if(match.length!==1)fail('CONTENT_EPOCH_UNKNOWN');const base=match[0][0];
+ const changes={changed_paths:[...changedPaths].sort(byteCompare)};
+ const d035Content=isPathSet(changes,D035_CONTENT_PATHS);
+ if(d035Content&&base!=='CANONICAL_STORAGE_ACCOUNTABILITY')fail('CONTENT_EPOCH_PROFILE_MISMATCH');
+ if(base==='CANONICAL_STORAGE_ACCOUNTABILITY'&&(d035Content||isPathSet(changes,CI_MAINTENANCE_PATHS))){
   const hashes=Object.values(D035_MATERIAL_SHA256);
-  for(const [index,relative] of D035_CONTENT_PATHS.entries()){
+  const mismatched=D035_CONTENT_PATHS.find((relative,index)=>{
    const file=path.join(source,relative);
-   if(!fs.lstatSync(file,{throwIfNoEntry:false})?.isFile()||hashFile(file)!==hashes[index])fail('D035_TEST_MATERIAL',relative);
-  }
-  return D035_EPOCH;
- }if(isPathSet({changed_paths:[...changedPaths].sort(byteCompare)},GATE_2_CONTROLLER_CONTENT_PATHS)){if(base!=='D077_SINGLETON'||CONTENT_EPOCHS.GATE_2_CONTROLLER.base_identity_sha256!==digest)fail('CONTENT_EPOCH_PROFILE_MISMATCH');return'GATE_2_CONTROLLER';}return base;
+   return !fs.lstatSync(file,{throwIfNoEntry:false})?.isFile()||hashFile(file)!==hashes[index];
+  });
+  if(!mismatched)return D035_EPOCH;
+  if(d035Content)fail('D035_TEST_MATERIAL',mismatched);
+ }
+ if(isPathSet(changes,GATE_2_CONTROLLER_CONTENT_PATHS)){if(base!=='D077_SINGLETON'||CONTENT_EPOCHS.GATE_2_CONTROLLER.base_identity_sha256!==digest)fail('CONTENT_EPOCH_PROFILE_MISMATCH');return'GATE_2_CONTROLLER';}return base;
 }
 function gitBuffer(source,args,code){const result=spawnSync('git',args,{cwd:source,encoding:null,timeout:SYNC_TIMEOUT_MAX,maxBuffer:MAX_CHANGED_PATH_BYTES+1});if(result.error||result.status!==0||result.signal!==null)fail(code);return result.stdout;}
 function gitText(source,args,code){return decodeUtf8(gitBuffer(source,args,code),code+'_UTF8').trim();}
@@ -372,7 +378,7 @@ async function replicaMode(args){
  ensureDir(evidence);writePartialManifest(evidence,'INITIAL');const started=new Date().toISOString();let summary,workGuard;
  try{
   const changeEnvelope=envelopeFromArgs(args);
-  const includeController=Boolean(CONTENT_EPOCHS[changeEnvelope.content_epoch]?.controller_tap),hashes=fileHashes(source,includeController);verifyExpectedHashes(hashes,args);validateGitObjectId(args['expected-tree'],'expected-tree');
+  const includeController=Boolean(CONTENT_EPOCHS[changeEnvelope.content_epoch]?.controller_tap),hashes=fileHashes(source,includeController);verifyExpectedHashes(hashes,args);validateD035Hashes(hashes,changeEnvelope);validateGitObjectId(args['expected-tree'],'expected-tree');
   if(process.version!=='v24.13.1')fail('NODE_VERSION_MISMATCH');
   if(currentGitState(source)!=='')fail('CHECKOUT_DIRTY_BEFORE');const commit=validateGitObjectId(process.env.GITHUB_SHA||'','GITHUB_SHA');
   const treeResult=runSyncBounded({command:'git',args:['rev-parse',`${commit}^{tree}`],cwd:source});if(treeResult.status!==0||treeResult.stdout.trim()!==args['expected-tree'])fail('TREE_MISMATCH');
@@ -455,9 +461,40 @@ export function compareReplicaEvidence({leftRoot,rightRoot,leftDigest,rightDiges
  for(const key of RUNNER_METADATA_KEYS)if(key!=='runner_name'&&key!=='image_version'&&left.runner_metadata[key]!==right.runner_metadata[key])fail('REPLICA_SEMANTIC_DIFFERENCE');const a=comparableSummary(left,'replica-1'),b=comparableSummary(right,'replica-2');if(stable(a)!==stable(b))fail('REPLICA_SEMANTIC_DIFFERENCE');
  return validateComparisonDocument({schema_version:'janus-ci-gate2-comparison-v2',status:'CI_AJV_SCHEMA_FOUNDATION_PASS_NOT_CONFORMANCE',run_id:left.run_id,run_attempt:left.run_attempt,change_envelope:left.change_envelope,commit:left.commit,tree:left.tree,replicas:['replica-1','replica-2'],artifact_digests:{'replica-1':leftDigest,'replica-2':rightDigest},hashes:left.hashes,normalized_results:left.normalized_results,deterministic_outputs:left.deterministic_outputs});
 }
+// Called only after both replicas passed the governed comparison and run binding.
+function writeD035TechnicalReport(output,result,runnerSha){
+ if(result.change_envelope.content_epoch!==D035_EPOCH)return;
+ if(result.hashes.runner!==runnerSha)fail('D035_COMPARISON_RUNNER_BINDING');
+ const baseline=result.normalized_results.run;
+ const controller=result.normalized_results['gate-2-controller-json'];
+ const tap=result.normalized_results['stateful-history-reference'];
+ const complete=baseline.requirement_complete_total;
+ const mandatory=complete+controller.mandatory_incomplete;
+ const report={
+  schema_version:'janus-ci-gate2-technical-report-v1',
+  comparison_sha256:sha256(Buffer.from(stable(result))),
+  run_id:result.run_id,run_attempt:result.run_attempt,commit:result.commit,tree:result.tree,
+  profile:result.change_envelope.profile,content_epoch:result.change_envelope.content_epoch,
+  replicas:result.replicas,artifact_digests:result.artifact_digests,
+  technical_base:{complete,mandatory,model_sha256:controller.model_sha256},
+  d035:{requirement_id:'JN-CORE-0_2-REQ-D035',dimension:'STATEFUL',status:'VERIFIED',
+   test:tap.tests.find(test=>test.name===D035_TEST_NAME),tap_pass:tap.counts.pass,
+   material_sha256:Object.fromEntries(Object.keys(D035_MATERIAL_SHA256).map(key=>[key,result.hashes[key]]))},
+  conformance_claimed:false,
+ };
+ writeJson(path.join(output,'technical-report.json'),report);
+ fs.writeFileSync(path.join(output,'technical-report.md'),[
+  '## Gate 2 technical evidence','',
+  '- Technical base: '+complete+'/'+mandatory,
+  '- D035 STATEFUL: verified in both replicas ('+D035_TEST_NAME+', '+tap.counts.pass+'/'+tap.plan+')',
+  '- Profile / epoch: '+report.profile+' / '+report.content_epoch,
+  '- Comparison SHA-256: `'+report.comparison_sha256+'`',
+  '- Conformance claimed: false','',
+ ].join('\n'));
+}
 async function compareMode(args){
  if(process.env.GITHUB_RUN_ATTEMPT!=='1'||!/^[1-9][0-9]*$/.test(process.env.GITHUB_RUN_ID||'')||!GIT_OID.test(process.env.GITHUB_SHA||''))fail('COMPARISON_ENVIRONMENT');assertHash(args['expected-runner-sha'],'expected-runner-sha');const ownHash=hashFile(fileURLToPath(import.meta.url));if(ownHash!==args['expected-runner-sha'])fail('REVIEWED_HASH_MISMATCH');const output=path.resolve(args.output);ensureDir(output);writePartialManifest(output,'INITIAL');
- try{const result=compareReplicaEvidence({leftRoot:path.resolve(args['replica-1']),rightRoot:path.resolve(args['replica-2']),leftDigest:args['replica-1-digest'],rightDigest:args['replica-2-digest'],leftResult:args['replica-1-result'],rightResult:args['replica-2-result']});if(result.run_id!==process.env.GITHUB_RUN_ID||result.commit!==process.env.GITHUB_SHA)fail('COMPARISON_ENVIRONMENT_BINDING');writeJson(path.join(output,'comparison.json'),result);finalizeManifest(output);return result;}catch(error){writeJson(path.join(output,'failure.json'),{status:'FAILED',code:error.code||'UNEXPECTED',message:String(error.message||error)});finalizeManifest(output);throw error;}
+ try{const result=compareReplicaEvidence({leftRoot:path.resolve(args['replica-1']),rightRoot:path.resolve(args['replica-2']),leftDigest:args['replica-1-digest'],rightDigest:args['replica-2-digest'],leftResult:args['replica-1-result'],rightResult:args['replica-2-result']});if(result.run_id!==process.env.GITHUB_RUN_ID||result.commit!==process.env.GITHUB_SHA)fail('COMPARISON_ENVIRONMENT_BINDING');writeD035TechnicalReport(output,result,ownHash);writeJson(path.join(output,'comparison.json'),result);finalizeManifest(output);return result;}catch(error){writeJson(path.join(output,'failure.json'),{status:'FAILED',code:error.code||'UNEXPECTED',message:String(error.message||error)});finalizeManifest(output);throw error;}
 }
 
 async function main(){const args=parseArgs(process.argv.slice(2));const result=args.mode==='envelope'?envelopeMode(args):args.mode==='replica'?await replicaMode(args):await compareMode(args);process.stdout.write(stable(result));}

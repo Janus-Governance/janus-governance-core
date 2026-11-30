@@ -1364,7 +1364,8 @@ test('D035 closed epoch preserves the maintenance baseline and rejects incompati
  assert.equal(expectedResultsForEnvelope(content).tap['stateful-history-reference'],82);
  const baseline=envelope(CI_MAINTENANCE_PATHS,'CANONICAL_STORAGE_ACCOUNTABILITY');
  assert.equal(expectedResultsForEnvelope(baseline).tap['stateful-history-reference'],81);
- errorCode(()=>expectedResultsForEnvelope({...baseline,content_epoch:content.content_epoch}),'CONTENT_EPOCH_PROFILE_MISMATCH');
+ assert.equal(expectedResultsForEnvelope({...baseline,content_epoch:content.content_epoch}).tap['stateful-history-reference'],82);
+ errorCode(()=>expectedResultsForEnvelope({...envelope(CITATION_ANCHOR_CONTENT_PATHS),content_epoch:content.content_epoch}),'CONTENT_EPOCH_PROFILE_MISMATCH');
  errorCode(()=>expectedResultsForEnvelope({...content,content_epoch:baseline.content_epoch}),'CONTENT_EPOCH_PROFILE_MISMATCH');
  for(const omitted of D035_CONTENT_PATHS)
   errorCode(()=>classifyChangedPaths(D035_CONTENT_PATHS.filter(p=>p!==omitted)),'CHANGE_PROFILE_FORBIDDEN');
@@ -1411,5 +1412,87 @@ test('D035 comparison binds the nominal command, raw TAP and pinned material in 
    replaceSummary(other,{...wrongMaterial,replica_id:'replica-'+(otherIndex+1),runner_metadata:{...wrongMaterial.runner_metadata,runner_name:'runner-replica-'+(otherIndex+1)}});
   errorCode(compare,'D035_TEST_MATERIAL');
   replicas();
+ }
+}));
+
+test('CI_MAINTENANCE reports the D035 dimension only after a governed two-replica comparison',()=>withTemp(root=>{
+ const runner=path.join(projectRoot,'tools/core-conformance/ci-gate2-evidence.mjs');
+ const runnerSha=sha256(fs.readFileSync(runner));
+ const testId='stateful-history-reference';
+ function fixture(label,epoch='D035_PRIOR_ACT'){
+  const dir=path.join(root,label),leftRoot=path.join(dir,'left'),rightRoot=path.join(dir,'right');
+  for(const [i,branch] of [leftRoot,rightRoot].entries()){
+   evidence(branch,'replica-'+(i+1),CI_MAINTENANCE_PATHS,epoch);
+   const value=JSON.parse(fs.readFileSync(path.join(branch,'summary.json')));
+   value.hashes.runner=runnerSha;
+   replaceSummary(branch,value);
+  }
+  return {leftRoot,rightRoot,output:path.join(dir,'output')};
+ }
+ function compare({leftRoot,rightRoot,output},{rightResult='success',rightDigest='b'.repeat(64),runId='44365947637'}={}){
+  return spawnSync(process.execPath,[runner,'compare','--replica-1',leftRoot,'--replica-2',rightRoot,
+   '--replica-1-result','success','--replica-2-result',rightResult,
+   '--replica-1-digest',digest,'--replica-2-digest',rightDigest,
+   '--expected-runner-sha',runnerSha,'--output',output],
+   {encoding:'utf8',env:{...process.env,GITHUB_RUN_ATTEMPT:'1',GITHUB_RUN_ID:runId,GITHUB_SHA:'b'.repeat(40)},
+    timeout:15000,maxBuffer:2*1024*1024});
+ }
+ function checkRejected(f,reason,options){
+  const result=compare(f,options);
+  assert.equal(result.status,1,result.stderr);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(f.output,'failure.json'))).code,reason);
+  assert(!fs.existsSync(path.join(f.output,'technical-report.json')));
+ }
+ const good=fixture('good');
+ if(deriveContentEpoch(projectRoot,CI_MAINTENANCE_PATHS)==='D035_PRIOR_ACT'){
+  const env={...process.env};
+  delete env.NODE_TEST_CONTEXT;
+  const actual=spawnSync(process.execPath,['--test','--test-reporter=tap','tools/core-conformance/test/stateful-history-reference.test.mjs'],
+   {cwd:projectRoot,env,timeout:120000,maxBuffer:2*1024*1024});
+  assert.equal(actual.status,0,actual.stderr?.toString());
+  for(const branch of [good.leftRoot,good.rightRoot]){
+   mutateStream(branch,testId,'stdout',actual.stdout);
+   const value=JSON.parse(fs.readFileSync(path.join(branch,'summary.json')));
+   value.normalized_results[testId]=parseTap(actual.stdout,82);
+   replaceSummary(branch,value);
+  }
+ }
+ const success=compare(good);
+ assert.equal(success.status,0,success.stderr);
+ const comparisonBytes=fs.readFileSync(path.join(good.output,'comparison.json'));
+ const comparison=validateComparisonDocument(JSON.parse(comparisonBytes));
+ const report=JSON.parse(fs.readFileSync(path.join(good.output,'technical-report.json')));
+ assert.equal(report.comparison_sha256,sha256(comparisonBytes));
+ assert.equal(report.profile,'CI_MAINTENANCE');
+ assert.equal(report.content_epoch,'D035_PRIOR_ACT');
+ assert.deepEqual(report.technical_base,{complete:126,mandatory:154,
+  model_sha256:comparison.normalized_results['gate-2-controller-json'].model_sha256});
+ assert.deepEqual(report.artifact_digests,comparison.artifact_digests);
+ assert.deepEqual(report.d035,{requirement_id:'JN-CORE-0_2-REQ-D035',dimension:'STATEFUL',status:'VERIFIED',
+  tap_pass:82,test:comparison.normalized_results[testId].tests.find(test=>test.name==='D035-prior-act-before-append'),
+  material_sha256:D035_MATERIAL_SHA256});
+ assert.match(fs.readFileSync(path.join(good.output,'technical-report.md'),'utf8'),/Technical base: 126\/154/);
+ assert.deepEqual(verifyManifest(good.output).entries.map(entry=>entry.relative_path),
+  ['comparison.json','manifest.partial.json','technical-report.json','technical-report.md']);
+ const historical=fixture('historical','CANONICAL_STORAGE_ACCOUNTABILITY');
+ const old=compare(historical);
+ assert.equal(old.status,0,old.stderr);
+ assert.equal(validateComparisonDocument(JSON.parse(old.stdout)).normalized_results[testId].plan,81);
+ assert(!fs.existsSync(path.join(historical.output,'technical-report.json')));
+ checkRejected(fixture('one-job'),'REPLICA_JOB_RESULT',{rightResult:'failure'});
+ checkRejected(fixture('bad-digest'),'ARTIFACT_DIGEST_INVALID',{rightDigest:'not-a-digest'});
+ checkRejected(fixture('wrong-run'),'COMPARISON_ENVIRONMENT_BINDING',{runId:'123'});
+ const nominal=fixture('missing-nominal');
+ const raw=path.join(nominal.rightRoot,'commands',testId,'stdout.raw');
+ mutateStream(nominal.rightRoot,testId,'stdout',Buffer.from(fs.readFileSync(raw,'utf8').replaceAll('D035-prior-act-before-append','other')));
+ checkRejected(nominal,'RAW_SUMMARY_BINDING');
+ for(const [key,reason] of [['stateful_test','D035_TEST_MATERIAL'],['runner','D035_COMPARISON_RUNNER_BINDING']]){
+  const f=fixture('bad-'+key);
+  for(const branch of [f.leftRoot,f.rightRoot]){
+   const value=JSON.parse(fs.readFileSync(path.join(branch,'summary.json')));
+   value.hashes[key]='f'.repeat(64);
+   replaceSummary(branch,value);
+  }
+  checkRejected(f,reason);
  }
 }));
