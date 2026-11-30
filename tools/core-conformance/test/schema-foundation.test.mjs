@@ -24,7 +24,6 @@ test('D084-only-own-time',()=>{
  assert.ok(Object.hasOwn(negative.instance,'occurred_at'));
  assert.deepEqual(negative.instance,{...positive.instance,occurred_at:negative.instance.occurred_at});
  assert.ok(schema.allOf[1].required.includes('recorded_at'));
- assert.deepEqual(schema.allOf[1].not,{required:['occurred_at']});
  const compile=omitGuard=>{
   const ajv=new Ajv2020({strict:true,allErrors:true,validateSchema:true,$data:false,coerceTypes:false,useDefaults:false,removeAdditional:false});
   for(const item of foundation.schemas){
@@ -37,11 +36,15 @@ test('D084-only-own-time',()=>{
  const validate=compile(false);
  assert.equal(validate(positive.instance),true);
  assert.equal(validate({...positive.instance,extension_label:'trace'}),true);
- assert.equal(validate(negative.instance),false);
- assert.deepEqual(validate.errors.map(({instancePath,keyword,schemaPath})=>({instancePath,keyword,schemaPath})),[
-  {instancePath:'',keyword:'not',schemaPath:'#/allOf/1/not'},
- ]);
- assert.equal(compile(true)(negative.instance),true);
+ const withoutTimeGuard=compile(true);
+ const misplacedSearchTime={...positive.instance,search_executed_at:'2026-11-08T00:00:05Z'};
+ for(const instance of [negative.instance,misplacedSearchTime]){
+  assert.equal(validate(instance),false);
+  assert.deepEqual(validate.errors.map(({instancePath,keyword,schemaPath})=>({instancePath,keyword,schemaPath})),[
+   {instancePath:'',keyword:'not',schemaPath:'#/allOf/1/not'},
+  ]);
+  assert.equal(withoutTimeGuard(instance),true);
+ }
 });
 test('exact dependency envelope and deterministic schema output',()=>{const lock=validateDependencyLock();assert.equal(lock.lockfileVersion,3);assert.deepEqual(lock.packages.map(x=>x.name),['ajv','fast-deep-equal','fast-uri','json-schema-traverse','require-from-string']);assert.equal(schemaFoundationOutput(),schemaFoundationOutput());});
 test('all manifest fixtures pass under strict Ajv 2020-12',()=>{const result=runSchemaFoundation();assert.equal(result.classification,'SCHEMA_FOUNDATION_PASS_NOT_CONFORMANCE');assert.equal(result.conformance_claimed,false);assert.equal(result.reciprocal_traceability,true);assert.equal(result.schema_count,18);assert.equal(result.fixture_count,93);assert.ok(result.results.every(x=>x.result==='PASS'));});

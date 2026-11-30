@@ -6,10 +6,11 @@
   "allOf": [
     {
       "$ref": "https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json",
-      "$comment": "Declare the field for strict required-key checking without constraining its value.",
+      "$comment": "Declare forbidden fields for strict required-key checking by the exclusion below.",
       "type": "object",
       "properties": {
-        "occurred_at": true
+        "occurred_at": true,
+        "search_executed_at": true
       }
     },
     {
@@ -50,8 +51,9 @@
         }
       },
       "not": {
-        "required": [
-          "occurred_at"
+        "anyOf": [
+          { "required": ["occurred_at"] },
+          { "required": ["search_executed_at"] }
         ]
       }
     }

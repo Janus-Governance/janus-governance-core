@@ -16,7 +16,7 @@
       "snapshot": {
         "snapshot_ref": "snapshot-observation-1",
         "version": "v1",
-        "predecessor_snapshot_refs": [{"snapshot_ref": "snapshot-expectation-1", "version": "v1", "digest": "c8499a674d6af3c249d85e8ab8aadcd8293bfcb6b51f4335aaec44d85060ff0b"}],
+        "predecessor_snapshot_refs": [{"snapshot_ref": "snapshot-expectation-1", "version": "v1", "digest": "5387146da77871a873c2ac55e8ca233ad56b9605bcd87b366445c3509960ec5b"}],
         "sources": [{
           "source_ref": "MANAGEMENT_LOG",
           "complete_through_ordinal": 50,
@@ -29,13 +29,14 @@
       "prior_snapshots": [{
         "snapshot_ref": "snapshot-expectation-1",
         "version": "v1",
-        "digest": "c8499a674d6af3c249d85e8ab8aadcd8293bfcb6b51f4335aaec44d85060ff0b",
+        "digest": "5387146da77871a873c2ac55e8ca233ad56b9605bcd87b366445c3509960ec5b",
         "expectation_records": [{
           "expectation_ref": "expected-record-1",
           "expectation_version": "v1",
           "record_position": {"source_ref": "POLICY_LOG", "ordinal": 10},
           "provenance_ref": "policy-source-1",
-          "provenance_version": "v1"
+          "provenance_version": "v1",
+          "expectation_material_digest": "8630a9a13adfdbdc1ce85fec0642574a9a4fdbb3de332dddd913a7cef2834aca"
         }]
       }],
       "expectations": [{
@@ -72,7 +73,7 @@
       "resolvable": true,
       "immutable": true,
       "artifact_class": "CONSTITUTIVE_OBSERVATION",
-      "digest": "8768154021d1c4c6287b89e937c3488b6d86a34ae27b9bae8c5f3222e5a6220e"
+      "digest": "2e15c4c5f5082917944a37625fbebba103420d9ca79aa7d421925b4837e9e51a"
     }]
   },
   "omission_foundation_event": {

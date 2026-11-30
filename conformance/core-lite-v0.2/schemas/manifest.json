@@ -100,8 +100,8 @@
       "role": "STRUCTURAL_PROFILE",
       "dialect": "https://json-schema.org/draft/2020-12/schema",
       "algorithm": "sha256",
-      "digest": "1ba252732c5531b59066f02e9b0381d7136555aa645f2a81d63f2f638bb78924",
-      "size_bytes": 2231
+      "digest": "ce76b68290f1165eb90e8af80e07bba074d9948e4aa6c6a73eeef8f885737e20",
+      "size_bytes": 2331
     },
     {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/profile-defs.schema.json",

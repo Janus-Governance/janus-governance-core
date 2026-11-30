@@ -167,6 +167,7 @@ const hasPreconditionOverride=value=>preconditionOverrideKeys.some(key=>hasOwnDa
 const sameArray=(left,right)=>Array.isArray(left)&&Array.isArray(right)&&serializeTrusted(left)===serializeTrusted(right);
 function resolveVersioned(registry,refKey,ref,version,{notFound,versionMismatch,ambiguous}){const referenced=registry.filter(item=>item?.[refKey]===ref);if(!referenced.length)return{ok:false,code:notFound};const matched=referenced.filter(item=>item.version===version);if(!matched.length)return{ok:false,code:versionMismatch};if(matched.length!==1)return{ok:false,code:ambiguous};return{ok:true,value:matched[0]};}
 function validateOmission(state,payload){
+ if(['occurred_at','search_executed_at'].some(field=>hasOwnData(payload,field)))return{ok:false,code:'OMISSION_EVENT_TIME_FIELD_FORBIDDEN'};
  const proofs=state.preconditions.e_minus_proofs,evidence=state.preconditions.evidence_artifacts;if(!Array.isArray(proofs)||!Array.isArray(evidence))return{ok:false,code:'INVALID_OMISSION_REGISTRY'};
  const matching=proofs.filter(item=>item?.evaluation_ref===payload.evaluation_ref);if(!matching.length)return{ok:false,code:'CONSTITUTIVE_EVALUATION_NOT_FOUND'};if(matching.length!==1)return{ok:false,code:'CONSTITUTIVE_EVALUATION_AMBIGUOUS'};const prepared=matching[0];
  if(prepared.status==='PRESENT')return{ok:false,code:'EXPECTATION_SATISFIED'};if(prepared.status==='NOT_DUE')return{ok:false,code:'EXPECTATION_NOT_DUE'};if(prepared.status!=='ABSENT'||!prepared.proof||!prepared.candidate)return{ok:false,code:prepared.code||'CONSTITUTIVE_EVALUATION_INDETERMINATE'};if(prepared.replay_verified!==true)return{ok:false,code:'REPLAY_DIGEST_MISMATCH'};
@@ -447,12 +448,19 @@ function dispatchOperation(state,operation,context,writerRoute,routeWriterRef){
 
 function mergeData(left,right){const merged=Object.create(null);for(const source of [left,right]){const descriptors=Object.getOwnPropertyDescriptors(source);for(const key of Reflect.ownKeys(descriptors)){const descriptor=ownValue(descriptors,key);if(typeof key==='symbol'||!descriptor||!descriptorHasValue(descriptor))fail('INVALID_MERGE_DATA');defineData(merged,key,clone(descriptorValue(descriptor)));}}return merged;}
 function materializeOperation(operation,foundationEvent,state){if(operation?.omission_event_profile!=='QUALIFIED_E_MINUS_V1')return clone(operation);const overrides=ownValue(operation,'payload_overrides',Object.create(null)),evaluationRef=ownValue(overrides,'evaluation_ref',ownValue(foundationEvent,'evaluation_ref')),prepared=state.preconditions.e_minus_proofs.find(item=>item?.evaluation_ref===evaluationRef),derived=prepared?.candidate??Object.create(null),payload=mergeData(mergeData(derived,foundationEvent),overrides),identity=operation.identity;defineData(payload,'event_id',identity);const materialized=nullObject([['operation','APPEND'],['log',operation.log],['record',nullObject([['identity',identity],['payload',payload]])]]);governanceFlowOperations.add(materialized);return materialized;}
+// Bind fixtures representing independently registered versions. Evaluation never rewrites these anchors.
+function bindFixtureExpectation(input){
+ const prior=input.prior_snapshots[0],record=prior.expectation_records[0];
+ record.expectation_material_digest=digestEvaluationData(input.expectations[0]);
+ prior.digest=digestEvaluationData({snapshot_ref:prior.snapshot_ref,version:prior.version,expectation_records:prior.expectation_records});
+ input.snapshot.predecessor_snapshot_refs[0].digest=prior.digest;
+}
 export function buildResolutionFixturePreconditions(foundation){
  const prepared=clone(foundation),initial=prepared.constitutive_evaluations[0];initial.schema_history[0].applicable_through_ordinal=100;initial.schema_history[0].digest=digestEvaluationData(nullObject([['schema_context_ref',initial.schema_history[0].schema_context_ref],['version',initial.schema_history[0].version],['source_ref',initial.schema_history[0].source_ref],['applicable_from_ordinal',initial.schema_history[0].applicable_from_ordinal],['applicable_through_ordinal',initial.schema_history[0].applicable_through_ordinal]]));initial.snapshot.sources[0].records[1].subject_ref='other-subject';
  const initialResult=evaluateConstitutiveEMinus(initial);prepared.evidence_artifacts[0].digest=initialResult.proof.observation_digest;
  const later=clone(initial);later.evaluation_ref='resolution-evaluation-v1';later.observation_ref='resolution-observation-v1';later.snapshot.snapshot_ref='snapshot-resolution-v1';later.snapshot.sources[0].complete_through_ordinal=70;later.scopes[0].sources[0].cutoff_ordinal=60;later.scopes[0].sources[0].window.through_ordinal=60;later.snapshot.sources[0].records.push(nullObject([['identity','resolution-match-v1'],['ordinal',55],['subject_ref','subject-1'],['fields',nullObject([['record_kind','expected-kind']])]]));
- const otherVersion=clone(later);otherVersion.evaluation_ref='resolution-evaluation-v2';otherVersion.observation_ref='resolution-observation-v2';otherVersion.expectation_version='v2';otherVersion.expectations[0].version='v2';otherVersion.prior_snapshots[0].expectation_records[0].expectation_version='v2';otherVersion.prior_snapshots[0].digest=digestEvaluationData(nullObject([['snapshot_ref',otherVersion.prior_snapshots[0].snapshot_ref],['version',otherVersion.prior_snapshots[0].version],['expectation_records',otherVersion.prior_snapshots[0].expectation_records]]));otherVersion.snapshot.predecessor_snapshot_refs[0].digest=otherVersion.prior_snapshots[0].digest;
- const materialMutation=clone(later);materialMutation.evaluation_ref='resolution-evaluation-material-mutant';materialMutation.observation_ref='resolution-observation-material-mutant';materialMutation.expectations[0].due.ordinal=21;
+ const otherVersion=clone(later);otherVersion.evaluation_ref='resolution-evaluation-v2';otherVersion.observation_ref='resolution-observation-v2';otherVersion.expectation_version='v2';otherVersion.expectations[0].version='v2';otherVersion.prior_snapshots[0].expectation_records[0].expectation_version='v2';bindFixtureExpectation(otherVersion);
+ const materialMutation=clone(later);materialMutation.evaluation_ref='resolution-evaluation-material-mutant';materialMutation.observation_ref='resolution-observation-material-mutant';materialMutation.expectations[0].due.ordinal=21;bindFixtureExpectation(materialMutation);
  const equalCutoff=clone(initial);equalCutoff.evaluation_ref='resolution-evaluation-equal-cutoff';equalCutoff.observation_ref='resolution-observation-equal-cutoff';equalCutoff.snapshot.snapshot_ref='snapshot-resolution-equal-cutoff';equalCutoff.snapshot.sources[0].records.push(nullObject([['identity','retroactive-resolution-match'],['ordinal',30],['subject_ref','subject-1'],['fields',nullObject([['record_kind','expected-kind']])]]));
  const missingEvidence=clone(later);missingEvidence.evaluation_ref='resolution-evaluation-missing-evidence';missingEvidence.observation_ref='resolution-observation-missing-evidence';
  prepared.constitutive_evaluations=[initial,later,otherVersion,materialMutation,equalCutoff,missingEvidence];for(const input of prepared.constitutive_evaluations.slice(1)){const evaluated=evaluateConstitutiveEMinus(input);if(evaluated.proof&&input!==missingEvidence)prepared.evidence_artifacts.push(nullObject([['evidence_ref',input.observation_ref],['version','v1'],['resolvable',true],['immutable',true],['artifact_class','CONSTITUTIVE_OBSERVATION'],['digest',evaluated.proof.observation_digest]]));}return prepared;
@@ -726,8 +734,14 @@ function qualificationFoundation(foundation,variant){
  if(variant==='EXPECTATION')input.expectations=[];
  if(variant==='PRIOR')input.snapshot.predecessor_snapshot_refs=[];
  if(variant==='PROVENANCE')input.provenance_artifacts=[];
- if(variant==='APPLICABILITY')input.expectations[0].temporal_applicability.through_ordinal=25;
- if(variant==='DUE')input.expectations[0].due.ordinal=41;
+ if(variant==='APPLICABILITY'){
+  input.expectations[0].temporal_applicability.through_ordinal=25;
+  bindFixtureExpectation(input);
+ }
+ if(variant==='DUE'){
+  input.expectations[0].due.ordinal=41;
+  bindFixtureExpectation(input);
+ }
  if(variant==='PROCEDURE')input.procedures=[];
  return configured;
 }
