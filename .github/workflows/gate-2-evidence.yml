@@ -6,6 +6,7 @@ on:
     branches:
       - codex/gate-2-conformance-contract
     # The catalog, contract, controller and baseline test also cover citation-anchor corrections.
+    # The closed D035 epoch uses the existing controller and stateful paths.
     paths:
       - .github/workflows/gate-2-evidence.yml
       - conformance/core-lite-v0.2/coverage-matrix.json
