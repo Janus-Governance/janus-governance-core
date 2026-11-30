@@ -1,4 +1,7 @@
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { lstatSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { TextDecoder } from 'node:util';
 import {
  projectionCoverageIds,
@@ -103,6 +106,37 @@ export function deriveGate2Controller(requirementsBytes,matrixBytes,profileBytes
  if(!same(counts,{complete:126,human_and_framework_pending:5,human_review_pending:22,mandatory:154,mandatory_incomplete:28,non_gating:2,not_implemented:30,schema_projections:0,stateful_complete:78,stateful_projections:0,structural_complete:48,technical_and_human_pending:1,technical_blockers:0,technical_not_implemented:0,technical_projections:0,total:156}))fail('DERIVED_COUNTS');
  const model={assessment:'CORE_V0_2_TECHNICALLY_INCOMPLETE',claim_ceiling:'DERIVED_READ_ONLY_OBSERVER_PASS_NOT_CONFORMANCE',counts,diagnostics:[{code:'CORE_LITE_README_HISTORICAL_COUNTS_NOT_INPUT',controller_diagnostic_severity:'P2'}],evidence,observations:{ci:'NOT_OBSERVED',labs:'NOT_OBSERVED',ledger:'NOT_OBSERVED'},partitions,residual:[...partitions.TECHNICAL_NOT_IMPLEMENTED,...partitions.TECHNICAL_NONCONSTITUTIVE_PROJECTION].sort(byteCompare),schema_version:'janus-gate-2-controller-model-v1',source_identity_sha256:sourceIdentity,state:{conformance_claimed:false,execution_authorization_status:'NOT_OBSERVED',gate_2_closed:false,gate_2_status:'IN_PROGRESS',head_decision_status:'NOT_OBSERVED',technical_verdict:'NOT_EVALUATED'}};
  const document=deepFreeze({model,model_sha256:sha256(Buffer.from(stableJson(model),'utf8')),schema_version:'janus-gate-2-controller-output-v1'});DOCUMENTS.add(document);return document;
+}
+
+// Separate local observation. It does not enter the pinned Gate 2 model.
+export function observeD035TechnicalEvidence(document){
+ const requirement_id='JN-CORE-0_2-REQ-D035';
+ if(!DOCUMENTS.has(document)||!document.model.partitions.TECHNICAL_AND_HUMAN_REVIEW_PENDING.includes(requirement_id))fail('D035_MODEL');
+ const test='tools/core-conformance/test/stateful-history-reference.test.mjs';
+ const module='tools/core-conformance/lib/stateful-validator.mjs';
+ const test_name='D035-prior-act-before-append';
+ const material={
+  [test]:'a2750398e92d6021683d5e52b96e55017fa281791bf807e614cd9b78d0e59632',
+  [module]:'2fe05ed0f14426bb2be8bd017b0288035759f139186e79b1b5e6169f16c90831'
+ };
+ const root=new URL('../../../',import.meta.url);
+ function verifyMaterial(){
+  for(const [path,digest] of Object.entries(material)){
+   const source=new URL(path,root);
+   if(!lstatSync(source).isFile()||sha256(readFileSync(source))!==digest)fail('D035_TEST_MATERIAL');
+  }
+ }
+ verifyMaterial();
+ const run=spawnSync(process.execPath,['--test','--test-reporter=tap','--test-name-pattern=^'+test_name+'$',test],{
+  cwd:fileURLToPath(root),encoding:'utf8',maxBuffer:1024*1024,timeout:30000,
+  env:{PATH:process.env.PATH,LC_ALL:'C',GIT_OPTIONAL_LOCKS:'0',GIT_NO_LAZY_FETCH:'1'}
+ });
+ const names=run.stdout?.split(/\r?\n/).filter(line=>/^(?:not )?ok \d+ - /.test(line));
+ if(run.error||run.status!==0||run.signal!==null||run.stderr!==''||
+  !same(names,['ok 1 - '+test_name])||!/^# pass 1$/m.test(run.stdout)||!/^1\.\.1$/m.test(run.stdout))fail('D035_NOMINAL_TEST');
+ verifyMaterial();
+ return deepFreeze({requirement_id,state:'OBSERVED_LOCAL_STATEFUL_TEST_PASS',test_name,material,
+  technical_model_sha256:document.model_sha256,requirement_complete:false});
 }
 
 export function renderGate2ControllerMarkdown(document){

@@ -136,6 +136,15 @@ export function inspectAccountabilityRecord(state,request){
  const payload=entry.payload;
  if(payload.event_type!=='HUMAN_DECISION')fail('ACCOUNTABILITY_ACT_NOT_RECORDED');
  const evidence=readBoundEvidenceMaterial(state.preconditions.e_plus_registry,entry.identity+':synthetic-act',entry.identity);
+ const objects=validateAccountabilityMaterial(state,entry,evidence);
+ return deepFreeze(clone({
+  event_id:entry.identity, actor_ref:payload.actor_ref, scope_ref:payload.scope_ref, occurred_at:payload.occurred_at,
+  object_refs:objects.map(({origin_log,identity})=>({origin_log,identity})),
+  attributed_act:evidence.material.act_summary, act_evidence:evidence.binding
+ }));
+}
+function validateAccountabilityMaterial(state,entry,evidence){
+ const {payload}=entry;
  if(!evidence||!Array.isArray(payload.evidence_refs)||!payload.evidence_refs.includes(evidence.binding.artifact_ref)){
   fail('ACCOUNTABILITY_ACT_EVIDENCE_UNBOUND');
  }
@@ -150,11 +159,7 @@ export function inspectAccountabilityRecord(state,request){
     typeof act.act_summary!=='string'||!act.act_summary.length||act.act_summary!==payload.act_summary){
   fail('ACCOUNTABILITY_ACT_MATERIAL_MISMATCH');
  }
- return deepFreeze(clone({
-  event_id:entry.identity, actor_ref:payload.actor_ref, scope_ref:payload.scope_ref, occurred_at:payload.occurred_at,
-  object_refs:objects.targets.map(({origin_log,identity})=>({origin_log,identity})),
-  attributed_act:act.act_summary, act_evidence:evidence.binding
- }));
+ return objects.targets;
 }
 function humanDecisionShape(payload){const fields=['event_type','event_id','actor_ref','scope_ref','object_refs','occurred_at','recorded_at'];if(fields.some(field=>!hasOwnData(payload,field))||payload.event_type!=='HUMAN_DECISION'||typeof payload.event_id!=='string'||!payload.event_id.length||!Array.isArray(payload.object_refs)||!payload.object_refs.length||typeof payload.occurred_at!=='string'||typeof payload.recorded_at!=='string')return false;return payload.actor_ref!==null&&payload.scope_ref!==null;}
 const preconditionOverrideKeys=Object.freeze([...preconditionKeys,'e_minus_proofs','expectations','scopes','procedures','schema_contexts','observations']);
@@ -253,6 +258,16 @@ function d091ResolutionIsBound(state,profile,operation){
 
 // The fixture arranges the transport independently of operation and context data.
 export function createAuditWriterFixture(preconditions,fixtureWriterRefs,incorporationTimes,priorVersion){
+ return buildAuditWriterFixture(preconditions,fixtureWriterRefs,incorporationTimes,priorVersion,false);
+}
+
+// Only this fixture requires the prior act's material to match before append.
+export function createAccountableAuditWriterFixture(preconditions,fixtureWriterRefs,incorporationTimes){
+ if(incorporationTimes===undefined)fail('INVALID_INCORPORATION_CLOCK');
+ return buildAuditWriterFixture(preconditions,fixtureWriterRefs,incorporationTimes,undefined,true);
+}
+
+function buildAuditWriterFixture(preconditions,fixtureWriterRefs,incorporationTimes,priorVersion,requireActMaterial){
  const state=createState(preconditions);
  const refs=normalizeData(fixtureWriterRefs,'INVALID_AUDIT_WRITER_FIXTURE_REFS');
  if(!Array.isArray(refs)||refs.some(ref=>typeof ref!=='string'||!ref.length)||new Set(refs).size!==refs.length)fail('INVALID_AUDIT_WRITER_FIXTURE_REFS');
@@ -260,7 +275,7 @@ export function createAuditWriterFixture(preconditions,fixtureWriterRefs,incorpo
  if(times!==null&&(!Array.isArray(times)||!times.length||times.some(time=>!fixtureTime(time))))fail('INVALID_INCORPORATION_CLOCK');
  const target=priorVersion===undefined?null:normalizeData(priorVersion,'INVALID_CONSTITUTIVE_VERSION_FIXTURE');
  if(target&&(!target.decision_ref||!target.identity||!target.version||!target.definition))fail('INVALID_CONSTITUTIVE_VERSION_FIXTURE');
- const profile=deepFreeze({times,target});
+ const profile=deepFreeze({times,target,requireActMaterial});
  auditWriterProfiles.set(state,profile);
  const writers=Object.freeze(Object.fromEntries(refs.map(writer_ref=>[
   writer_ref,(current,operation)=>dispatchOperation(current,operation,{},profile,writer_ref)
@@ -288,11 +303,8 @@ function priorConstitutiveVersion(state,record,target){
  return null;
 }
 
-function resolveSyntheticActTime(state,record){
- const {payload}=record,registry=state.preconditions.e_plus_registry;
- const evidence=readBoundEvidenceMaterial(registry,record.identity+':synthetic-act',record.identity);
- if(!evidence)return null;
- const act=evidence.material;
+function resolveSyntheticActTime(record,act){
+ const {payload}=record;
  if(act?.event_id!==record.identity||act.actor_ref!==payload.actor_ref||act.scope_ref!==payload.scope_ref||
     !Array.isArray(act.object_refs)||!sameArray(act.object_refs,payload.object_refs)||!fixtureTime(act.occurred_at))return null;
  return act.occurred_at;
@@ -408,8 +420,11 @@ function dispatchOperation(state,operation,context,writerRoute,routeWriterRef){
   }
  }
  if(timedDecision){
-  let occurredAt;
-  try{occurredAt=resolveSyntheticActTime(state,record);}catch{return reject(state,beforeHash,'SYNTHETIC_ACT_UNRESOLVED');}
+  let evidence,occurredAt;
+  try{
+   evidence=readBoundEvidenceMaterial(state.preconditions.e_plus_registry,record.identity+':synthetic-act',record.identity);
+   occurredAt=resolveSyntheticActTime(record,evidence?.material);
+  }catch{return reject(state,beforeHash,'SYNTHETIC_ACT_UNRESOLVED');}
   if(occurredAt===null)return reject(state,beforeHash,'SYNTHETIC_ACT_UNRESOLVED');
   if(hasOwnData(record.payload,'occurred_at')&&record.payload.occurred_at!==occurredAt){
    return reject(state,beforeHash,'SYNTHETIC_ACT_TIME_MISMATCH');
@@ -422,6 +437,10 @@ function dispatchOperation(state,operation,context,writerRoute,routeWriterRef){
   record.payload.occurred_at=occurredAt;
   record.payload.recorded_at=recordedAt;
   if(!humanDecisionShape(record.payload))return reject(state,beforeHash,'INVALID_HUMAN_DECISION_SHAPE');
+  if(writerProfile.requireActMaterial){
+   try{validateAccountabilityMaterial(state,record,evidence);}
+   catch(error){return reject(state,beforeHash,error.message);}
+  }
  }
  const nextState=clone(state);nextState.logs[log].push(clone(record));trustState(nextState,nextD091Profile,writerProfile,routingProfile);return{accepted:true,code:'APPENDED',before_hash:beforeHash,after_hash:trustedHash(nextState),history_delta:1,next_state:nextState};
 }

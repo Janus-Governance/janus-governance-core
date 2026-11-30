@@ -5,7 +5,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { applyOperation,captureLogCompaction,captureCanonicalStorageFixture,buildResolutionFixturePreconditions,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createTimedCanonicalSearchFixture,createState,historyHash,inspectCanonicalRecordSchema,inspectDecisionReview,inspectAccountabilityRecord,reevaluateOmissionFixture,rebuildResolvedOmissionView,rebuildSupportedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
+import { applyOperation,captureLogCompaction,captureCanonicalStorageFixture,buildResolutionFixturePreconditions,createAccountableAuditWriterFixture,createAuditWriterFixture,createCanonicalOmissionFixture,createD091FixtureState,createRecordRoutingFixture,createTimedCanonicalSearchFixture,createState,historyHash,inspectCanonicalRecordSchema,inspectDecisionReview,inspectAccountabilityRecord,reevaluateOmissionFixture,rebuildResolvedOmissionView,rebuildSupportedOmissionView,runScenario,stable,validateScenarioBundle } from '../lib/stateful-validator.mjs';
 import {readBoundEvidenceMaterial} from '../lib/later-omission-support.mjs';
 import { decodeCanonicalLog,encodeCanonicalLog } from '../lib/log-compaction.mjs';
 import { digestEvaluationData,evaluateConstitutiveEMinus,stableEvaluationData } from '../lib/e-minus-evaluator.mjs';
@@ -1340,7 +1340,7 @@ test('D010-profile-evidence',()=>{
 
 const accountingTime='2026-11-08T00:00:01Z';
 const accountingWriter='synthetic-accountability-writer';
-function accountabilityFixture(changeAct=()=>{},changeRecord=()=>{},useClock=true){
+function prepareAccountabilityFixture({changeAct=()=>{},changeRecord=()=>{},useClock=true,guarded=false,withSource=true}={}){
  const id='synthetic-accountability-decision';
  const payload=decision(id,[canonical('MANAGEMENT_LOG','synthetic-accountable-object')]);
  payload.occurred_at=accountingTime;
@@ -1357,16 +1357,67 @@ function accountabilityFixture(changeAct=()=>{},changeRecord=()=>{},useClock=tru
  };
  payload.evidence_refs=[ref.artifact_ref];
  changeRecord(payload);
- const {state,writers}=createAuditWriterFixture({authorized_audit_writer_refs:[accountingWriter],e_plus_registry:registry},
-  [accountingWriter],useClock?[payload.recorded_at]:undefined);
+ const preconditions={authorized_audit_writer_refs:[accountingWriter]};
+ if(withSource)preconditions.e_plus_registry=registry;
+ const createFixture=guarded?createAccountableAuditWriterFixture:createAuditWriterFixture;
+ const {state,writers}=createFixture(preconditions,[accountingWriter],useClock?[payload.recorded_at]:undefined);
  const seeded=applyOperation(state,{operation:'APPEND',log:'MANAGEMENT_LOG',record:{identity:'synthetic-accountable-object',payload:{units_delta:2}}});
+ assert.equal(seeded.code,'APPENDED');
  const operation={operation:'APPEND',log:'AUDIT_LOG',record:{identity:id,payload}};
+ return {state:seeded.next_state,write:writers[accountingWriter],operation,registry,request:{event_id:id},priorRef:id+':synthetic-act'};
+}
+
+// Historical inspection still handles records incorporated without the material guard.
+function accountabilityFixture(changeAct,changeRecord,useClock){
+ const {state,write,operation,registry,request,priorRef}=prepareAccountabilityFixture({changeAct,changeRecord,useClock});
  const before=stable({state,operation,registry});
- const recorded=writers[accountingWriter](seeded.next_state,operation);
+ const recorded=write(state,operation);
  assert.equal(recorded.code,'APPENDED');
  assert.equal(stable({state,operation,registry}),before);
- return {state:recorded.next_state,request:{event_id:id},registry,priorRef:id+':synthetic-act',operation};
+ return {state:recorded.next_state,request,registry,priorRef,operation};
 }
+
+test('D035-prior-act-before-append',()=>{
+ const {state,write,operation,registry,request,priorRef}=prepareAccountabilityFixture({guarded:true});
+ const before=stable({state,operation,registry});
+ const valid=write(state,operation);
+ assert.equal(valid.code,'APPENDED');
+ assert.equal(valid.accepted,true);
+ assert.equal(valid.history_delta,1);
+ assert.equal(valid.next_state.logs.AUDIT_LOG.length,1);
+ assert.equal(stable(valid.next_state.logs.MANAGEMENT_LOG),stable(state.logs.MANAGEMENT_LOG));
+ assert.equal(stable(valid.next_state.logs.SCHEMA_LOG),stable(state.logs.SCHEMA_LOG));
+ const source=readBoundEvidenceMaterial(registry,priorRef,request.event_id);
+ const checked=inspectAccountabilityRecord(valid.next_state,request);
+ assert.equal(checked.attributed_act,source.material.act_summary);
+ assert.equal(checked.act_evidence.artifact_digest,source.binding.artifact_digest);
+ assert.equal(stable({state,operation,registry}),before);
+
+ for(const [options,code] of [
+  [{changeRecord:record=>record.act_summary+=' with a different scope'},'ACCOUNTABILITY_ACT_MATERIAL_MISMATCH'],
+  [{withSource:false},'SYNTHETIC_ACT_UNRESOLVED'],
+  [{changeAct:act=>act.event_id='foreign-act'},'SYNTHETIC_ACT_UNRESOLVED'],
+  [{changeRecord:record=>record.evidence_refs=['other-artifact']},'ACCOUNTABILITY_ACT_EVIDENCE_UNBOUND']
+ ]){
+  const {state,write,operation,registry}=prepareAccountabilityFixture({guarded:true,...options});
+  const snapshot=stable({state,operation,registry});
+  const rejected=write(state,operation);
+  assert.equal(rejected.code,code);
+  assert.equal(rejected.accepted,false);
+  assert.equal(rejected.history_delta,0);
+  assert.equal(rejected.before_hash,historyHash(state));
+  assert.equal(rejected.after_hash,rejected.before_hash);
+  assert.equal(stable(rejected.next_state),stable(state));
+  assert.equal(stable({state,operation,registry}),snapshot);
+ }
+ assertGovernanceHostile(write,state,operation);
+ let reads=0;
+ const hostile=structuredClone(operation);
+ Object.defineProperty(hostile.record.payload,'act_summary',{enumerable:true,get(){reads++;return 'forged';}});
+ assert.throws(()=>write(state,hostile),{message:'INVALID_OPERATION_DATA'});
+ assert.equal(reads,0);
+ assert.equal(stable({state,operation,registry}),before);
+});
 
 test('D014-profile-evidence',()=>{
  const good=accountabilityFixture();
