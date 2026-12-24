@@ -2,7 +2,7 @@
 
 ## Normative entry point
 
-[Core Lite v0.2](../core/lite/JANUS_CORE_LITE_v0.2.md) is the primary internal normative authority and has Status: Stable candidate. The [glossary](./glossary.md) is subordinate to it.
+[Core Lite v0.2](../core/lite/JANUS_CORE_LITE_v0.2.md) is the primary internal normative authority and has Status: Stable. The [glossary](./glossary.md) is subordinate to it.
 
 ## Informative documentation
 

@@ -1,6 +1,6 @@
 # Janus Governance Core — Roadmap
 
-> **Status:** Informative. This roadmap is subordinate to [Core Lite v0.2](../core/lite/JANUS_CORE_LITE_v0.2.md), whose status is **Stable candidate**.
+> **Status:** Informative. This roadmap is subordinate to [Core Lite v0.2](../core/lite/JANUS_CORE_LITE_v0.2.md), whose status is **Stable**.
 
 Roadmap milestones describe project sequencing only. No milestone constitutes a HEAD decision, release, promotion, conformance determination, or authorization to publish.
 
@@ -12,7 +12,7 @@ Roadmap milestones describe project sequencing only. No milestone constitutes a 
 
 ## Phase 2 — Stabilization (`IN_PROGRESS`)
 
-- Core Lite v0.2 status: **Stable candidate**.
+- Core Lite v0.2 status: **Stable**.
 - Markdown source semantic reconciliation: locally committed.
 - Markdown sources and generated HTML outputs: technically reconciled.
 - Deterministic generation and semantic and structural checks: passed as `PASS_NOT_CONFORMANCE`.

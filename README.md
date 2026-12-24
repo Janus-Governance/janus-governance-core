@@ -8,7 +8,7 @@ Janus is a stack-agnostic governance layer for AI-assisted systems. It is not a 
 
 ## Normative hierarchy
 
-The primary internal normative baseline is [Core Lite v0.2](core/lite/JANUS_CORE_LITE_v0.2.md), whose document status is Stable candidate. The [glossary](docs/glossary.md) is subordinate to it. RFC 0001–0008 remain Draft, nonnormative proposals; architecture, explanatory, demo, and runtime documents are informative.
+The primary internal normative baseline is [Core Lite v0.2](core/lite/JANUS_CORE_LITE_v0.2.md), whose document status is Stable. The [glossary](docs/glossary.md) is subordinate to it. RFC 0001–0008 remain Draft, nonnormative proposals; architecture, explanatory, demo, and runtime documents are informative.
 
 The [documentation index](docs/index.md) locates the Core specification for this repository revision.
 
@@ -77,7 +77,7 @@ Version v1.0, its errata, and its addenda remain preserved in this repository as
 
 ## Status
 
-Core Lite v0.2 (Status: Stable candidate) is the current internal normative baseline. Markdown sources and generated HTML outputs are technically reconciled, and deterministic generation plus semantic and structural checks passed as `PASS_NOT_CONFORMANCE`. Gate 1 formal state is recorded only in the campaign ledger by an explicit HEAD decision; this document does not constitute or predict that decision. Publication remains **BLOCKED** pending explicit HEAD authorization for this scope. This does not establish runtime, CI, standards, release, publication, or conformance status.
+Core Lite v0.2 (Status: Stable) is the current internal normative baseline. Markdown sources and generated HTML outputs are technically reconciled, and deterministic generation plus semantic and structural checks passed as `PASS_NOT_CONFORMANCE`. Gate 1 formal state is recorded only in the campaign ledger by an explicit HEAD decision; this document does not constitute or predict that decision. Publication remains **BLOCKED** pending explicit HEAD authorization for this scope. This does not establish runtime, CI, standards, release, publication, or conformance status.
 
 ## Paper Writing Protocol
 

@@ -33,7 +33,7 @@ export function validateProfileConsistency(profile,catalog,{schemaManifest,fixtu
     profile.inventory.lexical_atomic_requirements!==catalog.lexical_atomic_requirement_count||
     profile.inventory.declarative_constraints!==catalog.declarative_constraint_count||
     profile.inventory.non_gating_capabilities!==catalog.requirements.filter(row=>row.modality==='NON_GATING_CAPABILITY').length)throw new Error('Profile inventory count mismatch');
- if(profile.inventory.atomic_requirements_total!==catalog.requirements.length||profile.schema_foundation.conformance_claimed!==false||profile.gate_state.gate!==2||profile.gate_state.lifecycle!=='IN_PROGRESS'||profile.gate_state.technical_verdict!=='NOT_EVALUATED'||profile.core.status!=='Stable candidate'||profile.baseline_expected.classification!=='EXPECTED_INCOMPLETE'||profile.baseline_expected.exit_code!==1)throw new Error('Profile governed state mismatch');return true;
+ if(profile.inventory.atomic_requirements_total!==catalog.requirements.length||profile.schema_foundation.conformance_claimed!==false||profile.gate_state.gate!==2||profile.gate_state.lifecycle!=='IN_PROGRESS'||profile.gate_state.technical_verdict!=='NOT_EVALUATED'||profile.core.status!=='Stable'||profile.baseline_expected.classification!=='EXPECTED_INCOMPLETE'||profile.baseline_expected.exit_code!==1)throw new Error('Profile governed state mismatch');return true;
 }
 
 const unwrapInlineCode=label=>label.replace(/^`([^`]+)`$/u,'$1');
@@ -66,7 +66,7 @@ export function validateCatalog(){
  const src=fs.readFileSync(path.join(repoRoot,catalog.normative_source.path),'utf8');if(sha(src)!==catalog.normative_source.sha256)throw new Error('Core hash mismatch');const srcLines=src.split('\n');
  const occurrences=[];srcLines.forEach((line,i)=>[...line.matchAll(/\bMUST(?: NOT)?\b/g)].forEach((m,j)=>occurrences.push({line:i+1,ordinal:j+1,token:m[0]})));if(occurrences.length!==24||catalog.lexical_must_occurrence_count!==occurrences.length||catalog.parent_occurrences.length!==occurrences.length)throw new Error('Lexical parent count mismatch');
  const sourceBinding=catalog.normative_source;
- if(sourceBinding.status!=='Stable candidate'||sourceBinding.commit!==null||!/^[a-f0-9]{40}$/u.test(sourceBinding.base_commit)||!same(profile.core,sourceBinding)||matrix.catalog_id!==catalog.catalog_id)throw new Error('Candidate source binding mismatch');
+ if(sourceBinding.status!=='Stable'||sourceBinding.commit!==null||!/^[a-f0-9]{40}$/u.test(sourceBinding.base_commit)||!same(profile.core,sourceBinding)||matrix.catalog_id!==catalog.catalog_id)throw new Error('Candidate source binding mismatch');
  for(const row of [...catalog.parent_occurrences,...catalog.requirements]){
   if(row.source_path!==sourceBinding.path||row.core_commit!==sourceBinding.commit||row.core_sha256!==sourceBinding.sha256)throw new Error('Row source binding mismatch '+(row.requirement_id??row.parent_occurrence_id));
  }

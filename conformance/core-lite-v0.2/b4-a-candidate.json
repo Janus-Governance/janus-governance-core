@@ -5,7 +5,7 @@
   "reviewed_text_patch_sha256": "4ffe982ea2b4ed7af28f23c08238d2981fcadfe32a4db9fc355fea56f8fc551e",
   "normative_source": {
     "path": "core/lite/JANUS_CORE_LITE_v0.2.md",
-    "sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7"
+    "sha256": "a84c2d3f600937a9a7ca60a6dd9577847e8b6be19a9fc4d67b31a59af68a8eca"
   },
   "historical_inventory": {
     "path": "conformance/core-lite-v0.2/requirements.json",

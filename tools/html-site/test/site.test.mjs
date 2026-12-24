@@ -204,7 +204,7 @@ test('indented code represented as fenced fails', () => tamper('indented-as-fenc
 test('footer injection fails closed chrome', () => tamper('footer-injection', '</footer>', '<p>Published</p></footer>'));
 test('breadcrumb injection fails closed chrome', () => tamper('breadcrumb-injection', '</ol></nav>\n<main', '<li>Injected</li></ol></nav>\n<main'));
 test('status injection fails closed chrome', () => tamper('status-injection', '</section>\n<article', '<p>Injected</p></section>\n<article'));
-test('authority injection fails closed chrome', () => tamper('authority-injection', '<span class="authority-status">STABLE_CANDIDATE</span>', '<span class="authority-status">STABLE_CANDIDATE published</span>'));
+test('authority injection fails closed chrome', () => tamper('authority-injection', '<span class="authority-status">STABLE</span>', '<span class="authority-status">STABLE published</span>'));
 test('site-name tag substitution fails closed chrome', () => tamper('site-name-tag', '<p class="site-name">Janus Governance Core</p>', '<div class="site-name">Janus Governance Core</div>'));
 test('navigation direct text injection fails closed chrome', () => tamper('navigation-text', 'aria-label="Primary"><ul>', 'aria-label="Primary">Injected<ul>'));
 test('alias injection fails exact alias DOM', () => tamper('alias-injection', '<article class="alias-fallback">', '<article class="alias-fallback"><p>Injected</p>'));
@@ -246,31 +246,31 @@ test('head visible text fails exact head allowlist', () => tamper('head-text', '
 test('extra head attribute fails exact head allowlist', () => tamper('head-attribute', '<title>', '<title title="x">'));
 
 test('H1/title mismatch fails source validation', () => mutateSource('h1-title', 'demos/index.md', (source) => source.replace('# Demos', '# Changed')));
-test('Core status changed from Stable candidate fails', () => mutateSource('core-status', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => source.replace('Status: Stable candidate', 'Status: Stable')));
+test('Core status changed from Stable fails', () => mutateSource('core-status', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => source.replace('Status: Stable', 'Status: Stable candidate')));
 test('RFC status changed fails', () => mutateSource('rfc-status', 'rfcs/0002-evidence-model.md', (source) => source.replace('Status: Draft', 'Status: Final')));
 test('RFC subordination removed fails', () => mutateSource('rfc-subordination', 'rfcs/0003-omission-detection.md', (source) => source.replace('This nonnormative Draft is subordinate to Core Lite v0.2.', 'Independent RFC.')));
 test('glossary subordination removed fails', () => mutateSource('glossary-subordination', 'docs/glossary.md', (source) => source.replace('is the primary normative authority and controls any conflict', 'is merely related')));
 test('Informative status conflict fails', () => mutateSource('informative-conflict', 'docs/roadmap.md', (source) => source.replace('**Status:** Informative.', '**Status:** Draft.')));
 test('second visible Status fails', () => mutateSource('second-status', 'rfcs/0002-evidence-model.md', (source) => `${source}\nStatus: Final\n`));
-test('Stable candidate and Final status fails', () => mutateSource('qualified-status', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => source.replace('Status: Stable candidate  ', 'Status: Stable candidate and Final  ')));
+test('Stable and Final status fails', () => mutateSource('qualified-status', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => source.replace('Status: Stable  ', 'Status: Stable and Final  ')));
 test('second conflicting Informative status fails', () => mutateSource('informative-second-status', 'docs/roadmap.md', (source) => `${source}\n> **Status:** Draft.\n`));
 test('manifest-only structured Status fails', () => mutateSource('manifest-only-status', 'docs/demo-run.md', (source) => `${source}\n\nStatus: Informative.\n`));
-test('conflicting suffix on an otherwise exact Informative status fails', () => mutateSource('status-conflicting-suffix', 'docs/roadmap.md', (source) => source.replace('whose status is **Stable candidate**.', 'whose status is **Stable candidate**, but is Final.')));
+test('conflicting suffix on an otherwise exact Informative status fails', () => mutateSource('status-conflicting-suffix', 'docs/roadmap.md', (source) => source.replace('whose status is **Stable**.', 'whose status is **Stable**, but is Final.')));
 test('Status candidate in a tight-list item fails', () => mutateSource('status-tight-list', 'rfcs/0002-evidence-model.md', (source) => `${source}\n- Status: Final\n`));
 test('Status candidate in a loose-list item fails', () => mutateSource('status-loose-list', 'rfcs/0002-evidence-model.md', (source) => `${source}\n- Status: Final\n\n  Loose continuation.\n`));
 test('Status candidate in a heading fails', () => mutateSource('status-heading', 'rfcs/0002-evidence-model.md', (source) => `${source}\n## Status: Final\n`));
 test('Status candidate on the second line of an ordinary paragraph fails', () => mutateSource('status-second-line', 'rfcs/0002-evidence-model.md', (source) => source.replace('This nonnormative Draft is subordinate to Core Lite v0.2.', 'This nonnormative Draft is subordinate to Core Lite v0.2.  \nStatus: Final')));
-test('Core Status rendered as inline code fails its structural profile', () => mutateSource('core-status-inline-code', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => source.replace('Status: Stable candidate  ', '`Status: Stable candidate`  ')));
+test('Core Status rendered as inline code fails its structural profile', () => mutateSource('core-status-inline-code', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => source.replace('Status: Stable  ', '`Status: Stable`  ')));
 test('RFC Status rendered as inline code fails its structural profile', () => mutateSource('rfc-status-inline-code', 'rfcs/0002-evidence-model.md', (source) => source.replace('Status: Draft  ', '`Status: Draft`  ')));
-test('Core Status moved into a blockquote fails its structural profile', () => mutateSource('core-status-blockquote', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => source.replace('Status: Stable candidate  ', '> Status: Stable candidate\n')));
+test('Core Status moved into a blockquote fails its structural profile', () => mutateSource('core-status-blockquote', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => source.replace('Status: Stable  ', '> Status: Stable\n')));
 test('RFC Status moved into a blockquote fails its structural profile', () => mutateSource('rfc-status-blockquote', 'rfcs/0002-evidence-model.md', (source) => source.replace('Status: Draft  ', '> Status: Draft\n')));
 test('Informative Status removed from its blockquote fails', () => mutateSource('informative-status-unquoted', 'docs/roadmap.md', (source) => source.replace('> **Status:**', '**Status:**')));
 test('Informative Status without strong formatting fails', () => mutateSource('informative-status-not-strong', 'docs/roadmap.md', (source) => source.replace('**Status:**', 'Status:')));
 test('Informative Status with changed link href fails', () => mutateSource('informative-status-link-href', 'docs/roadmap.md', (source) => source.replace('(../core/lite/JANUS_CORE_LITE_v0.2.md)', '(../rfcs/0001-core-lite.md)')));
-test('demo index plain Stable candidate changed to strong Stable candidate fails', () => mutateSource('demo-status-strong-draft', 'demos/index.md', (source) => source.replace('whose status is Stable candidate.', 'whose status is **Stable candidate**.')));
-test('runtime index plain Stable candidate changed to strong Stable candidate fails', () => mutateSource('runtime-status-strong-draft', 'runtimes/index.md', (source) => source.replace('whose status is Stable candidate.', 'whose status is **Stable candidate**.')));
-test('roadmap strong Stable candidate changed to plain Stable candidate fails', () => mutateSource('roadmap-status-plain-draft', 'docs/roadmap.md', (source) => source.replace('whose status is **Stable candidate**.', 'whose status is Stable candidate.')));
-test('Core status moved to fenced code fails', () => mutateSource('core-status-fenced', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => `${source.replace('Status: Stable candidate  ', 'Core status removed.  ')}\n\n\`\`\`text\nStatus: Stable candidate\n\`\`\`\n`));
+test('demo index plain Stable changed to strong Stable fails', () => mutateSource('demo-status-strong-draft', 'demos/index.md', (source) => source.replace('whose status is Stable.', 'whose status is **Stable**.')));
+test('runtime index plain Stable changed to strong Stable fails', () => mutateSource('runtime-status-strong-draft', 'runtimes/index.md', (source) => source.replace('whose status is Stable.', 'whose status is **Stable**.')));
+test('roadmap strong Stable changed to plain Stable fails', () => mutateSource('roadmap-status-plain-draft', 'docs/roadmap.md', (source) => source.replace('whose status is **Stable**.', 'whose status is Stable.')));
+test('Core status moved to fenced code fails', () => mutateSource('core-status-fenced', 'core/lite/JANUS_CORE_LITE_v0.2.md', (source) => `${source.replace('Status: Stable  ', 'Core status removed.  ')}\n\n\`\`\`text\nStatus: Stable\n\`\`\`\n`));
 test('RFC 0001 authority boundary moved to fenced code fails', () => moveBoundaryToFence('rfc1-boundary-fenced', 'rfcs/0001-core-lite.md', 'This RFC is a nonnormative Draft proposal.'));
 test('RFC subordinate boundary moved to fenced code fails', () => moveBoundaryToFence('rfc-boundary-fenced', 'rfcs/0002-evidence-model.md', 'This nonnormative Draft is subordinate to Core Lite v0.2.'));
 test('glossary boundary moved to fenced code fails', () => moveBoundaryToFence('glossary-boundary-fenced', 'docs/glossary.md', 'is the primary normative authority and controls any conflict'));
@@ -345,7 +345,7 @@ test('malformed https and mailto are rejected independently', async () => {
   await assert.rejects(() => validateIndependentLink('mailto:user@example.test%0AInjected', 'docs/index.md', oracle));
 });
 
-test('root and nested pages link to the same local Stable candidate authority', async () => {
+test('root and nested pages link to the same local Stable authority', async () => {
   const expected = {
     'index.html': './core/lite/JANUS_CORE_LITE_v0.2.md',
     'rfcs/index.html': '../core/lite/JANUS_CORE_LITE_v0.2.md'

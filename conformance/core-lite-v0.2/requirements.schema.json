@@ -48,7 +48,7 @@
           "pattern": "^[a-f0-9]{64}$"
         },
         "status": {
-          "const": "Stable candidate"
+          "const": "Stable"
         },
         "base_commit": {
           "type": "string",

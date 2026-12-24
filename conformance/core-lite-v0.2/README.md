@@ -1,8 +1,8 @@
-# Core Lite v0.2 Stable candidate conformance inventory
+# Core Lite v0.2 Stable conformance inventory
 
 The catalog and coverage matrix bind to the exact bytes of the Core Lite v0.2
-Stable candidate. The source binding identifies the base commit and the candidate text
-digest. The candidate source commit is null until adoption.
+Stable. The source binding identifies the base commit and the candidate text
+digest. The source binding is content-addressed and its commit field remains null. The exact validated Git tree is recorded separately.
 
 - The catalog has 24 lexical MUST/MUST NOT occurrences, 48 lexical atomic
   requirements and 121 declarative constraints across 169 entries.

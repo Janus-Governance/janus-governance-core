@@ -1,4 +1,4 @@
-name: Core v0.2 Stable candidate validation
+name: Core v0.2 Stable validation
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    name: Validate exact Stable candidate tree
+    name: Validate exact Stable tree
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

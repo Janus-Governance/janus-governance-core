@@ -19,7 +19,7 @@ const stateful = result('stateful');
 const controller = result('controller');
 const contractPath = 'conformance/core-lite-v0.2';
 
-assert.equal(manifest.normative_authority_status, 'STABLE_CANDIDATE');
+assert.equal(manifest.normative_authority_status, 'STABLE');
 assert.equal(manifest.publication_state, 'BLOCKED_PENDING_PUBLICATION_GATE');
 assert.equal(baseline.baseline_classification, 'EXPECTED_INCOMPLETE');
 assert.equal(baseline.conformance_claimed, false);

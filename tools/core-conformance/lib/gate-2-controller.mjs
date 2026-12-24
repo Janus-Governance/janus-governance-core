@@ -15,7 +15,7 @@ const UTF8=new TextDecoder('utf-8',{fatal:true});
 const SOURCE_IDENTITY_SHA256='b699050fa8afb895ad8c992f49a251a4bad0a34b640fed93f0a1f2da1c552424';
 const PARTITION_SHA256='d6d7a917453678080d29ff2b0a5d3090f1f8740a7df4862eb5fd88c52cab5ae5';
 const EVIDENCE_SHA256='c7a46d2bf24b6fdef985b4b237ed9927a5990ab25c591d1523b5a114f48a218f';
-const SNAPSHOT_SHA256={CATALOG:'6e68e6d52a88301f60d4ecde7c03fb25d9a5bd214f8e06150934056a1d58e5dc',MATRIX:'88425a3f4d970eb660ea5b5d61658a97b563924a25a92dcd3ad2edab9983f03d',PROFILE:'13df3e26fe430486d43184809e2d620c8b47a152be6849fa6f7e45cbb27ec63f',SCENARIO_MANIFEST:'8eb19966d8fc87bd5b12172a11f66437885759572f8bc4b185015ebd67a6a70b'};
+const SNAPSHOT_SHA256={CATALOG:'432e151b8fcefacbd4452e5799d5e7ea9aefcb80398526e5e34b21d089da639e',MATRIX:'88425a3f4d970eb660ea5b5d61658a97b563924a25a92dcd3ad2edab9983f03d',PROFILE:'cc6edd93559155dcddcedd47452a7620f7e47319286e526e93942b16b2222c21',SCENARIO_MANIFEST:'8eb19966d8fc87bd5b12172a11f66437885759572f8bc4b185015ebd67a6a70b'};
 const REF_FIELDS=['negative_fixture_refs','positive_fixture_refs','schema_refs','stateful_negative_scenario_refs','stateful_positive_scenario_refs','stateful_test_refs','test_refs'];
 const PARTITION_NAMES=['CONSTITUTIVE_COMPLETE','FRAMEWORK_PROFILE_REQUIRED','HUMAN_AND_FRAMEWORK_PENDING','HUMAN_REVIEW_PENDING','NON_GATING_CAPABILITY','TECHNICAL_AND_HUMAN_REVIEW_PENDING','TECHNICAL_NONCONSTITUTIVE_PROJECTION','TECHNICAL_NOT_IMPLEMENTED'];
 const DOCUMENTS=new WeakSet();
@@ -69,7 +69,7 @@ function classify(item){
 function validateCatalogShape(catalog){
  if(catalog.catalog_id!=='JN-CORE-LITE-0_2-REQUIREMENTS-CANDIDATE-001'||
     catalog.normative_source?.commit!==null||catalog.normative_source?.base_commit!=='8d960457688340d3c215fcaf9c056ca0600db339'||
-    catalog.normative_source?.sha256!=='b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7'||
+    catalog.normative_source?.sha256!=='a84c2d3f600937a9a7ca60a6dd9577847e8b6be19a9fc4d67b31a59af68a8eca'||
     catalog.atomic_requirement_count!==169||!Array.isArray(catalog.requirements)||catalog.requirements.length!==169)fail('CATALOG_IDENTITY');
  const ids=catalog.requirements.map(item=>item?.requirement_id);if(ids.some(id=>typeof id!=='string')||new Set(ids).size!==ids.length)fail('CATALOG_IDS');
  for(const item of catalog.requirements){

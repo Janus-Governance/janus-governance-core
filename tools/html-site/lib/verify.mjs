@@ -543,16 +543,16 @@ const PLAIN_DRAFT_STATUS = Object.freeze([{
   listItemDepth: 0, paragraphHidden: false, lineIndex: 0, signature: 'text:Status: Draft'
 }]);
 
-const CORE_CANDIDATE_STATUS = Object.freeze([{
-  value: 'Status: Stable candidate', containerKind: 'paragraph', blockquoteDepth: 0, listDepth: 0,
-  listItemDepth: 0, paragraphHidden: false, lineIndex: 0, signature: 'text:Status: Stable candidate'
+const CORE_STABLE_STATUS = Object.freeze([{
+  value: 'Status: Stable', containerKind: 'paragraph', blockquoteDepth: 0, listDepth: 0,
+  listItemDepth: 0, paragraphHidden: false, lineIndex: 0, signature: 'text:Status: Stable'
 }]);
 
-const ROADMAP_STATUS_SIGNATURE = ['strong+', 'text:Status:', 'strong-', 'text:Informative. This roadmap is subordinate to', 'link+:../core/lite/JANUS_CORE_LITE_v0.2.md', 'text:Core Lite v0.2', 'link-', 'text:, whose status is', 'strong+', 'text:Stable candidate', 'strong-', 'text:.'].join('\u001f');
-const INDEX_STATUS_SIGNATURE = ['strong+', 'text:Status:', 'strong-', 'text:Informative. This index is subordinate to', 'link+:../core/lite/JANUS_CORE_LITE_v0.2.md', 'text:Core Lite v0.2', 'link-', 'text:, whose status is Stable candidate.'].join('\u001f');
+const ROADMAP_STATUS_SIGNATURE = ['strong+', 'text:Status:', 'strong-', 'text:Informative. This roadmap is subordinate to', 'link+:../core/lite/JANUS_CORE_LITE_v0.2.md', 'text:Core Lite v0.2', 'link-', 'text:, whose status is', 'strong+', 'text:Stable', 'strong-', 'text:.'].join('\u001f');
+const INDEX_STATUS_SIGNATURE = ['strong+', 'text:Status:', 'strong-', 'text:Informative. This index is subordinate to', 'link+:../core/lite/JANUS_CORE_LITE_v0.2.md', 'text:Core Lite v0.2', 'link-', 'text:, whose status is Stable.'].join('\u001f');
 
 const STATUS_PROFILES = new Map([
-  ['core/lite/JANUS_CORE_LITE_v0.2.md', CORE_CANDIDATE_STATUS],
+  ['core/lite/JANUS_CORE_LITE_v0.2.md', CORE_STABLE_STATUS],
   ['rfcs/0001-core-lite.md', PLAIN_DRAFT_STATUS],
   ['rfcs/0002-evidence-model.md', PLAIN_DRAFT_STATUS],
   ['rfcs/0003-omission-detection.md', PLAIN_DRAFT_STATUS],
@@ -562,13 +562,13 @@ const STATUS_PROFILES = new Map([
   ['rfcs/0007-audit-writer-authority.md', PLAIN_DRAFT_STATUS],
   ['rfcs/0008-log-reference-model.md', PLAIN_DRAFT_STATUS],
   ['docs/roadmap.md', [{
-    value: 'Status: Informative. This roadmap is subordinate to Core Lite v0.2, whose status is Stable candidate.',
+    value: 'Status: Informative. This roadmap is subordinate to Core Lite v0.2, whose status is Stable.',
     containerKind: 'paragraph', blockquoteDepth: 1, listDepth: 0, listItemDepth: 0,
     paragraphHidden: false, lineIndex: 0,
     signature: ROADMAP_STATUS_SIGNATURE
   }]],
   ['demos/index.md', [{
-    value: 'Status: Informative. This index is subordinate to Core Lite v0.2, whose status is Stable candidate.',
+    value: 'Status: Informative. This index is subordinate to Core Lite v0.2, whose status is Stable.',
     containerKind: 'paragraph', blockquoteDepth: 1, listDepth: 0, listItemDepth: 0,
     paragraphHidden: false, lineIndex: 0,
     signature: INDEX_STATUS_SIGNATURE
@@ -580,7 +580,7 @@ const STATUS_PROFILES = new Map([
     signature: ['strong+', 'text:Status:', 'strong-', 'text:Informative. All RFCs listed here are Draft, nonnormative, and subordinate to', 'link+:../core/lite/JANUS_CORE_LITE_v0.2.md', 'text:Core Lite v0.2', 'link-', 'text:.'].join('\u001f')
   }]],
   ['runtimes/index.md', [{
-    value: 'Status: Informative. This index is subordinate to Core Lite v0.2, whose status is Stable candidate.',
+    value: 'Status: Informative. This index is subordinate to Core Lite v0.2, whose status is Stable.',
     containerKind: 'paragraph', blockquoteDepth: 1, listDepth: 0, listItemDepth: 0,
     paragraphHidden: false, lineIndex: 0,
     signature: INDEX_STATUS_SIGNATURE
@@ -622,14 +622,14 @@ const BOUNDARY_PROFILES = new Map([
   ['docs/omission-principle.md', [expectedParagraph('This pedagogical note is informative and subordinate to Core Lite v0.2.', 'text:This pedagogical note is informative and subordinate to Core Lite v0.2.')]],
   ['demos/index.md', [
     { type: 'blockquote', topLevelDepth: 0 },
-    expectedParagraph('Status: Informative. This index is subordinate to Core Lite v0.2, whose status is Stable candidate.', INDEX_STATUS_SIGNATURE, 1),
+    expectedParagraph('Status: Informative. This index is subordinate to Core Lite v0.2, whose status is Stable.', INDEX_STATUS_SIGNATURE, 1),
     expectedParagraph('The current Node demo has status LEGACY_NONCONFORMING_PENDING_GATE_3. It is an illustrative legacy surface, not an approved Core Lite v0.2 implementation, executable proof, or claim of conformance.', ['text:The current', 'link+:../runtimes/demo-node/README.md', 'text:Node demo', 'link-', 'text:has status', 'code:LEGACY_NONCONFORMING_PENDING_GATE_3', 'text:. It is an illustrative legacy surface, not an approved Core Lite v0.2 implementation, executable proof, or claim of conformance.'].join('\u001f')),
     expectedParagraph('Runtime migration and validation are deferred to Gate 3. The illustrative walkthrough describes the bounded demonstration context without authorizing direct execution.', ['text:Runtime migration and validation are deferred to Gate 3. The', 'link+:../docs/demo-run.md', 'text:illustrative walkthrough', 'link-', 'text:describes the bounded demonstration context without authorizing direct execution.'].join('\u001f')),
     expectedParagraph('Publication is BLOCKED pending explicit HEAD authorization for this scope. This repository source does not assert that the future public directory route is currently available.', ['text:Publication is', 'strong+', 'text:BLOCKED', 'strong-', 'text:pending explicit HEAD authorization for this scope. This repository source does not assert that the future public directory route is currently available.'].join('\u001f'))
   ]],
   ['runtimes/index.md', [
     { type: 'blockquote', topLevelDepth: 0 },
-    expectedParagraph('Status: Informative. This index is subordinate to Core Lite v0.2, whose status is Stable candidate.', INDEX_STATUS_SIGNATURE, 1),
+    expectedParagraph('Status: Informative. This index is subordinate to Core Lite v0.2, whose status is Stable.', INDEX_STATUS_SIGNATURE, 1),
     expectedParagraph('No runtime currently proves conformance with Core Lite v0.2. The Node demo has status LEGACY_NONCONFORMING_PENDING_GATE_3; it is neither a reference implementation nor proof of conformance.', ['text:No runtime currently proves conformance with Core Lite v0.2. The', 'link+:demo-node/README.md', 'text:Node demo', 'link-', 'text:has status', 'code:LEGACY_NONCONFORMING_PENDING_GATE_3', 'text:; it is neither a reference implementation nor proof of conformance.'].join('\u001f')),
     expectedParagraph('Framework owns runtime implementation work. Runtime migration and the conformance profile are deferred to Gate 3.', 'text:Framework owns runtime implementation work. Runtime migration and the conformance profile are deferred to Gate 3.'),
     expectedParagraph('Publication is BLOCKED pending explicit HEAD authorization for this scope.', ['text:Publication is', 'strong+', 'text:BLOCKED', 'strong-', 'text:pending explicit HEAD authorization for this scope.'].join('\u001f'))
@@ -779,7 +779,7 @@ export async function validateSourceStatuses(oracle, markdown = new MarkdownIt(M
   const coreHeadings = collectHeadingIds(coreTokens);
   invariant(coreHeadings.h1Count === 1 && coreHeadings.h1Text === 'Janus Core Lite v0.2', 'normative authority H1 mismatch');
   requireExactStatusProfile(coreTokens, STATUS_PROFILES.get(corePath), corePath);
-  invariant(oracle.manifest.normative_authority_status === 'STABLE_CANDIDATE', 'manifest authority status must be STABLE_CANDIDATE');
+  invariant(oracle.manifest.normative_authority_status === 'STABLE', 'manifest authority status must be STABLE');
 
   invariant(STATUS_PROFILES.size === oracle.sources.size + 1, 'status profile matrix must cover every rendered source plus Core');
   for (const [sourcePath, record] of oracle.sources) {
