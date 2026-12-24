@@ -4,7 +4,7 @@ Official documentation entry point.
 
 ## Primary specification
 
-- [Core Lite v0.2](core/lite/JANUS_CORE_LITE_v0.2.md) — primary internal normative baseline (Status: Draft)
+- [Core Lite v0.2](core/lite/JANUS_CORE_LITE_v0.2.md) — primary internal normative baseline (Status: Stable candidate)
 - [Documentation index](docs/index.md)
 
 ## Draft RFCs

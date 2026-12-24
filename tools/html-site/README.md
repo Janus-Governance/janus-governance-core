@@ -45,7 +45,7 @@ Local fragments are validated against these generated identifiers.
 
 ## Publication and semantic boundary
 
-Every output visibly states `Publication blocked`, declares `noindex,nofollow`, and exposes manifest-derived document status plus the Draft governing authority. Alias output is limited to the two manifest aliases, uses no JavaScript, and provides a relative canonical target, deterministic meta refresh, and visible fallback.
+Every output visibly states `Publication blocked`, declares `noindex,nofollow`, and exposes manifest-derived document status plus the Stable candidate governing authority. Alias output is limited to the two manifest aliases, uses no JavaScript, and provides a relative canonical target, deterministic meta refresh, and visible fallback.
 
 All visible non-source content derives from reviewed `chrome_text`, navigation, or manifest fields and must satisfy the independent exact-DOM allowlist. The visible chrome boundary is also closed by byte-exact, versioned hashes for the generation contract, navigation, marker-only base template, and inline stylesheet. The checker enforces exact attributes and exact ordered `head` structure, extracts structured status only from visible Markdown paragraphs, preserves tight-versus-loose list semantics, and requires every repository-source indicator to be immediately adjacent to its link.
 

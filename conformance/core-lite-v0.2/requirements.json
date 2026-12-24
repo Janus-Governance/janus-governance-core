@@ -5,8 +5,8 @@
   "normative_source": {
     "path": "core/lite/JANUS_CORE_LITE_v0.2.md",
     "commit": null,
-    "sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
-    "status": "Draft",
+    "sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
+    "status": "Stable candidate",
     "base_commit": "8d960457688340d3c215fcaf9c056ca0600db339"
   },
   "lexical_must_occurrence_count": 24,
@@ -17,7 +17,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "When sources diverge, the higher level prevails. Maintainers MUST record the\ndivergence and preserve the lower-level source's revision history.",
       "line_span": {
@@ -33,7 +33,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "`MANAGEMENT_LOG`, `SCHEMA_LOG`, and `AUDIT_LOG` MUST be append-only.",
       "line_span": {
@@ -49,7 +49,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Every record or event of a canonical log MUST be identifiable in a way that is\nstable, unique within its log, never reused, and persistent under compaction.",
       "line_span": {
@@ -65,7 +65,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "A record or event that declares that it supersedes, corrects, or voids an\nearlier record or event MUST be appended as a new record or event and MUST keep\na resolvable backward reference to its antecedent. That reference does not by\nitself assert causality.",
       "line_span": {
@@ -81,7 +81,7 @@
       "token_ordinal_on_source_line": 2,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "A record or event that declares that it supersedes, corrects, or voids an\nearlier record or event MUST be appended as a new record or event and MUST keep\na resolvable backward reference to its antecedent. That reference does not by\nitself assert causality.",
       "line_span": {
@@ -97,7 +97,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Implementations MUST NOT treat `AUDIT_LOG` as the primary domain record.",
       "line_span": {
@@ -113,7 +113,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Corrections to domain activity are recorded in `MANAGEMENT_LOG`. Governance\nevents are never overwritten or deleted; any later interpretation,\nauthorization, or declaration about a governance event MUST be recorded only\nthrough `HUMAN_DECISION`.",
       "line_span": {
@@ -129,7 +129,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "The evidence model MUST distinguish:\n- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n",
       "line_span": {
@@ -145,7 +145,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "The applicable governance policy, identified and versioned by the profile,\ndetermines when an outcome requires explicit human accountability. When it\ndoes, the system MUST record a `HUMAN_DECISION` event.",
       "line_span": {
@@ -161,7 +161,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "Automated outputs MAY support human decisions but MUST NOT substitute for them\nwhen accountability is required.",
       "line_span": {
@@ -177,7 +177,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "`HUMAN_DECISION` is the only canonical human-authority event. It is recorded in\n`AUDIT_LOG` and represents a prior human act. The Audit Writer MUST NOT\noriginate it. A profile may represent a human verdict within a",
       "line_span": {
@@ -193,7 +193,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "A `HUMAN_DECISION` MUST include `event_type`, `event_id`, `actor_ref`,\n`scope_ref`, `object_refs`, `occurred_at`, and `recorded_at`. It MAY include\n`evidence_refs`, `management_refs`, and `schema_ref`.",
       "line_span": {
@@ -209,7 +209,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "When a `HUMAN_DECISION` is incorporated into `AUDIT_LOG`, each reference in\n`object_refs` MUST resolve against the history already incorporated in its log,",
       "line_span": {
@@ -225,7 +225,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "When a `HUMAN_DECISION` is incorporated into `AUDIT_LOG`, each reference in\n`object_refs` MUST resolve against the history already incorporated in its log,\nand no event references itself. `AUDIT_LOG` MUST NOT contain a `HUMAN_DECISION`\nwhose `object_refs` do not resolve. The Audit Writer enforces this rule\nbefore incorporation and may apply additional profile checks. This rule",
       "line_span": {
@@ -241,7 +241,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Audit writer authority",
       "exact_quote": "Every append to the logical `AUDIT_LOG` MUST go through an authorized Audit\nWriter. The writer admits only the event types in §3, subject to their\nevent-specific rules.",
       "line_span": {
@@ -257,7 +257,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Audit writer authority",
       "exact_quote": "Direct writes that bypass the Audit Writer MUST be prevented.",
       "line_span": {
@@ -273,7 +273,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Deterministic rebuildability",
       "exact_quote": "schemas, and referenced artifacts up to its cutoff. A view used to support a\ngovernance conclusion MUST identify the inputs and cutoffs needed to rebuild\nit deterministically. The audit-history cutoff and a later evaluation's cutoff\nidentify distinct inputs. A derived view MUST NOT be recorded as a mutation",
       "line_span": {
@@ -289,7 +289,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Deterministic rebuildability",
       "exact_quote": "identify distinct inputs. A derived view MUST NOT be recorded as a mutation\nof history. Re-evaluation may change the view and can produce a canonical",
       "line_span": {
@@ -305,7 +305,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -321,7 +321,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -337,7 +337,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "An `OMISSION_DETECTED` event MUST include enough context to support E− (omission evidence),\nthrough the following fields:\n- `event_type`\n- `event_id`\n- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff\n- `schema_ref`\n- `evidence_refs`, with at least one reference\n- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -353,7 +353,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "Later evidence or corrective action does not modify or remove the historical\nevent; it MUST be supported by referenceable evidence, and its effect is\nreflected in the rebuilt view. A later action that satisfies the expectation is",
       "line_span": {
@@ -369,7 +369,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection — `OMISSION_DETECTED`",
       "exact_quote": "expectation does not resolve it. A view that shows the omission as resolved\nMUST identify the evaluation and its supporting evidence through resolvable\nreferences to immutable versions. Both are explicit inputs to rebuilding the\nview. The applicable profile defines where those references are retained and\ntheir format.",
       "line_span": {
@@ -385,7 +385,7 @@
       "token_ordinal_on_source_line": 1,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Evidence (E+ or E−) is evaluated through governance evaluation flows.\nThese evaluation flows may produce `OMISSION_DETECTED` events recorded in\n`AUDIT_LOG`; they do not originate `HUMAN_DECISION`.\nWhen required, human interpretation MUST be recorded via `HUMAN_DECISION`.",
       "line_span": {
@@ -406,7 +406,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "When sources diverge, the higher level prevails. Maintainers MUST record the\ndivergence and preserve the lower-level source's revision history.",
       "line_span": {
@@ -452,7 +452,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "When sources diverge, the higher level prevails. Maintainers MUST record the\ndivergence and preserve the lower-level source's revision history.",
       "line_span": {
@@ -495,7 +495,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "`MANAGEMENT_LOG`, `SCHEMA_LOG`, and `AUDIT_LOG` MUST be append-only.",
       "line_span": {
@@ -550,7 +550,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "`MANAGEMENT_LOG`, `SCHEMA_LOG`, and `AUDIT_LOG` MUST be append-only.",
       "line_span": {
@@ -605,7 +605,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "`MANAGEMENT_LOG`, `SCHEMA_LOG`, and `AUDIT_LOG` MUST be append-only.",
       "line_span": {
@@ -660,7 +660,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Every record or event of a canonical log MUST be identifiable in a way that is\nstable, unique within its log, never reused, and persistent under compaction.",
       "line_span": {
@@ -716,7 +716,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Every record or event of a canonical log MUST be identifiable in a way that is\nstable, unique within its log, never reused, and persistent under compaction.",
       "line_span": {
@@ -772,7 +772,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Every record or event of a canonical log MUST be identifiable in a way that is\nstable, unique within its log, never reused, and persistent under compaction.",
       "line_span": {
@@ -828,7 +828,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Every record or event of a canonical log MUST be identifiable in a way that is\nstable, unique within its log, never reused, and persistent under compaction.",
       "line_span": {
@@ -886,7 +886,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "A record or event that declares that it supersedes, corrects, or voids an\nearlier record or event MUST be appended as a new record or event and MUST keep\na resolvable backward reference to its antecedent. That reference does not by\nitself assert causality.",
       "line_span": {
@@ -941,7 +941,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "A record or event that declares that it supersedes, corrects, or voids an\nearlier record or event MUST be appended as a new record or event and MUST keep\na resolvable backward reference to its antecedent. That reference does not by\nitself assert causality.",
       "line_span": {
@@ -999,7 +999,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Implementations MUST NOT treat `AUDIT_LOG` as the primary domain record.",
       "line_span": {
@@ -1044,7 +1044,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Corrections to domain activity are recorded in `MANAGEMENT_LOG`. Governance\nevents are never overwritten or deleted; any later interpretation,\nauthorization, or declaration about a governance event MUST be recorded only\nthrough `HUMAN_DECISION`.",
       "line_span": {
@@ -1101,7 +1101,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Corrections to domain activity are recorded in `MANAGEMENT_LOG`. Governance\nevents are never overwritten or deleted; any later interpretation,\nauthorization, or declaration about a governance event MUST be recorded only\nthrough `HUMAN_DECISION`.",
       "line_span": {
@@ -1158,7 +1158,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Corrections to domain activity are recorded in `MANAGEMENT_LOG`. Governance\nevents are never overwritten or deleted; any later interpretation,\nauthorization, or declaration about a governance event MUST be recorded only\nthrough `HUMAN_DECISION`.",
       "line_span": {
@@ -1215,7 +1215,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "The evidence model MUST distinguish:\n- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n",
       "line_span": {
@@ -1269,7 +1269,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "The evidence model MUST distinguish:\n- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n",
       "line_span": {
@@ -1324,7 +1324,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "The applicable governance policy, identified and versioned by the profile,\ndetermines when an outcome requires explicit human accountability. When it\ndoes, the system MUST record a `HUMAN_DECISION` event.",
       "line_span": {
@@ -1369,7 +1369,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "Automated outputs MAY support human decisions but MUST NOT substitute for them\nwhen accountability is required.",
       "line_span": {
@@ -1414,7 +1414,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "`HUMAN_DECISION` is the only canonical human-authority event. It is recorded in\n`AUDIT_LOG` and represents a prior human act. The Audit Writer MUST NOT\noriginate it. A profile may represent a human verdict within a",
       "line_span": {
@@ -1471,7 +1471,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "A `HUMAN_DECISION` MUST include `event_type`, `event_id`, `actor_ref`,\n`scope_ref`, `object_refs`, `occurred_at`, and `recorded_at`. It MAY include\n`evidence_refs`, `management_refs`, and `schema_ref`.",
       "line_span": {
@@ -1527,7 +1527,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "A `HUMAN_DECISION` MUST include `event_type`, `event_id`, `actor_ref`,\n`scope_ref`, `object_refs`, `occurred_at`, and `recorded_at`. It MAY include\n`evidence_refs`, `management_refs`, and `schema_ref`.",
       "line_span": {
@@ -1582,7 +1582,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "A `HUMAN_DECISION` MUST include `event_type`, `event_id`, `actor_ref`,\n`scope_ref`, `object_refs`, `occurred_at`, and `recorded_at`. It MAY include\n`evidence_refs`, `management_refs`, and `schema_ref`.",
       "line_span": {
@@ -1637,7 +1637,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "A `HUMAN_DECISION` MUST include `event_type`, `event_id`, `actor_ref`,\n`scope_ref`, `object_refs`, `occurred_at`, and `recorded_at`. It MAY include\n`evidence_refs`, `management_refs`, and `schema_ref`.",
       "line_span": {
@@ -1692,7 +1692,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "A `HUMAN_DECISION` MUST include `event_type`, `event_id`, `actor_ref`,\n`scope_ref`, `object_refs`, `occurred_at`, and `recorded_at`. It MAY include\n`evidence_refs`, `management_refs`, and `schema_ref`.",
       "line_span": {
@@ -1750,7 +1750,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "A `HUMAN_DECISION` MUST include `event_type`, `event_id`, `actor_ref`,\n`scope_ref`, `object_refs`, `occurred_at`, and `recorded_at`. It MAY include\n`evidence_refs`, `management_refs`, and `schema_ref`.",
       "line_span": {
@@ -1805,7 +1805,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "A `HUMAN_DECISION` MUST include `event_type`, `event_id`, `actor_ref`,\n`scope_ref`, `object_refs`, `occurred_at`, and `recorded_at`. It MAY include\n`evidence_refs`, `management_refs`, and `schema_ref`.",
       "line_span": {
@@ -1860,7 +1860,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "When a `HUMAN_DECISION` is incorporated into `AUDIT_LOG`, each reference in\n`object_refs` MUST resolve against the history already incorporated in its log,",
       "line_span": {
@@ -1916,7 +1916,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "When a `HUMAN_DECISION` is incorporated into `AUDIT_LOG`, each reference in\n`object_refs` MUST resolve against the history already incorporated in its log,\nand no event references itself. `AUDIT_LOG` MUST NOT contain a `HUMAN_DECISION`\nwhose `object_refs` do not resolve. The Audit Writer enforces this rule\nbefore incorporation and may apply additional profile checks. This rule",
       "line_span": {
@@ -1971,7 +1971,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Audit writer authority",
       "exact_quote": "Every append to the logical `AUDIT_LOG` MUST go through an authorized Audit\nWriter. The writer admits only the event types in §3, subject to their\nevent-specific rules.",
       "line_span": {
@@ -2030,7 +2030,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Audit writer authority",
       "exact_quote": "Direct writes that bypass the Audit Writer MUST be prevented.",
       "line_span": {
@@ -2089,7 +2089,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Deterministic rebuildability",
       "exact_quote": "identify distinct inputs. A derived view MUST NOT be recorded as a mutation\nof history. Re-evaluation may change the view and can produce a canonical",
       "line_span": {
@@ -2146,7 +2146,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -2201,7 +2201,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -2260,7 +2260,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "An `OMISSION_DETECTED` event MUST include enough context to support E− (omission evidence),\nthrough the following fields:\n- `event_type`\n- `event_id`\n- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff\n- `schema_ref`\n- `evidence_refs`, with at least one reference\n- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -2314,7 +2314,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "An `OMISSION_DETECTED` event MUST include enough context to support E− (omission evidence),\nthrough the following fields:\n- `event_type`\n- `event_id`\n- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff\n- `schema_ref`\n- `evidence_refs`, with at least one reference\n- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -2367,7 +2367,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "An `OMISSION_DETECTED` event MUST include enough context to support E− (omission evidence),\nthrough the following fields:\n- `event_type`\n- `event_id`\n- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff\n- `schema_ref`\n- `evidence_refs`, with at least one reference\n- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -2420,7 +2420,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "An `OMISSION_DETECTED` event MUST include enough context to support E− (omission evidence),\nthrough the following fields:\n- `event_type`\n- `event_id`\n- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff\n- `schema_ref`\n- `evidence_refs`, with at least one reference\n- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -2473,7 +2473,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "An `OMISSION_DETECTED` event MUST include enough context to support E− (omission evidence),\nthrough the following fields:\n- `event_type`\n- `event_id`\n- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff\n- `schema_ref`\n- `evidence_refs`, with at least one reference\n- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -2526,7 +2526,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "An `OMISSION_DETECTED` event MUST include enough context to support E− (omission evidence),\nthrough the following fields:\n- `event_type`\n- `event_id`\n- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff\n- `schema_ref`\n- `evidence_refs`, with at least one reference\n- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -2580,7 +2580,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "An `OMISSION_DETECTED` event MUST include enough context to support E− (omission evidence),\nthrough the following fields:\n- `event_type`\n- `event_id`\n- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff\n- `schema_ref`\n- `evidence_refs`, with at least one reference\n- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -2633,7 +2633,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "Later evidence or corrective action does not modify or remove the historical\nevent; it MUST be supported by referenceable evidence, and its effect is\nreflected in the rebuilt view. A later action that satisfies the expectation is",
       "line_span": {
@@ -2688,7 +2688,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "Later evidence or corrective action does not modify or remove the historical\nevent; it MUST be supported by referenceable evidence, and its effect is\nreflected in the rebuilt view. A later action that satisfies the expectation is",
       "line_span": {
@@ -2743,7 +2743,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Evidence (E+ or E−) is evaluated through governance evaluation flows.\nThese evaluation flows may produce `OMISSION_DETECTED` events recorded in\n`AUDIT_LOG`; they do not originate `HUMAN_DECISION`.\nWhen required, human interpretation MUST be recorded via `HUMAN_DECISION`.",
       "line_span": {
@@ -2788,7 +2788,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Deterministic rebuildability",
       "exact_quote": "The current view is a deterministic derivation of the history, applicable\nschemas, and referenced artifacts up to its cutoff. A view used to support a\ngovernance conclusion MUST identify the inputs and cutoffs needed to rebuild\nit deterministically. The audit-history cutoff and a later evaluation's cutoff\nidentify distinct inputs. A derived view MUST NOT be recorded as a mutation",
       "line_span": {
@@ -2841,7 +2841,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Deterministic rebuildability",
       "exact_quote": "The current view is a deterministic derivation of the history, applicable\nschemas, and referenced artifacts up to its cutoff. A view used to support a\ngovernance conclusion MUST identify the inputs and cutoffs needed to rebuild\nit deterministically. The audit-history cutoff and a later evaluation's cutoff\nidentify distinct inputs. A derived view MUST NOT be recorded as a mutation",
       "line_span": {
@@ -2894,7 +2894,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection — `OMISSION_DETECTED`",
       "exact_quote": "expectation does not resolve it. A view that shows the omission as resolved\nMUST identify the evaluation and its supporting evidence through resolvable\nreferences to immutable versions. Both are explicit inputs to rebuilding the\nview. The applicable profile defines where those references are retained and\ntheir format.",
       "line_span": {
@@ -2947,7 +2947,7 @@
       "declarative_parent_id": null,
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection — `OMISSION_DETECTED`",
       "exact_quote": "expectation does not resolve it. A view that shows the omission as resolved\nMUST identify the evaluation and its supporting evidence through resolvable\nreferences to immutable versions. Both are explicit inputs to rebuilding the\nview. The applicable profile defines where those references are retained and\ntheir format.",
       "line_span": {
@@ -3000,7 +3000,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-001",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "This document is the primary normative authority of the Janus Core.\n`docs/glossary.md` fixes the meaning of Core terms, subordinate to this\ndocument. An RFC is normative only when accepted, and then only to develop this\ndocument without contradicting it; Draft RFCs are not accepted. All other\ndocumentation is informative unless this document expressly incorporates it.\nRuntimes, demos, and test suites are implementation or evidence, not normative\nsources. Archived material has no authority over the active Core.",
       "line_span": {
@@ -3045,7 +3045,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-002",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "This document is the primary normative authority of the Janus Core.\n`docs/glossary.md` fixes the meaning of Core terms, subordinate to this\ndocument. An RFC is normative only when accepted, and then only to develop this\ndocument without contradicting it; Draft RFCs are not accepted. All other\ndocumentation is informative unless this document expressly incorporates it.\nRuntimes, demos, and test suites are implementation or evidence, not normative\nsources. Archived material has no authority over the active Core.",
       "line_span": {
@@ -3090,7 +3090,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-003",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "This document is the primary normative authority of the Janus Core.\n`docs/glossary.md` fixes the meaning of Core terms, subordinate to this\ndocument. An RFC is normative only when accepted, and then only to develop this\ndocument without contradicting it; Draft RFCs are not accepted. All other\ndocumentation is informative unless this document expressly incorporates it.\nRuntimes, demos, and test suites are implementation or evidence, not normative\nsources. Archived material has no authority over the active Core.",
       "line_span": {
@@ -3135,7 +3135,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-004",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "This document is the primary normative authority of the Janus Core.\n`docs/glossary.md` fixes the meaning of Core terms, subordinate to this\ndocument. An RFC is normative only when accepted, and then only to develop this\ndocument without contradicting it; Draft RFCs are not accepted. All other\ndocumentation is informative unless this document expressly incorporates it.\nRuntimes, demos, and test suites are implementation or evidence, not normative\nsources. Archived material has no authority over the active Core.",
       "line_span": {
@@ -3180,7 +3180,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-005",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "This document is the primary normative authority of the Janus Core.\n`docs/glossary.md` fixes the meaning of Core terms, subordinate to this\ndocument. An RFC is normative only when accepted, and then only to develop this\ndocument without contradicting it; Draft RFCs are not accepted. All other\ndocumentation is informative unless this document expressly incorporates it.\nRuntimes, demos, and test suites are implementation or evidence, not normative\nsources. Archived material has no authority over the active Core.",
       "line_span": {
@@ -3225,7 +3225,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-006",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Normative authority",
       "exact_quote": "This document is the primary normative authority of the Janus Core.\n`docs/glossary.md` fixes the meaning of Core terms, subordinate to this\ndocument. An RFC is normative only when accepted, and then only to develop this\ndocument without contradicting it; Draft RFCs are not accepted. All other\ndocumentation is informative unless this document expressly incorporates it.\nRuntimes, demos, and test suites are implementation or evidence, not normative\nsources. Archived material has no authority over the active Core.",
       "line_span": {
@@ -3270,7 +3270,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-007",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology",
       "exact_quote": "The system is defined around three canonical append-only logs.\n\nThese logs are conceptual and may be implemented over any storage or transport,\nprovided the invariants in this document are preserved.",
       "line_span": {
@@ -3315,7 +3315,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-008",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology",
       "exact_quote": "The system is defined around three canonical append-only logs.\n\nThese logs are conceptual and may be implemented over any storage or transport,\nprovided the invariants in this document are preserved.",
       "line_span": {
@@ -3360,7 +3360,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-009",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology",
       "exact_quote": "The system is defined around three canonical append-only logs.\n\nThese logs are conceptual and may be implemented over any storage or transport,\nprovided the invariants in this document are preserved.",
       "line_span": {
@@ -3405,7 +3405,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-010",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology",
       "exact_quote": "The system is defined around three canonical append-only logs.\n\nThese logs are conceptual and may be implemented over any storage or transport,\nprovided the invariants in this document are preserved.",
       "line_span": {
@@ -3460,7 +3460,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-011",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology — `MANAGEMENT_LOG`",
       "exact_quote": "### `MANAGEMENT_LOG`\n\nDomain events and actions within the management context.",
       "line_span": {
@@ -3514,7 +3514,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-012",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology — `SCHEMA_LOG`",
       "exact_quote": "### `SCHEMA_LOG`\n\nStructural definitions and schema evolution used to interpret\nrecords in MANAGEMENT_LOG and AUDIT_LOG.",
       "line_span": {
@@ -3569,7 +3569,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-013",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology — `SCHEMA_LOG`",
       "exact_quote": "### `SCHEMA_LOG`\n\nStructural definitions and schema evolution used to interpret\nrecords in MANAGEMENT_LOG and AUDIT_LOG.",
       "line_span": {
@@ -3624,7 +3624,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-014",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology — `AUDIT_LOG`",
       "exact_quote": "### `AUDIT_LOG`\n\nThe logical append-only log for the canonical event types defined here:\n`HUMAN_DECISION` and `OMISSION_DETECTED`. Accountability material and audit\nfindings can be represented by content permitted in those events, by their\nreferences, or by derived views. Standalone profile records remain outside the\nlogical `AUDIT_LOG`. They can share physical storage when the logical boundary\nis preserved.",
       "line_span": {
@@ -3685,7 +3685,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-015",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology — `AUDIT_LOG`",
       "exact_quote": "### `AUDIT_LOG`\n\nThe logical append-only log for the canonical event types defined here:\n`HUMAN_DECISION` and `OMISSION_DETECTED`. Accountability material and audit\nfindings can be represented by content permitted in those events, by their\nreferences, or by derived views. Standalone profile records remain outside the\nlogical `AUDIT_LOG`. They can share physical storage when the logical boundary\nis preserved.",
       "line_span": {
@@ -3746,7 +3746,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-016",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§3 Ontology — `AUDIT_LOG`",
       "exact_quote": "### `AUDIT_LOG`\n\nThe logical append-only log for the canonical event types defined here:\n`HUMAN_DECISION` and `OMISSION_DETECTED`. Accountability material and audit\nfindings can be represented by content permitted in those events, by their\nreferences, or by derived views. Standalone profile records remain outside the\nlogical `AUDIT_LOG`. They can share physical storage when the logical boundary\nis preserved.",
       "line_span": {
@@ -3808,7 +3808,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-017",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Records MAY be compacted for operational purposes only if the system preserves\nan equivalent, verifiable append-only representation for governance review.",
       "line_span": {
@@ -3863,7 +3863,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-018",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Records MAY be compacted for operational purposes only if the system preserves\nan equivalent, verifiable append-only representation for governance review.",
       "line_span": {
@@ -3918,7 +3918,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-019",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "the canonical append-only representation, or a derived value. In `AUDIT_LOG`,\nthat identity is `event_id`, and every canonical event carries `event_type` and\n`event_id`.",
       "line_span": {
@@ -3969,7 +3969,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-020",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "the canonical append-only representation, or a derived value. In `AUDIT_LOG`,\nthat identity is `event_id`, and every canonical event carries `event_type` and\n`event_id`.",
       "line_span": {
@@ -4020,7 +4020,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-021",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Domain activity is recorded in `MANAGEMENT_LOG`.",
       "line_span": {
@@ -4075,7 +4075,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-022",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Domain activity is recorded in `MANAGEMENT_LOG`.\nCanonical governance events are recorded in `AUDIT_LOG`. Standalone\nevaluation results and findings follow the logical separation in §3.",
       "line_span": {
@@ -4133,7 +4133,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-023",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Corrections to domain activity are recorded in `MANAGEMENT_LOG`. Governance\nevents are never overwritten or deleted; any later interpretation,\nauthorization, or declaration about a governance event MUST be recorded only",
       "line_span": {
@@ -4186,7 +4186,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-024",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Separation of domain and governance",
       "exact_quote": "Corrections to domain activity are recorded in `MANAGEMENT_LOG`. Governance\nevents are never overwritten or deleted; any later interpretation,\nauthorization, or declaration about a governance event MUST be recorded only",
       "line_span": {
@@ -4239,7 +4239,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-025",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n\nE+ and E− are classes of evidence, not Boolean labels and not references.\nGovernance events invoke them through resolvable references to immutable\nversions of the artifacts that support them.",
       "line_span": {
@@ -4296,7 +4296,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-026",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n\nE+ and E− are classes of evidence, not Boolean labels and not references.\nGovernance events invoke them through resolvable references to immutable\nversions of the artifacts that support them.",
       "line_span": {
@@ -4356,7 +4356,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-027",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n\nE+ and E− are classes of evidence, not Boolean labels and not references.\nGovernance events invoke them through resolvable references to immutable\nversions of the artifacts that support them.",
       "line_span": {
@@ -4416,7 +4416,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-028",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n\nE+ and E− are classes of evidence, not Boolean labels and not references.\nGovernance events invoke them through resolvable references to immutable\nversions of the artifacts that support them.",
       "line_span": {
@@ -4471,7 +4471,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-029",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n\nE+ and E− are classes of evidence, not Boolean labels and not references.\nGovernance events invoke them through resolvable references to immutable\nversions of the artifacts that support them.",
       "line_span": {
@@ -4531,7 +4531,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-030",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "- E+ (explicit evidence): evidence explicitly recorded in a system of record\n- E− (omission evidence): evidence derived from a verified absence of an expected record or event\n\nE+ and E− are classes of evidence, not Boolean labels and not references.\nGovernance events invoke them through resolvable references to immutable\nversions of the artifacts that support them.",
       "line_span": {
@@ -4586,7 +4586,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-031",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "E+ and E− are classes of evidence, not Boolean labels and not references.\nGovernance events invoke them through resolvable references to immutable\nversions of the artifacts that support them.",
       "line_span": {
@@ -4639,7 +4639,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-032",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Explicit evidence model",
       "exact_quote": "E+ and E− are classes of evidence, not Boolean labels and not references.\nGovernance events invoke them through resolvable references to immutable\nversions of the artifacts that support them.",
       "line_span": {
@@ -4692,7 +4692,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-033",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "`HUMAN_DECISION` is the only canonical human-authority event. It is recorded in\n`AUDIT_LOG` and represents a prior human act. The Audit Writer MUST NOT\noriginate it. A profile may represent a human verdict within a",
       "line_span": {
@@ -4748,7 +4748,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-034",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "`HUMAN_DECISION` is the only canonical human-authority event. It is recorded in\n`AUDIT_LOG` and represents a prior human act. The Audit Writer MUST NOT\noriginate it. A profile may represent a human verdict within a",
       "line_span": {
@@ -4794,7 +4794,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-035",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "`HUMAN_DECISION` is the only canonical human-authority event. It is recorded in\n`AUDIT_LOG` and represents a prior human act. The Audit Writer MUST NOT\noriginate it. A profile may represent a human verdict within a",
       "line_span": {
@@ -4842,7 +4842,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-036-A",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `actor_ref` identifies the responsible human authority, individual or\n  collective, not the technical writer of the event.",
       "line_span": {
@@ -4891,7 +4891,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-036-B",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `actor_ref` identifies the responsible human authority, individual or\n  collective, not the technical writer of the event.",
       "line_span": {
@@ -4940,7 +4940,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-037",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `scope_ref` declares the competence invoked over the objects decided.",
       "line_span": {
@@ -4987,7 +4987,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-038",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `occurred_at` is the time of the human act; `recorded_at` is the time of its\n  incorporation into `AUDIT_LOG`.",
       "line_span": {
@@ -5041,7 +5041,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-039",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `occurred_at` is the time of the human act; `recorded_at` is the time of its\n  incorporation into `AUDIT_LOG`.",
       "line_span": {
@@ -5095,7 +5095,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-040",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5146,7 +5146,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-041",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5200,7 +5200,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-042",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5253,7 +5253,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-043-A",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5312,7 +5312,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-043-B",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5371,7 +5371,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-044",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5425,7 +5425,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-045",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5479,7 +5479,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-046",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5522,7 +5522,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-047",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5577,7 +5577,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-048",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `object_refs` identifies exclusively what was decided. It is a non-empty,\n  unordered set of references to records or events of `MANAGEMENT_LOG`,\n  `AUDIT_LOG`, or `SCHEMA_LOG`. Each reference identifies its origin log and the\n  stable identity of its target. Two references are equal when they resolve to\n  the same target, and no target appears twice. Plurality does not define joint\n  semantics. External artifacts and derived views are not admissible objects.",
       "line_span": {
@@ -5632,7 +5632,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-049",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `management_refs` is domain context, `evidence_refs` is evidence, and\n  `schema_ref` is interpretive context. None of them identifies the object\n  decided or substitutes for `object_refs`. The same target MAY appear in\n  `object_refs` and `evidence_refs` with independent roles; this does not\n  establish evidentiary sufficiency.",
       "line_span": {
@@ -5684,7 +5684,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-050",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `management_refs` is domain context, `evidence_refs` is evidence, and\n  `schema_ref` is interpretive context. None of them identifies the object\n  decided or substitutes for `object_refs`. The same target MAY appear in\n  `object_refs` and `evidence_refs` with independent roles; this does not\n  establish evidentiary sufficiency.",
       "line_span": {
@@ -5736,7 +5736,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-051-A",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `management_refs` is domain context, `evidence_refs` is evidence, and\n  `schema_ref` is interpretive context. None of them identifies the object\n  decided or substitutes for `object_refs`. The same target MAY appear in\n  `object_refs` and `evidence_refs` with independent roles; this does not\n  establish evidentiary sufficiency.",
       "line_span": {
@@ -5792,7 +5792,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-051-B",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `management_refs` is domain context, `evidence_refs` is evidence, and\n  `schema_ref` is interpretive context. None of them identifies the object\n  decided or substitutes for `object_refs`. The same target MAY appear in\n  `object_refs` and `evidence_refs` with independent roles; this does not\n  establish evidentiary sufficiency.",
       "line_span": {
@@ -5848,7 +5848,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-052",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "- `management_refs` is domain context, `evidence_refs` is evidence, and\n  `schema_ref` is interpretive context. None of them identifies the object\n  decided or substitutes for `object_refs`. The same target MAY appear in\n  `object_refs` and `evidence_refs` with independent roles; this does not\n  establish evidentiary sufficiency.",
       "line_span": {
@@ -5900,7 +5900,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-053",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "  decided or substitutes for `object_refs`. The same target MAY appear in\n  `object_refs` and `evidence_refs` with independent roles; this does not\n  establish evidentiary sufficiency.",
       "line_span": {
@@ -5955,7 +5955,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-054",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "  decided or substitutes for `object_refs`. The same target MAY appear in\n  `object_refs` and `evidence_refs` with independent roles; this does not\n  establish evidentiary sufficiency.",
       "line_span": {
@@ -5998,7 +5998,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-055",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "When a `HUMAN_DECISION` is incorporated into `AUDIT_LOG`, each reference in\n`object_refs` MUST resolve against the history already incorporated in its log,\nand no event references itself. `AUDIT_LOG` MUST NOT contain a `HUMAN_DECISION`",
       "line_span": {
@@ -6051,7 +6051,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-056",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "before incorporation and may apply additional profile checks. This rule\nasserts neither causality nor any relation with `occurred_at`. A constitutive decision references the previously recorded",
       "line_span": {
@@ -6099,7 +6099,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-057",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "before incorporation and may apply additional profile checks. This rule\nasserts neither causality nor any relation with `occurred_at`. A constitutive decision references the previously recorded",
       "line_span": {
@@ -6147,7 +6147,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-058",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "asserts neither causality nor any relation with `occurred_at`. A constitutive decision references the previously recorded\nproposal, draft, or version that it constitutes; without a resolvable prior\ntarget there is no valid `HUMAN_DECISION`.",
       "line_span": {
@@ -6200,7 +6200,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-059-A",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "Resolution of `actor_ref` and evaluation of competence follow the applicable\nimplementation profile. That profile defines the operational meaning and\neffect of the decision.",
       "line_span": {
@@ -6249,7 +6249,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-059-B",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "Resolution of `actor_ref` and evaluation of competence follow the applicable\nimplementation profile. That profile defines the operational meaning and\neffect of the decision.",
       "line_span": {
@@ -6298,7 +6298,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-060",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Deterministic rebuildability",
       "exact_quote": "of history. Re-evaluation may change the view and can produce a canonical\nevent only under the rules of a type defined in §3.",
       "line_span": {
@@ -6353,7 +6353,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-061",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Deterministic rebuildability",
       "exact_quote": "of history. Re-evaluation may change the view and can produce a canonical\nevent only under the rules of a type defined in §3.",
       "line_span": {
@@ -6408,7 +6408,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-062",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "E− requires:\n- a defined, referenceable expectation whose version was recorded before the\n  observation and declares its provenance, temporal applicability, and the time\n  or condition at which it becomes due",
       "line_span": {
@@ -6461,7 +6461,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-063",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "E− requires:\n- a defined, referenceable expectation whose version was recorded before the\n  observation and declares its provenance, temporal applicability, and the time\n  or condition at which it becomes due",
       "line_span": {
@@ -6514,7 +6514,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-064",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "E− requires:\n- a defined, referenceable expectation whose version was recorded before the\n  observation and declares its provenance, temporal applicability, and the time\n  or condition at which it becomes due",
       "line_span": {
@@ -6567,7 +6567,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-065",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "E− requires:\n- a defined, referenceable expectation whose version was recorded before the\n  observation and declares its provenance, temporal applicability, and the time\n  or condition at which it becomes due",
       "line_span": {
@@ -6620,7 +6620,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-066",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a defined, referenceable expectation whose version was recorded before the\n  observation and declares its provenance, temporal applicability, and the time\n  or condition at which it becomes due",
       "line_span": {
@@ -6676,7 +6676,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-067",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a defined, referenceable expectation whose version was recorded before the\n  observation and declares its provenance, temporal applicability, and the time\n  or condition at which it becomes due",
       "line_span": {
@@ -6732,7 +6732,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-068",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a defined, referenceable expectation whose version was recorded before the\n  observation and declares its provenance, temporal applicability, and the time\n  or condition at which it becomes due",
       "line_span": {
@@ -6790,7 +6790,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-069",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -6846,7 +6846,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-070",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -6902,7 +6902,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-071",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -6958,7 +6958,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-072",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -7014,7 +7014,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-073",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -7070,7 +7070,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-074",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -7126,7 +7126,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-075",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a deterministic scope identifying sources, subject, filters, window, cutoff\n  (`as-of`), and the evaluation procedure with its version; the cutoff MUST NOT\n  precede the time at which the expectation became due, and that due status\n  MUST be determinable from what was consulted up to the cutoff",
       "line_span": {
@@ -7182,7 +7182,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-076",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- the `SCHEMA_LOG` schema context applicable to every record or event\n  considered up to the cutoff",
       "line_span": {
@@ -7237,7 +7237,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-077",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "- a reproducible observation relative to that scope and cutoff",
       "line_span": {
@@ -7294,7 +7294,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-078",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "`OMISSION_DETECTED` is the canonical governance event type that records an\ninstance of E− meeting the conditions of §5.",
       "line_span": {
@@ -7347,7 +7347,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-079",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "`OMISSION_DETECTED` is the canonical governance event type that records an\ninstance of E− meeting the conditions of §5.",
       "line_span": {
@@ -7404,7 +7404,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-080",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "`OMISSION_DETECTED` is the canonical governance event type that records an\ninstance of E− meeting the conditions of §5.",
       "line_span": {
@@ -7461,7 +7461,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-081",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "- `expectation_ref`, referencing the expectation version evaluated\n- `scope_ref`, referencing the deterministic search scope, including its cutoff",
       "line_span": {
@@ -7513,7 +7513,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-082",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "- `scope_ref`, referencing the deterministic search scope, including its cutoff",
       "line_span": {
@@ -7566,7 +7566,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-083",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "- `evidence_refs`, with at least one reference",
       "line_span": {
@@ -7617,7 +7617,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-084",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "- `recorded_at`, as the event's only own time",
       "line_span": {
@@ -7670,7 +7670,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-085",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "`management_refs` is optional. The time at which the search was executed belongs",
       "line_span": {
@@ -7720,7 +7720,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-086",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "`management_refs` is optional. The time at which the search was executed belongs\nin the observation artifact. The event asserts the absence only within the\nrecorded scope and up to the recorded cutoff.",
       "line_span": {
@@ -7772,7 +7772,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-087",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "in the observation artifact. The event asserts the absence only within the\nrecorded scope and up to the recorded cutoff.",
       "line_span": {
@@ -7825,7 +7825,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-088",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "Later evidence or corrective action does not modify or remove the historical\nevent; it MUST be supported by referenceable evidence, and its effect is\nreflected in the rebuilt view. A later action that satisfies the expectation is",
       "line_span": {
@@ -7882,7 +7882,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-089",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "Later evidence or corrective action does not modify or remove the historical\nevent; it MUST be supported by referenceable evidence, and its effect is\nreflected in the rebuilt view. A later action that satisfies the expectation is",
       "line_span": {
@@ -7939,7 +7939,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-090",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "Later evidence or corrective action does not modify or remove the historical\nevent; it MUST be supported by referenceable evidence, and its effect is\nreflected in the rebuilt view. A later action that satisfies the expectation is",
       "line_span": {
@@ -7994,7 +7994,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-091",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "reflected in the rebuilt view. A later action that satisfies the expectation is\nnot a supersession of the event. An omission is resolved only by a later",
       "line_span": {
@@ -8053,7 +8053,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-092",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "not a supersession of the event. An omission is resolved only by a later\nevaluation of the same expectation version, with a later cutoff and\ncorresponding evidence; an evaluation against another version of the\nexpectation does not resolve it. A view that shows the omission as resolved",
       "line_span": {
@@ -8112,7 +8112,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-093",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "not a supersession of the event. An omission is resolved only by a later\nevaluation of the same expectation version, with a later cutoff and\ncorresponding evidence; an evaluation against another version of the\nexpectation does not resolve it. A view that shows the omission as resolved",
       "line_span": {
@@ -8171,7 +8171,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-094",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "not a supersession of the event. An omission is resolved only by a later\nevaluation of the same expectation version, with a later cutoff and\ncorresponding evidence; an evaluation against another version of the\nexpectation does not resolve it. A view that shows the omission as resolved",
       "line_span": {
@@ -8230,7 +8230,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-095",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "corresponding evidence; an evaluation against another version of the\nexpectation does not resolve it. A view that shows the omission as resolved",
       "line_span": {
@@ -8289,7 +8289,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-096",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "A `HUMAN_DECISION` about the omission modifies neither the event nor its\nevidence and constitutes neither E+ nor E−. A recorded human determination",
       "line_span": {
@@ -8336,7 +8336,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-097",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "A `HUMAN_DECISION` about the omission modifies neither the event nor its\nevidence and constitutes neither E+ nor E−. A recorded human determination",
       "line_span": {
@@ -8383,7 +8383,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-098",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "A `HUMAN_DECISION` about the omission modifies neither the event nor its\nevidence and constitutes neither E+ nor E−. A recorded human determination",
       "line_span": {
@@ -8442,7 +8442,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-099",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection",
       "exact_quote": "A `HUMAN_DECISION` about the omission modifies neither the event nor its\nevidence and constitutes neither E+ nor E−. A recorded human determination",
       "line_span": {
@@ -8501,7 +8501,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-100",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Support for a claim requires relevant, referenceable E+ or E− for that\nclaim. For E−, the claim stays within the verified omission's scope and\ncutoff. The applicable policy or profile determines whether the support is\nsufficient for the conclusion at hand.",
       "line_span": {
@@ -8558,7 +8558,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-101",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Support for a claim requires relevant, referenceable E+ or E− for that\nclaim. For E−, the claim stays within the verified omission's scope and\ncutoff. The applicable policy or profile determines whether the support is\nsufficient for the conclusion at hand.",
       "line_span": {
@@ -8616,7 +8616,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-102",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Evidence (E+ or E−) is evaluated through governance evaluation flows.\nThese evaluation flows may produce `OMISSION_DETECTED` events recorded in\n`AUDIT_LOG`; they do not originate `HUMAN_DECISION`.",
       "line_span": {
@@ -8671,7 +8671,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-103",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Evidence (E+ or E−) is evaluated through governance evaluation flows.\nThese evaluation flows may produce `OMISSION_DETECTED` events recorded in\n`AUDIT_LOG`; they do not originate `HUMAN_DECISION`.",
       "line_span": {
@@ -8724,7 +8724,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-104",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Evidence (E+ or E−) is evaluated through governance evaluation flows.\nThese evaluation flows may produce `OMISSION_DETECTED` events recorded in\n`AUDIT_LOG`; they do not originate `HUMAN_DECISION`.",
       "line_span": {
@@ -8766,7 +8766,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-105",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "These evaluation flows may produce `OMISSION_DETECTED` events recorded in\n`AUDIT_LOG`; they do not originate `HUMAN_DECISION`.",
       "line_span": {
@@ -8824,7 +8824,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-106",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "the canonical append-only representation, or a derived value. In `AUDIT_LOG`,\nthat identity is `event_id`, and every canonical event carries `event_type` and\n`event_id`.",
       "line_span": {
@@ -8879,7 +8879,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-107",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E+ explicit evidence",
       "exact_quote": "E+ indicates support for a claim or event through a relevant recorded\nartifact that can be referenced.",
       "line_span": {
@@ -8939,7 +8939,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-108",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§5 Evidence Model — E− omission evidence",
       "exact_quote": "E− is not counter-argumentation.",
       "line_span": {
@@ -8984,7 +8984,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-109",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Interpretation, escalation, and accountability may require human judgment.",
       "line_span": {
@@ -9029,7 +9029,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-110",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "The applicable governance policy, identified and versioned by the profile,\ndetermines when an outcome requires explicit human accountability. When it\ndoes, the system MUST record a `HUMAN_DECISION` event.",
       "line_span": {
@@ -9074,7 +9074,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-111",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Records MAY be compacted for operational purposes only if the system preserves\nan equivalent, verifiable append-only representation for governance review.\nThat representation preserves record identities, the order required to verify\nhistory, and resolution of references against that history. The applicable\nprofile defines the representation and how to verify its equivalence.",
       "line_span": {
@@ -9127,7 +9127,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-112",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§7 Truth Condition",
       "exact_quote": "Support for a claim requires relevant, referenceable E+ or E− for that\nclaim. For E−, the claim stays within the verified omission's scope and\ncutoff. The applicable policy or profile determines whether the support is\nsufficient for the conclusion at hand.",
       "line_span": {
@@ -9172,7 +9172,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-113",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection — `OMISSION_DETECTED`",
       "exact_quote": "A `HUMAN_DECISION` about the omission modifies neither the event nor its\nevidence and constitutes neither E+ nor E−. A recorded human determination\nthat voids the event uses `HUMAN_DECISION` with a resolvable backward reference\nto the event. The applicable profile defines its effect on the view.\nA voiding decision does not satisfy the later-evaluation rule for resolution.",
       "line_span": {
@@ -9225,7 +9225,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-114",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§6 Omission Detection — `OMISSION_DETECTED`",
       "exact_quote": "A `HUMAN_DECISION` about the omission modifies neither the event nor its\nevidence and constitutes neither E+ nor E−. A recorded human determination\nthat voids the event uses `HUMAN_DECISION` with a resolvable backward reference\nto the event. The applicable profile defines its effect on the view.\nA voiding decision does not satisfy the later-evaluation rule for resolution.",
       "line_span": {
@@ -9270,7 +9270,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-115",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§2 Scope — Implementation frameworks and profiles",
       "exact_quote": "An implementation framework applies Core in an operational setting. Janus\nFramework names a particular project repository. A profile is a versioned\nset of operational rules for a declared scope and preserves Core invariants.\nProfiles define the following implementation choices:\n\n- storage, transport, identity representation, and compaction and verification mechanisms;\n- applicable accountability policy, actor resolution, and competence evaluation;\n- formats for expectations, observations, and evidence, and evaluation procedures;\n- operational meaning and effect of decisions, any joint semantics of multiple\n  decision objects, and how a voiding decision is reflected in a derived view.",
       "line_span": {
@@ -9315,7 +9315,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-116",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Human final authority",
       "exact_quote": "`HUMAN_DECISION` is the only canonical human-authority event. It is recorded in\n`AUDIT_LOG` and represents a prior human act. The Audit Writer MUST NOT\noriginate it. A profile may represent a human verdict within a\n`HUMAN_DECISION`. `HUMAN_VERDICT` is outside the canonical event inventory.",
       "line_span": {
@@ -9368,7 +9368,7 @@
       "declarative_parent_id": "JN-CORE-0_2-DECL-117",
       "source_path": "core/lite/JANUS_CORE_LITE_v0.2.md",
       "core_commit": null,
-      "core_sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
+      "core_sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
       "section_anchor": "§4 Invariants — Append-only logs",
       "exact_quote": "Records MAY be compacted for operational purposes only if the system preserves\nan equivalent, verifiable append-only representation for governance review.\nThat representation preserves record identities, the order required to verify\nhistory, and resolution of references against that history. The applicable\nprofile defines the representation and how to verify its equivalence.",
       "line_span": {

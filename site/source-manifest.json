@@ -1,7 +1,7 @@
 {
   "contract_version": "janus-html-source-authority-v1",
   "normative_authority_ref": "core/lite/JANUS_CORE_LITE_v0.2.md",
-  "normative_authority_status": "DRAFT",
+  "normative_authority_status": "STABLE_CANDIDATE",
   "publication_state": "BLOCKED_PENDING_PUBLICATION_GATE",
   "source_precedence": "MARKDOWN_SOURCE_PREVAILS",
   "excluded_assets": [

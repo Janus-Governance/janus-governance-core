@@ -1,7 +1,7 @@
-# Core Lite v0.2 Draft candidate conformance inventory
+# Core Lite v0.2 Stable candidate conformance inventory
 
 The catalog and coverage matrix bind to the exact bytes of the Core Lite v0.2
-Draft. The source binding identifies the base commit and the candidate text
+Stable candidate. The source binding identifies the base commit and the candidate text
 digest. The candidate source commit is null until adoption.
 
 - The catalog has 24 lexical MUST/MUST NOT occurrences, 48 lexical atomic
@@ -28,4 +28,4 @@ review or implementation profile evidence.
 GitHub Actions remains scoped to its authorized historical content epochs.
 Its regression tests use the frozen catalog projection and scenario IDs in
 `tools/core-conformance/test/fixtures/gate-2-canonical-storage-accountability.json`.
-The candidate verification is local to the Draft test profile.
+The candidate verification is limited to the candidate test profile.

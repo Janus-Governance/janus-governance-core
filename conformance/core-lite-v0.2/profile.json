@@ -4,8 +4,8 @@
   "core": {
     "path": "core/lite/JANUS_CORE_LITE_v0.2.md",
     "commit": null,
-    "sha256": "6a810d4fd6c3825b6d5b9fabdeeb3cfec45bcff771576a88a2a031c738f2ceaa",
-    "status": "Draft",
+    "sha256": "b002ae790e414a2416b88e6f90f1d508079f94fc094f2a9185386f0c1e36d6c7",
+    "status": "Stable candidate",
     "base_commit": "8d960457688340d3c215fcaf9c056ca0600db339"
   },
   "node_version": "24.13.1",

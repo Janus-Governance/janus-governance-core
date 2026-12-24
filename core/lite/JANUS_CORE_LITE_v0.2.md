@@ -1,6 +1,6 @@
 # Janus Core Lite v0.2
 
-Status: Draft  
+Status: Stable candidate  
 Scope: Minimal governance core for AI-assisted systems.
 
 ---

@@ -40,7 +40,7 @@ function assertNoAppend(state, result, code) {
 test('B4-A binds the candidate catalog, matrix, profile and reciprocal evidence', () => {
   const source = read(catalog.normative_source.path);
   assert.equal(digest(source), catalog.normative_source.sha256);
-  assert.match(source.toString(), /^Status: Draft\s*$/m);
+  assert.match(source.toString(), /^Status: Stable candidate\s*$/m);
   const { catalog: full, matrix, profile } = validateCatalog();
   const validateShape = new Ajv2020({ strict: true }).compile(load(base + 'requirements.schema.json'));
   assert.equal(validateShape(full), true, JSON.stringify(validateShape.errors));
