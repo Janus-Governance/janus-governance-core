@@ -1,0 +1,161 @@
+{
+  "schema_version": "janus-core-conformance-fixtures-v1",
+  "fixture_family": "VERSIONED_E_MINUS_EXPECTATION",
+  "cases": [
+    {
+      "case_id": "versioned-e-minus-expectation-valid",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D066",
+        "JN-CORE-0_2-REQ-D067",
+        "JN-CORE-0_2-REQ-D068"
+      ],
+      "instance": {
+        "expectation_ref": "expected-record-1",
+        "version": "v1",
+        "referenceable": true,
+        "registered_snapshot_ref": "snapshot-expectation-1",
+        "registered_snapshot_version": "v1",
+        "record_position": {
+          "source_ref": "POLICY_LOG",
+          "ordinal": 10
+        },
+        "provenance_ref": "policy-source-1",
+        "provenance_version": "v1",
+        "temporal_applicability": {
+          "source_ref": "MANAGEMENT_LOG",
+          "from_ordinal": 10,
+          "through_ordinal": 100
+        },
+        "due": {
+          "kind": "SOURCE_LOCAL_ORDINAL_AT_LEAST_V1",
+          "source_ref": "MANAGEMENT_LOG",
+          "ordinal": 20
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "versioned-e-minus-expectation-missing-provenance",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D066"
+      ],
+      "instance": {
+        "expectation_ref": "expected-record-1",
+        "version": "v1",
+        "referenceable": true,
+        "registered_snapshot_ref": "snapshot-expectation-1",
+        "registered_snapshot_version": "v1",
+        "record_position": {
+          "source_ref": "POLICY_LOG",
+          "ordinal": 10
+        },
+        "provenance_ref": "policy-source-1",
+        "temporal_applicability": {
+          "source_ref": "MANAGEMENT_LOG",
+          "from_ordinal": 10,
+          "through_ordinal": 100
+        },
+        "due": {
+          "kind": "SOURCE_LOCAL_ORDINAL_AT_LEAST_V1",
+          "source_ref": "MANAGEMENT_LOG",
+          "ordinal": 20
+        }
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        ""
+      ]
+    },
+    {
+      "case_id": "versioned-e-minus-expectation-missing-applicability",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D067"
+      ],
+      "instance": {
+        "expectation_ref": "expected-record-1",
+        "version": "v1",
+        "referenceable": true,
+        "registered_snapshot_ref": "snapshot-expectation-1",
+        "registered_snapshot_version": "v1",
+        "record_position": {
+          "source_ref": "POLICY_LOG",
+          "ordinal": 10
+        },
+        "provenance_ref": "policy-source-1",
+        "provenance_version": "v1",
+        "temporal_applicability": {
+          "source_ref": "MANAGEMENT_LOG",
+          "from_ordinal": 10
+        },
+        "due": {
+          "kind": "SOURCE_LOCAL_ORDINAL_AT_LEAST_V1",
+          "source_ref": "MANAGEMENT_LOG",
+          "ordinal": 20
+        }
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "/temporal_applicability",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        "/temporal_applicability"
+      ]
+    },
+    {
+      "case_id": "versioned-e-minus-expectation-missing-due",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D068"
+      ],
+      "instance": {
+        "expectation_ref": "expected-record-1",
+        "version": "v1",
+        "referenceable": true,
+        "registered_snapshot_ref": "snapshot-expectation-1",
+        "registered_snapshot_version": "v1",
+        "record_position": {
+          "source_ref": "POLICY_LOG",
+          "ordinal": 10
+        },
+        "provenance_ref": "policy-source-1",
+        "provenance_version": "v1",
+        "temporal_applicability": {
+          "source_ref": "MANAGEMENT_LOG",
+          "from_ordinal": 10,
+          "through_ordinal": 100
+        },
+        "due": {
+          "kind": "SOURCE_LOCAL_ORDINAL_AT_LEAST_V1",
+          "source_ref": "MANAGEMENT_LOG"
+        }
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "/due",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        "/due"
+      ]
+    }
+  ]
+}

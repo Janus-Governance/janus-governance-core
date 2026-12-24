@@ -1,0 +1,5506 @@
+{
+  "schema_version": "janus-core-conformance-coverage-matrix-v1",
+  "matrix_id": "JN-CORE-LITE-0_2-COVERAGE-CANDIDATE-001",
+  "catalog_id": "JN-CORE-LITE-0_2-REQUIREMENTS-CANDIDATE-001",
+  "classification": "EXPECTED_INCOMPLETE",
+  "allowed_findings": [
+    "MISSING_SCHEMA",
+    "MISSING_POSITIVE_FIXTURE",
+    "MISSING_NEGATIVE_FIXTURE",
+    "MISSING_TEST",
+    "HUMAN_REVIEW_REQUIRED",
+    "FRAMEWORK_PROFILE_REQUIRED",
+    "NON_GATING_CAPABILITY"
+  ],
+  "allowed_coverage_markers": [
+    "STRUCTURAL_SCHEMA_COVERED",
+    "PROJECTION_COVERED",
+    "STATEFUL_SCENARIO_COVERED",
+    "STATEFUL_PROJECTION_COVERED",
+    "REQUIREMENT_COMPLETE"
+  ],
+  "finding_counts": {
+    "MISSING_SCHEMA": 0,
+    "MISSING_POSITIVE_FIXTURE": 1,
+    "MISSING_NEGATIVE_FIXTURE": 1,
+    "MISSING_TEST": 33,
+    "HUMAN_REVIEW_REQUIRED": 32,
+    "FRAMEWORK_PROFILE_REQUIRED": 9,
+    "NON_GATING_CAPABILITY": 2
+  },
+  "coverage_marker_counts": {
+    "STRUCTURAL_SCHEMA_COVERED": 45,
+    "PROJECTION_COVERED": 0,
+    "STATEFUL_SCENARIO_COVERED": 89,
+    "STATEFUL_PROJECTION_COVERED": 0,
+    "REQUIREMENT_COMPLETE": 134
+  },
+  "entries": [
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L001-A01",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L001-A02",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L002-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-management-record"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-reset"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L002-A02",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-schema-record"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-reset"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L002-A03",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-external-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-reset"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L003-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-management-record"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-duplicate-identity"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L003-A02",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "same-token-isolated-across-logs"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-duplicate-identity"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L003-A03",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "rejected-identity-remains-available"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-duplicate-identity"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L003-A04",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L003-A04-identity-under-compaction"
+      ],
+      "stateful_positive_scenario_refs": [
+        "compaction-preserves-canonical-identity"
+      ],
+      "stateful_negative_scenario_refs": [
+        "compaction-preserves-canonical-identity"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L003-A04-identity-under-compaction"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L004-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-correction-with-back-reference"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-replace"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L005-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-correction-with-back-reference"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-revision-without-back-reference",
+        "reject-revision-unresolved-antecedent",
+        "reject-revision-future-antecedent"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L006-A01",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L007-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A01-interpretation-through-human-decision"
+      ],
+      "stateful_positive_scenario_refs": [
+        "route-later-interpretation-through-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-later-interpretation-through-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A01-interpretation-through-human-decision"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L007-A02",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A02-authorization-through-human-decision"
+      ],
+      "stateful_positive_scenario_refs": [
+        "route-later-authorization-through-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-later-authorization-through-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A02-authorization-through-human-decision"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L007-A03",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A03-declaration-through-human-decision"
+      ],
+      "stateful_positive_scenario_refs": [
+        "route-later-declaration-through-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-later-declaration-through-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L007-A03-declaration-through-human-decision"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L008-A01",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "e-plus-recorded-material"
+      ],
+      "negative_fixture_refs": [
+        "e-plus-replaced-by-absence"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L008-A01-uses-recorded-E-plus-material",
+        "tools/core-conformance/test/schema-foundation.test.mjs#evidence-material-role-separation"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L008-A02",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "e-minus-derived-material"
+      ],
+      "negative_fixture_refs": [
+        "e-minus-replaced-by-recorded-artifact"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L008-A02-uses-derived-E-minus-material",
+        "tools/core-conformance/test/schema-foundation.test.mjs#evidence-material-role-separation"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L009-A01",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L010-A01",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L011-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_SCENARIO_COVERED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#bounded-human-decision-non-origination"
+      ],
+      "stateful_positive_scenario_refs": [
+        "reject-automatic-human-decision-origin"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-automatic-human-decision-origin"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#bounded-human-decision-non-origination"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L012-A01",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "human-decision-valid-minimal",
+        "human-decision-valid-optional-context"
+      ],
+      "negative_fixture_refs": [
+        "human-decision-missing-event-type",
+        "human-decision-wrong-event-type"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L012-A02",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "human-decision-valid-minimal",
+        "human-decision-valid-optional-context"
+      ],
+      "negative_fixture_refs": [
+        "human-decision-missing-event-id"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L012-A03",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "human-decision-valid-minimal",
+        "human-decision-valid-optional-context"
+      ],
+      "negative_fixture_refs": [
+        "human-decision-missing-actor-ref"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L012-A04",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "human-decision-valid-minimal",
+        "human-decision-valid-optional-context"
+      ],
+      "negative_fixture_refs": [
+        "human-decision-missing-scope-ref"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L012-A05",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "human-decision-valid-minimal",
+        "human-decision-valid-optional-context",
+        "human-decision-valid-object-refs-order-a",
+        "human-decision-valid-object-refs-order-b"
+      ],
+      "negative_fixture_refs": [
+        "human-decision-empty-object-refs",
+        "human-decision-missing-object-refs"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L012-A06",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "human-decision-valid-minimal",
+        "human-decision-valid-optional-context"
+      ],
+      "negative_fixture_refs": [
+        "human-decision-missing-occurred-at"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L012-A07",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "human-decision-valid-minimal",
+        "human-decision-valid-optional-context"
+      ],
+      "negative_fixture_refs": [
+        "human-decision-missing-recorded-at"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L013-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-unresolved-reference"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L014-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-external-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-audit-writer-unresolved-reference"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L015-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L015-A01-authorized-audit-writer",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "stateful_positive_scenario_refs": [
+        "enforce-authorized-audit-writer-route"
+      ],
+      "stateful_negative_scenario_refs": [
+        "enforce-authorized-audit-writer-route"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L015-A01-authorized-audit-writer",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L016-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L016-A01-no-direct-audit-writer-bypass",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "stateful_positive_scenario_refs": [
+        "reject-audit-writer-direct-bypass"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-audit-writer-direct-bypass"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L016-A01-no-direct-audit-writer-bypass",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L017-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L017-A01-view-never-mutates-history"
+      ],
+      "stateful_positive_scenario_refs": [
+        "derive-view-without-mutating-history"
+      ],
+      "stateful_negative_scenario_refs": [
+        "derive-view-without-mutating-history"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L017-A01-view-never-mutates-history"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L018-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-cutoff-before-due"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L019-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#L019-A01-consulted-due-source"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-due-status-indeterminate",
+        "reject-due-source-incomplete-at-cutoff"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#L019-A01-consulted-due-source",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L020-A01",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-missing-event-type",
+        "omission-detected-wrong-event-type"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L020-A02",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-missing-event-id"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L020-A03",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-missing-expectation-ref"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L020-A04",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-missing-scope-ref"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L020-A05",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-missing-schema-ref"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L020-A06",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-empty-evidence-refs",
+        "omission-detected-missing-evidence-refs"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L020-A07",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-missing-recorded-at"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L021-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L021-A01-material-evidence"
+      ],
+      "stateful_positive_scenario_refs": [
+        "independent-material-for-later-omission-evidence"
+      ],
+      "stateful_negative_scenario_refs": [
+        "independent-material-for-later-omission-evidence"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L021-A01-material-evidence"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L021-A02",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L021-A02-material-evidence"
+      ],
+      "stateful_positive_scenario_refs": [
+        "independent-material-for-omission-correction"
+      ],
+      "stateful_negative_scenario_refs": [
+        "independent-material-for-omission-correction"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L021-A02-material-evidence"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L022-A01",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L023-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L023 views identify effective records, schemas and independent audit and evaluation cutoffs"
+      ],
+      "stateful_positive_scenario_refs": [
+        "rebuild-view-with-versioned-material-and-distinct-cutoffs"
+      ],
+      "stateful_negative_scenario_refs": [
+        "rebuild-view-with-versioned-material-and-distinct-cutoffs"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L023 views identify effective records, schemas and independent audit and evaluation cutoffs"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L023-A02",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L023 views identify effective records, schemas and independent audit and evaluation cutoffs"
+      ],
+      "stateful_positive_scenario_refs": [
+        "rebuild-view-with-versioned-material-and-distinct-cutoffs"
+      ],
+      "stateful_negative_scenario_refs": [
+        "rebuild-view-with-versioned-material-and-distinct-cutoffs"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L023 views identify effective records, schemas and independent audit and evaluation cutoffs"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L024-A01",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L024 resolved view binds exact evaluation and supporting evidence versions"
+      ],
+      "stateful_positive_scenario_refs": [
+        "rebuild-view-with-versioned-material-and-distinct-cutoffs"
+      ],
+      "stateful_negative_scenario_refs": [
+        "rebuild-view-with-versioned-material-and-distinct-cutoffs"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L024 resolved view binds exact evaluation and supporting evidence versions"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-L024-A02",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L024 resolved view binds exact evaluation and supporting evidence versions"
+      ],
+      "stateful_positive_scenario_refs": [
+        "rebuild-view-with-versioned-material-and-distinct-cutoffs"
+      ],
+      "stateful_negative_scenario_refs": [
+        "rebuild-view-with-versioned-material-and-distinct-cutoffs"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L024 resolved view binds exact evaluation and supporting evidence versions"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D001",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D002",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D003",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D004",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D005",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D006",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D007",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D008",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D009",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D010",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D010-profile-evidence"
+      ],
+      "stateful_positive_scenario_refs": [
+        "guarded-storage-roundtrip-with-live-log-routes"
+      ],
+      "stateful_negative_scenario_refs": [
+        "guarded-storage-roundtrip-with-live-log-routes"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D010-profile-evidence"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D011",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "canonical-management-receipt-valid",
+        "canonical-management-adjustment-valid"
+      ],
+      "negative_fixture_refs": [
+        "canonical-management-receipt-missing-material",
+        "canonical-management-adjustment-missing-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D011-management-log-domain-material",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D012",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "canonical-schema-management-v1",
+        "canonical-schema-management-v2",
+        "canonical-schema-audit-v1",
+        "canonical-schema-audit-v2"
+      ],
+      "negative_fixture_refs": [
+        "canonical-schema-missing-version"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D012-schema-log-versioned-interpretation",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D013",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "canonical-schema-management-v1",
+        "canonical-schema-management-v2",
+        "canonical-schema-audit-v1",
+        "canonical-schema-audit-v2"
+      ],
+      "negative_fixture_refs": [
+        "canonical-schema-missing-definition-field"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D013-schema-log-structural-definition",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D014",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "accountability-bound-act"
+      ],
+      "negative_fixture_refs": [
+        "accountability-missing-act-link"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D014 accountability content, reference and view bind to one incorporated HUMAN_DECISION",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D014-profile-evidence",
+        "tools/core-conformance/test/schema-foundation.test.mjs#accountability-material-link"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accountability-content-with-incorporated-act"
+      ],
+      "stateful_negative_scenario_refs": [
+        "accountability-content-with-incorporated-act"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D014 accountability content, reference and view bind to one incorporated HUMAN_DECISION"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D015",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "profile-audit-finding-valid"
+      ],
+      "negative_fixture_refs": [
+        "profile-audit-finding-missing-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D015 separates finding format from canonical admission",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference",
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-standalone-governance-results-in-canonical-logs"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D015 separates finding format from canonical admission"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D016",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "canonical-audit-governance-event-valid"
+      ],
+      "negative_fixture_refs": [
+        "canonical-audit-governance-event-missing-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D016-audit-log-governance-event",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference",
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-standalone-governance-results-in-canonical-logs"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D017",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D017-equivalent-append-only-compaction"
+      ],
+      "stateful_positive_scenario_refs": [
+        "compaction-preserves-ordered-history"
+      ],
+      "stateful_negative_scenario_refs": [
+        "compaction-preserves-ordered-history"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D017-equivalent-append-only-compaction"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D018",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D018-independent-compaction-review"
+      ],
+      "stateful_positive_scenario_refs": [
+        "verify-compact-history-against-captured-anchor"
+      ],
+      "stateful_negative_scenario_refs": [
+        "verify-compact-history-against-captured-anchor"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D018-independent-compaction-review"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D019",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "audit-event-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "audit-event-missing-event-id"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D020",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "audit-event-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "audit-event-missing-event-type"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D021",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D021-domain-activity-to-management-log"
+      ],
+      "stateful_positive_scenario_refs": [
+        "route-domain-activity-to-management-log"
+      ],
+      "stateful_negative_scenario_refs": [
+        "route-domain-activity-to-management-log"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D021-domain-activity-to-management-log"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D022",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#B4-A D022 keeps standalone evaluations and findings outside the canonical logs",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference",
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-standalone-governance-results-in-canonical-logs"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#B4-A D022 keeps standalone evaluations and findings outside the canonical logs",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D023",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "reject-delete"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-delete"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D024",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "reject-replace"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-replace"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D025",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D025-canonical-absence-evidence"
+      ],
+      "stateful_positive_scenario_refs": [
+        "derive-e-minus-from-canonical-absence"
+      ],
+      "stateful_negative_scenario_refs": [
+        "derive-e-minus-from-canonical-absence"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D025-canonical-absence-evidence"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D026",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/e-plus-evaluator.test.mjs#constitutive-e-plus",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_positive_scenario_refs": [
+        "evaluate-e-plus-claim-support",
+        "evaluate-e-plus-event-support"
+      ],
+      "stateful_negative_scenario_refs": [
+        "evaluate-e-plus-claim-support",
+        "evaluate-e-plus-event-support"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D027",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/e-plus-evaluator.test.mjs#constitutive-e-plus",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_positive_scenario_refs": [
+        "evaluate-e-plus-claim-support",
+        "evaluate-e-plus-event-support"
+      ],
+      "stateful_negative_scenario_refs": [
+        "evaluate-e-plus-claim-support",
+        "evaluate-e-plus-event-support"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D028",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-evidence-version-mismatch"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D029",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/e-plus-evaluator.test.mjs#constitutive-e-plus",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_positive_scenario_refs": [
+        "evaluate-e-plus-claim-support",
+        "evaluate-e-plus-event-support"
+      ],
+      "stateful_negative_scenario_refs": [
+        "evaluate-e-plus-claim-support",
+        "evaluate-e-plus-event-support"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D030",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-evidence-unresolved"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D031",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-evidence-version-mismatch"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D032",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-evidence-unresolved"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D033",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-external-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-human-decision-wrong-log"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D034",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D035",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL",
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "MISSING_POSITIVE_FIXTURE",
+        "MISSING_NEGATIVE_FIXTURE",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D036-A",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "FRAMEWORK_PROFILE_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D036-B",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "FRAMEWORK_PROFILE_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D037",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D038",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "bound-act-time"
+      ],
+      "negative_fixture_refs": [
+        "bound-act-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D038-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D039",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "writer-incorporation-time"
+      ],
+      "negative_fixture_refs": [
+        "writer-incorporation-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D039-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D040",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "human-decision-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "human-decision-empty-object-refs"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D041",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "decision-role-set"
+      ],
+      "negative_fixture_refs": [
+        "decision-role-ordered-object-list"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D041-decision-role-review",
+        "tools/core-conformance/test/schema-foundation.test.mjs#decision-role-review-material"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D042",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-wrong-origin-log"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D043-A",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference",
+        "resolve-valid-alias"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-wrong-origin-log"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D043-B",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference",
+        "resolve-valid-alias"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-wrong-origin-log"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D044",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-duplicate-target-aliases",
+        "reject-audit-writer-duplicate-target-aliases"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D045",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-duplicate-target-aliases",
+        "reject-audit-writer-duplicate-target-aliases"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D046",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D047",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_positive_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_negative_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D048",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_positive_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_negative_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D049",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "decision-role-evidence"
+      ],
+      "negative_fixture_refs": [
+        "decision-role-evidence-with-domain-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D049-decision-role-review",
+        "tools/core-conformance/test/schema-foundation.test.mjs#decision-role-review-material"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D050",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "decision-role-domain"
+      ],
+      "negative_fixture_refs": [
+        "decision-role-domain-with-schema-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D050-decision-role-review",
+        "tools/core-conformance/test/schema-foundation.test.mjs#decision-role-review-material"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D051-A",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_positive_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_negative_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D051-B",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_positive_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_negative_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D052",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "decision-role-interpretation"
+      ],
+      "negative_fixture_refs": [
+        "decision-role-interpretation-with-evidence-material"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D052-decision-role-review",
+        "tools/core-conformance/test/schema-foundation.test.mjs#decision-role-review-material"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D053",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_positive_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_negative_scenario_refs": [
+        "enforce-human-decision-object-role-boundaries"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D047-D048-D051-object-role-boundaries"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D054",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D055",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-prior-object-reference"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-audit-writer-self-reference"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D056",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D057",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D058",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D058-material-evidence"
+      ],
+      "stateful_positive_scenario_refs": [
+        "synthetic-decision-prior-exact-version"
+      ],
+      "stateful_negative_scenario_refs": [
+        "synthetic-decision-prior-exact-version"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D058-material-evidence"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D059-A",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "FRAMEWORK_PROFILE_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D059-B",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "FRAMEWORK_PROFILE_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D060",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D060-reevaluation-only-emitted-canonical-type"
+      ],
+      "stateful_positive_scenario_refs": [
+        "record-only-emitted-canonical-reevaluation-event"
+      ],
+      "stateful_negative_scenario_refs": [
+        "record-only-emitted-canonical-reevaluation-event"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D060-reevaluation-only-emitted-canonical-type"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D061",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D061-reevaluation-is-not-itself-canonical"
+      ],
+      "stateful_positive_scenario_refs": [
+        "reevaluation-changes-view-without-canonical-event"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reevaluation-changes-view-without-canonical-event"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D061-reevaluation-is-not-itself-canonical"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D062",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-expectation-nonexistent"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D063",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-expectation-unresolved"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D064",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-expectation-after-observation"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D065",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-expectation-version-absent"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D066",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "expectation-valid-due-time-only",
+        "versioned-e-minus-expectation-valid"
+      ],
+      "negative_fixture_refs": [
+        "expectation-missing-provenance",
+        "versioned-e-minus-expectation-missing-provenance"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D066-versioned-expectation-provenance",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D067",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "expectation-valid-due-time-only",
+        "versioned-e-minus-expectation-valid"
+      ],
+      "negative_fixture_refs": [
+        "expectation-missing-temporal-applicability",
+        "versioned-e-minus-expectation-missing-applicability"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D067-versioned-expectation-applicability",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D068",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "expectation-valid-due-time-only",
+        "expectation-valid-due-condition-only",
+        "expectation-valid-both-due-triggers",
+        "versioned-e-minus-expectation-valid"
+      ],
+      "negative_fixture_refs": [
+        "expectation-missing-both-due-triggers",
+        "versioned-e-minus-expectation-missing-due"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D068-versioned-expectation-due",
+        "tools/core-conformance/test/schema-foundation.test.mjs#versioned-expectation-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D069",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
+      ],
+      "negative_fixture_refs": [
+        "search-scope-missing-sources",
+        "deterministic-search-scope-missing-sources"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D069-deterministic-scope-sources",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D070",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
+      ],
+      "negative_fixture_refs": [
+        "search-scope-missing-subject",
+        "deterministic-search-scope-missing-subject"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D070-deterministic-scope-subject",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D071",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
+      ],
+      "negative_fixture_refs": [
+        "search-scope-missing-filters",
+        "deterministic-search-scope-missing-filters"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D071-deterministic-scope-filters",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D072",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
+      ],
+      "negative_fixture_refs": [
+        "search-scope-missing-window",
+        "deterministic-search-scope-missing-window"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D072-deterministic-scope-window",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D073",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
+      ],
+      "negative_fixture_refs": [
+        "search-scope-missing-cutoff",
+        "deterministic-search-scope-missing-cutoff"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D073-deterministic-scope-cutoff",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D074",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
+      ],
+      "negative_fixture_refs": [
+        "search-scope-missing-evaluation-procedure-identity",
+        "deterministic-search-scope-missing-procedure"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D074-resolved-scope-procedure",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D075",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+        "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "search-scope-valid-complete",
+        "deterministic-search-scope-valid"
+      ],
+      "negative_fixture_refs": [
+        "search-scope-missing-evaluation-procedure-version",
+        "deterministic-search-scope-missing-procedure-version"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract",
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D075-resolved-scope-procedure-version",
+        "tools/core-conformance/test/schema-foundation.test.mjs#deterministic-scope-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D076",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D076-canonical-schema-interpretation"
+      ],
+      "stateful_positive_scenario_refs": [
+        "interpret-considered-records-from-schema-log"
+      ],
+      "stateful_negative_scenario_refs": [
+        "interpret-considered-records-from-schema-log"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D076-canonical-schema-interpretation"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D077",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D077-reproducible-observation",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D077-reproducible-observation-binding"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-observation-nonreproducible"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/e-minus-evaluator.test.mjs#D077-reproducible-observation",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D077-reproducible-observation-binding"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D078",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-wrong-event-type"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D079",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D079-record-material-e-minus"
+      ],
+      "stateful_positive_scenario_refs": [
+        "record-the-material-e-minus-instance"
+      ],
+      "stateful_negative_scenario_refs": [
+        "record-the-material-e-minus-instance"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D079-record-material-e-minus"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D080",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D080-qualification-before-canonical-record"
+      ],
+      "stateful_positive_scenario_refs": [
+        "record-only-qualified-canonical-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "record-only-qualified-canonical-omission"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D080-qualification-before-canonical-record"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D081",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "qualified-omission-references-valid"
+      ],
+      "negative_fixture_refs": [
+        "qualified-omission-references-missing-expectation-version"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D081-omission-binds-evaluated-expectation-version",
+        "tools/core-conformance/test/schema-foundation.test.mjs#qualified-omission-reference-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D082",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "qualified-omission-references-valid"
+      ],
+      "negative_fixture_refs": [
+        "qualified-omission-references-missing-scope-version",
+        "qualified-omission-references-missing-cutoff"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D082-omission-binds-evaluated-scope-cutoff",
+        "tools/core-conformance/test/schema-foundation.test.mjs#qualified-omission-reference-field-guards"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D083",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-empty-evidence-refs"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D084",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-minimal"
+      ],
+      "negative_fixture_refs": [
+        "omission-detected-occurred-at-forbidden"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#D084-only-own-time"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D085",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "POSITIVE_ONLY_NOT_REJECTABLE",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "omission-detected-valid-management-refs-absent",
+        "omission-detected-valid-management-refs-present"
+      ],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/schema-foundation.test.mjs#fixture-contract"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D086",
+      "verification_class": "SCHEMA",
+      "verification_classes": [
+        "SCHEMA"
+      ],
+      "implementation_status": "STRUCTURAL_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STRUCTURAL_SCHEMA_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [
+        "https://janus.invalid/conformance/core-lite-v0.2/timed-search-observation.schema.json"
+      ],
+      "positive_fixture_refs": [
+        "executed-search-time"
+      ],
+      "negative_fixture_refs": [
+        "executed-search-time-missing"
+      ],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D086-temporal-source",
+        "tools/core-conformance/test/schema-foundation.test.mjs#governed-temporal-material"
+      ],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D087",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-event-refs-mismatch-or-outside-boundary"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D088",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D088-D089-omission-history-immutability"
+      ],
+      "stateful_positive_scenario_refs": [
+        "preserve-omission-under-later-corrective-action"
+      ],
+      "stateful_negative_scenario_refs": [
+        "preserve-omission-under-later-corrective-action"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D088-D089-omission-history-immutability"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D089",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D088-D089-omission-history-immutability"
+      ],
+      "stateful_positive_scenario_refs": [
+        "preserve-omission-under-later-corrective-action"
+      ],
+      "stateful_negative_scenario_refs": [
+        "preserve-omission-under-later-corrective-action"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D088-D089-omission-history-immutability"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D090",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D090-later-evidence-only-in-view"
+      ],
+      "stateful_positive_scenario_refs": [
+        "reflect-later-evidence-in-rebuilt-omission-view"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reflect-later-evidence-in-rebuilt-omission-view"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D090-later-evidence-only-in-view"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D091",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D091-later-satisfying-action"
+      ],
+      "stateful_positive_scenario_refs": [
+        "prevent-supersession-by-later-satisfying-action"
+      ],
+      "stateful_negative_scenario_refs": [
+        "prevent-supersession-by-later-satisfying-action"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D091-later-satisfying-action"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D092",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D092-D095-omission-resolution"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-omission-by-later-same-version-evaluation"
+      ],
+      "stateful_negative_scenario_refs": [
+        "resolve-omission-by-later-same-version-evaluation"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D092-D095-omission-resolution"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D093",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D092-D095-omission-resolution"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-omission-by-later-same-version-evaluation"
+      ],
+      "stateful_negative_scenario_refs": [
+        "resolve-omission-by-later-same-version-evaluation"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D092-D095-omission-resolution"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D094",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D092-D095-omission-resolution"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-omission-by-later-same-version-evaluation"
+      ],
+      "stateful_negative_scenario_refs": [
+        "resolve-omission-by-later-same-version-evaluation"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D092-D095-omission-resolution"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D095",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D092-D095-omission-resolution"
+      ],
+      "stateful_positive_scenario_refs": [
+        "resolve-omission-by-later-same-version-evaluation"
+      ],
+      "stateful_negative_scenario_refs": [
+        "resolve-omission-by-later-same-version-evaluation"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D092-D095-omission-resolution"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D096",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D097",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D098",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D098-D099-human-decision-omission-invariance"
+      ],
+      "stateful_positive_scenario_refs": [
+        "preserve-omission-and-evidence-under-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "preserve-omission-and-evidence-under-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D098-D099-human-decision-omission-invariance"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D099",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D098-D099-human-decision-omission-invariance"
+      ],
+      "stateful_positive_scenario_refs": [
+        "preserve-omission-and-evidence-under-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "preserve-omission-and-evidence-under-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D098-D099-human-decision-omission-invariance"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D100",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D100-support-by-verified-omission"
+      ],
+      "stateful_positive_scenario_refs": [
+        "support-only-the-e-minus-bound-claim"
+      ],
+      "stateful_negative_scenario_refs": [
+        "support-only-the-e-minus-bound-claim"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D100-support-by-verified-omission"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D101",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/e-plus-evaluator.test.mjs#constitutive-e-plus",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_positive_scenario_refs": [
+        "evaluate-e-plus-claim-support"
+      ],
+      "stateful_negative_scenario_refs": [
+        "evaluate-e-plus-claim-support"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D102",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D102-governed-e-plus-and-e-minus"
+      ],
+      "stateful_positive_scenario_refs": [
+        "evaluate-evidence-through-bound-governance-flows"
+      ],
+      "stateful_negative_scenario_refs": [
+        "evaluate-evidence-through-bound-governance-flows"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D102-governed-e-plus-and-e-minus"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D103",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "accept-fully-qualified-omission"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-omission-wrong-log-or-writer-bypass"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D104",
+      "verification_class": "NON_GATING_CAPABILITY",
+      "verification_classes": [
+        "NON_GATING_CAPABILITY"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": false,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "NON_GATING_CAPABILITY"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D105",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_SCENARIO_COVERED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#bounded-human-decision-non-origination"
+      ],
+      "stateful_positive_scenario_refs": [
+        "governance-evaluation-flow-cannot-originate-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "governance-evaluation-flow-cannot-originate-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#bounded-human-decision-non-origination"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D106",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_positive_scenario_refs": [
+        "append-external-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "reject-audit-event-identity-event-id-mismatch"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#scenario-bundle"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D107",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/e-plus-evaluator.test.mjs#constitutive-e-plus",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_positive_scenario_refs": [
+        "evaluate-e-plus-claim-support",
+        "evaluate-e-plus-event-support"
+      ],
+      "stateful_negative_scenario_refs": [
+        "evaluate-e-plus-claim-support",
+        "evaluate-e-plus-event-support"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#E-plus-support-integration"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D108",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D109",
+      "verification_class": "NON_GATING_CAPABILITY",
+      "verification_classes": [
+        "NON_GATING_CAPABILITY"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": false,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "NON_GATING_CAPABILITY"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D110",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "FRAMEWORK_PROFILE_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D111",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D111 compaction keeps independently verifiable incorporation order"
+      ],
+      "stateful_positive_scenario_refs": [
+        "compaction-preserves-ordered-history"
+      ],
+      "stateful_negative_scenario_refs": [
+        "compaction-preserves-ordered-history"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D111 compaction keeps independently verifiable incorporation order"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D112",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "FRAMEWORK_PROFILE_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D113",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D113 voiding an omission keeps the original event and does not resolve it"
+      ],
+      "stateful_positive_scenario_refs": [
+        "void-omission-through-prior-human-decision"
+      ],
+      "stateful_negative_scenario_refs": [
+        "void-omission-through-prior-human-decision"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D113 voiding an omission keeps the original event and does not resolve it"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D114",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "FRAMEWORK_PROFILE_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D115",
+      "verification_class": "HUMAN_REVIEW",
+      "verification_classes": [
+        "HUMAN_REVIEW",
+        "FRAMEWORK_PROFILE_REQUIRED"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "UNRESOLVED",
+      "coverage_markers": [],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [
+        "HUMAN_REVIEW_REQUIRED",
+        "FRAMEWORK_PROFILE_REQUIRED",
+        "MISSING_TEST"
+      ],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [],
+      "stateful_positive_scenario_refs": [],
+      "stateful_negative_scenario_refs": [],
+      "stateful_test_refs": [],
+      "stateful_coverage_markers": []
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D116",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D116 standalone HUMAN_VERDICT is excluded and its profile field stays under HUMAN_DECISION"
+      ],
+      "stateful_positive_scenario_refs": [
+        "verdict-only-through-human-decision-carrier"
+      ],
+      "stateful_negative_scenario_refs": [
+        "verdict-only-through-human-decision-carrier"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D116 standalone HUMAN_VERDICT is excluded and its profile field stays under HUMAN_DECISION"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    },
+    {
+      "requirement_id": "JN-CORE-0_2-REQ-D117",
+      "verification_class": "STATEFUL",
+      "verification_classes": [
+        "STATEFUL"
+      ],
+      "implementation_status": "STATEFUL_TEST_PROFILE_IMPLEMENTED",
+      "mandatory": true,
+      "coverage_state": "REQUIREMENT_COMPLETE",
+      "coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED",
+        "REQUIREMENT_COMPLETE"
+      ],
+      "fixture_polarity_requirement": "BOTH",
+      "findings": [],
+      "schema_refs": [],
+      "positive_fixture_refs": [],
+      "negative_fixture_refs": [],
+      "test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D117 compaction preserves live cross-log resolution with equal identity tokens"
+      ],
+      "stateful_positive_scenario_refs": [
+        "compaction-preserves-cross-log-decision-references"
+      ],
+      "stateful_negative_scenario_refs": [
+        "compaction-preserves-cross-log-decision-references"
+      ],
+      "stateful_test_refs": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D117 compaction preserves live cross-log resolution with equal identity tokens"
+      ],
+      "stateful_coverage_markers": [
+        "STATEFUL_SCENARIO_COVERED"
+      ]
+    }
+  ]
+}

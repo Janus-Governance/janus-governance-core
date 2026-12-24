@@ -1,0 +1,420 @@
+{
+  "schema_version": "janus-core-conformance-fixtures-v1",
+  "fixture_family": "HUMAN_DECISION_REFERENCE_ROLES",
+  "cases": [
+    {
+      "case_id": "decision-role-set",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D041"
+      ],
+      "instance": {
+        "object_refs": {
+          "[\"MANAGEMENT_LOG\",\"object-A\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-A"
+          },
+          "[\"MANAGEMENT_LOG\",\"object-B\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-B"
+          }
+        },
+        "evidence_refs": [
+          {
+            "governance_event_ref": "registered-evidence-A",
+            "subject_type": "EVENT",
+            "subject_ref": "synthetic-review-decision",
+            "system_of_record_ref": "fixture-record-store",
+            "artifact_ref": "evidence-A",
+            "artifact_version": "v1",
+            "artifact_digest": "be1ebc787335813a5ad3cd957c300c933bc00de39c9bcecdaeddd7fc746442d6",
+            "content_byte_length": 19
+          }
+        ],
+        "management_refs": [
+          {
+            "record_ref": "domain-A",
+            "units_received": 12
+          }
+        ],
+        "schema_ref": {
+          "schema_ref": "schema-A",
+          "record_kind": "string",
+          "matching_object_refs": [
+            "[\"MANAGEMENT_LOG\",\"object-A\"]"
+          ]
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "decision-role-ordered-object-list",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D041"
+      ],
+      "instance": {
+        "object_refs": [
+          {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-A"
+          },
+          {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-B"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "governance_event_ref": "registered-evidence-A",
+            "subject_type": "EVENT",
+            "subject_ref": "synthetic-review-decision",
+            "system_of_record_ref": "fixture-record-store",
+            "artifact_ref": "evidence-A",
+            "artifact_version": "v1",
+            "artifact_digest": "be1ebc787335813a5ad3cd957c300c933bc00de39c9bcecdaeddd7fc746442d6",
+            "content_byte_length": 19
+          }
+        ],
+        "management_refs": [
+          {
+            "record_ref": "domain-A",
+            "units_received": 12
+          }
+        ],
+        "schema_ref": {
+          "schema_ref": "schema-A",
+          "record_kind": "string",
+          "matching_object_refs": [
+            "[\"MANAGEMENT_LOG\",\"object-A\"]"
+          ]
+        }
+      },
+      "expected_keyword": "type",
+      "expected_instance_path": "/object_refs",
+      "expected_schema_path_predicate": "ENDS_WITH:/type",
+      "allowed_keywords": [
+        "type"
+      ],
+      "allowed_instance_paths": [
+        "/object_refs"
+      ]
+    },
+    {
+      "case_id": "decision-role-evidence",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D049"
+      ],
+      "instance": {
+        "object_refs": {
+          "[\"MANAGEMENT_LOG\",\"object-A\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-A"
+          },
+          "[\"MANAGEMENT_LOG\",\"object-B\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-B"
+          }
+        },
+        "evidence_refs": [
+          {
+            "governance_event_ref": "registered-evidence-A",
+            "subject_type": "EVENT",
+            "subject_ref": "synthetic-review-decision",
+            "system_of_record_ref": "fixture-record-store",
+            "artifact_ref": "evidence-A",
+            "artifact_version": "v1",
+            "artifact_digest": "be1ebc787335813a5ad3cd957c300c933bc00de39c9bcecdaeddd7fc746442d6",
+            "content_byte_length": 19
+          }
+        ],
+        "management_refs": [
+          {
+            "record_ref": "domain-A",
+            "units_received": 12
+          }
+        ],
+        "schema_ref": {
+          "schema_ref": "schema-A",
+          "record_kind": "string",
+          "matching_object_refs": [
+            "[\"MANAGEMENT_LOG\",\"object-A\"]"
+          ]
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "decision-role-evidence-with-domain-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D049"
+      ],
+      "instance": {
+        "object_refs": {
+          "[\"MANAGEMENT_LOG\",\"object-A\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-A"
+          },
+          "[\"MANAGEMENT_LOG\",\"object-B\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-B"
+          }
+        },
+        "evidence_refs": [
+          {
+            "governance_event_ref": "registered-evidence-A",
+            "subject_type": "EVENT",
+            "subject_ref": "synthetic-review-decision",
+            "system_of_record_ref": "fixture-record-store",
+            "artifact_ref": "evidence-A",
+            "artifact_version": "v1",
+            "content_byte_length": 19,
+            "units_received": 12
+          }
+        ],
+        "management_refs": [
+          {
+            "record_ref": "domain-A",
+            "units_received": 12
+          }
+        ],
+        "schema_ref": {
+          "schema_ref": "schema-A",
+          "record_kind": "string",
+          "matching_object_refs": [
+            "[\"MANAGEMENT_LOG\",\"object-A\"]"
+          ]
+        }
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "/evidence_refs/0",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        "/evidence_refs/0"
+      ]
+    },
+    {
+      "case_id": "decision-role-domain",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D050"
+      ],
+      "instance": {
+        "object_refs": {
+          "[\"MANAGEMENT_LOG\",\"object-A\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-A"
+          },
+          "[\"MANAGEMENT_LOG\",\"object-B\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-B"
+          }
+        },
+        "evidence_refs": [
+          {
+            "governance_event_ref": "registered-evidence-A",
+            "subject_type": "EVENT",
+            "subject_ref": "synthetic-review-decision",
+            "system_of_record_ref": "fixture-record-store",
+            "artifact_ref": "evidence-A",
+            "artifact_version": "v1",
+            "artifact_digest": "be1ebc787335813a5ad3cd957c300c933bc00de39c9bcecdaeddd7fc746442d6",
+            "content_byte_length": 19
+          }
+        ],
+        "management_refs": [
+          {
+            "record_ref": "domain-A",
+            "units_received": 12
+          }
+        ],
+        "schema_ref": {
+          "schema_ref": "schema-A",
+          "record_kind": "string",
+          "matching_object_refs": [
+            "[\"MANAGEMENT_LOG\",\"object-A\"]"
+          ]
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "decision-role-domain-with-schema-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D050"
+      ],
+      "instance": {
+        "object_refs": {
+          "[\"MANAGEMENT_LOG\",\"object-A\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-A"
+          },
+          "[\"MANAGEMENT_LOG\",\"object-B\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-B"
+          }
+        },
+        "evidence_refs": [
+          {
+            "governance_event_ref": "registered-evidence-A",
+            "subject_type": "EVENT",
+            "subject_ref": "synthetic-review-decision",
+            "system_of_record_ref": "fixture-record-store",
+            "artifact_ref": "evidence-A",
+            "artifact_version": "v1",
+            "artifact_digest": "be1ebc787335813a5ad3cd957c300c933bc00de39c9bcecdaeddd7fc746442d6",
+            "content_byte_length": 19
+          }
+        ],
+        "management_refs": [
+          {
+            "record_ref": "domain-A",
+            "record_kind": "string"
+          }
+        ],
+        "schema_ref": {
+          "schema_ref": "schema-A",
+          "record_kind": "string",
+          "matching_object_refs": [
+            "[\"MANAGEMENT_LOG\",\"object-A\"]"
+          ]
+        }
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "/management_refs/0",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        "/management_refs/0"
+      ]
+    },
+    {
+      "case_id": "decision-role-interpretation",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "polarity": "VALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D052"
+      ],
+      "instance": {
+        "object_refs": {
+          "[\"MANAGEMENT_LOG\",\"object-A\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-A"
+          },
+          "[\"MANAGEMENT_LOG\",\"object-B\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-B"
+          }
+        },
+        "evidence_refs": [
+          {
+            "governance_event_ref": "registered-evidence-A",
+            "subject_type": "EVENT",
+            "subject_ref": "synthetic-review-decision",
+            "system_of_record_ref": "fixture-record-store",
+            "artifact_ref": "evidence-A",
+            "artifact_version": "v1",
+            "artifact_digest": "be1ebc787335813a5ad3cd957c300c933bc00de39c9bcecdaeddd7fc746442d6",
+            "content_byte_length": 19
+          }
+        ],
+        "management_refs": [
+          {
+            "record_ref": "domain-A",
+            "units_received": 12
+          }
+        ],
+        "schema_ref": {
+          "schema_ref": "schema-A",
+          "record_kind": "string",
+          "matching_object_refs": [
+            "[\"MANAGEMENT_LOG\",\"object-A\"]"
+          ]
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "decision-role-interpretation-with-evidence-material",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "polarity": "INVALID",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D052"
+      ],
+      "instance": {
+        "object_refs": {
+          "[\"MANAGEMENT_LOG\",\"object-A\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-A"
+          },
+          "[\"MANAGEMENT_LOG\",\"object-B\"]": {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "object-B"
+          }
+        },
+        "evidence_refs": [
+          {
+            "governance_event_ref": "registered-evidence-A",
+            "subject_type": "EVENT",
+            "subject_ref": "synthetic-review-decision",
+            "system_of_record_ref": "fixture-record-store",
+            "artifact_ref": "evidence-A",
+            "artifact_version": "v1",
+            "artifact_digest": "be1ebc787335813a5ad3cd957c300c933bc00de39c9bcecdaeddd7fc746442d6",
+            "content_byte_length": 19
+          }
+        ],
+        "management_refs": [
+          {
+            "record_ref": "domain-A",
+            "units_received": 12
+          }
+        ],
+        "schema_ref": {
+          "schema_ref": "schema-A",
+          "record_kind": "string",
+          "artifact_digest": "be1ebc787335813a5ad3cd957c300c933bc00de39c9bcecdaeddd7fc746442d6"
+        }
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "/schema_ref",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        "/schema_ref"
+      ]
+    }
+  ]
+}

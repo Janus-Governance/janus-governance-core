@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/catalog-structure-v1.schema.json",
+  "title": "Janus Core conformance requirements inventory structure",
+  "description": "Validates the candidate inventory structure. The dependency-free runner checks citations, cross-file reciprocity and derived coverage.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "catalog_scope",
+    "normative_source",
+    "lexical_must_occurrence_count",
+    "parent_occurrences",
+    "declarative_constraint_count",
+    "lexical_atomic_requirement_count",
+    "atomic_requirement_count",
+    "requirements",
+    "anti_reinterpretation_rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "janus-core-conformance-requirements-v1"
+    },
+    "catalog_id": {
+      "type": "string"
+    },
+    "catalog_scope": {
+      "const": "CORE_V0_2_DRAFT_CANDIDATE_B4_A"
+    },
+    "normative_source": {
+      "type": "object",
+      "required": [
+        "path",
+        "commit",
+        "sha256",
+        "status",
+        "base_commit"
+      ],
+      "properties": {
+        "path": {
+          "const": "core/lite/JANUS_CORE_LITE_v0.2.md"
+        },
+        "commit": {
+          "type": "null"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "const": "Draft"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      }
+    },
+    "lexical_must_occurrence_count": {
+      "const": 24
+    },
+    "parent_occurrences": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24
+    },
+    "declarative_constraint_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "lexical_atomic_requirement_count": {
+      "type": "integer",
+      "minimum": 24
+    },
+    "atomic_requirement_count": {
+      "type": "integer",
+      "minimum": 25
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 23,
+      "items": {
+        "type": "object",
+        "required": [
+          "requirement_id",
+          "source_path",
+          "core_commit",
+          "core_sha256",
+          "section_anchor",
+          "exact_quote",
+          "line_span",
+          "clause_sha256",
+          "modality",
+          "subject",
+          "condition",
+          "atomic_predicate",
+          "governed_object",
+          "verification_class",
+          "implementation_status",
+          "schema_refs",
+          "positive_fixture_refs",
+          "negative_fixture_refs",
+          "test_refs",
+          "stateful_positive_scenario_refs",
+          "stateful_negative_scenario_refs",
+          "stateful_test_refs",
+          "stateful_coverage_markers",
+          "coverage_status",
+          "dependencies_adapters",
+          "ambiguity_notes",
+          "explicit_non_goals",
+          "verification_classes",
+          "constraint_family"
+        ],
+        "properties": {
+          "requirement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_path": {
+            "const": "core/lite/JANUS_CORE_LITE_v0.2.md"
+          },
+          "core_commit": {
+            "type": "null"
+          },
+          "core_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "section_anchor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exact_quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line_span": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "clause_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "modality": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "atomic_predicate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "governed_object": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_class": {
+            "type": "string",
+            "minLength": 1
+          },
+          "implementation_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "schema_refs": {
+            "$ref": "#/$defs/stringList"
+          },
+          "positive_fixture_refs": {
+            "$ref": "#/$defs/stringList"
+          },
+          "negative_fixture_refs": {
+            "$ref": "#/$defs/stringList"
+          },
+          "test_refs": {
+            "$ref": "#/$defs/stringList"
+          },
+          "stateful_positive_scenario_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "stateful_negative_scenario_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "stateful_test_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "stateful_coverage_markers": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "STATEFUL_SCENARIO_COVERED",
+                "STATEFUL_PROJECTION_COVERED"
+              ]
+            }
+          },
+          "coverage_status": {
+            "$ref": "#/$defs/stringList"
+          },
+          "dependencies_adapters": {
+            "$ref": "#/$defs/stringList"
+          },
+          "ambiguity_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/stringList"
+              }
+            ]
+          },
+          "explicit_non_goals": {
+            "$ref": "#/$defs/stringList"
+          },
+          "verification_classes": {
+            "$ref": "#/$defs/stringList"
+          },
+          "constraint_family": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "anti_reinterpretation_rules": {
+      "type": "array",
+      "minItems": 13
+    }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

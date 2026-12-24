@@ -1,0 +1,170 @@
+{
+  "schema_version": "janus-core-conformance-schema-manifest-v1",
+  "profile": "CORE_LITE_V0_2_TEST_VECTOR_PROFILE",
+  "authority_boundary": "Janus JSON conformance test-vector profile subordinate to Core Lite v0.2. Not a universal Core serialization, new canonical semantics, replacement for Core, runtime contract, Framework identity or competence resolver, or proof of conformance.",
+  "json_schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "schemas": [
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json",
+      "path": "schemas/accountability-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "1e99b4a315a5dd328ffa062dd9b8e413b0711170f6d44f2a0e5fd7297b9728d0",
+      "size_bytes": 1818
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/audit-event.schema.json",
+      "path": "schemas/audit-event.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "2c0a856517f5314da5595ebf268a8179d7876544ee9c136f1bf94d01c937f92b",
+      "size_bytes": 820
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/audit-finding-record.schema.json",
+      "path": "schemas/audit-finding-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "5fec343e3a6f2e25f72e8d5cb2af08dce1ad1272a53705aa8ad0babf5c1e8181",
+      "size_bytes": 818
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+      "path": "schemas/canonical-schema-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "cdc1aa57bb19ee4492f4193c755f763b91530cdfbc210db53e8bff08c224c20a",
+      "size_bytes": 1208
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+      "path": "schemas/decision-role-review.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "85586bdfe0a5c8f41b077613f8ee4697344fb4c68b988fa1c088a9de75d78000",
+      "size_bytes": 2394
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/derived-e-minus-material.schema.json",
+      "path": "schemas/derived-e-minus-material.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "0d275087b8095547c503bbbf47a3b9b757926b3241f9a6860ab2f26995d36f54",
+      "size_bytes": 1330
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/deterministic-search-scope.schema.json",
+      "path": "schemas/deterministic-search-scope.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "20d3502f10c2e8c4a90898280c2beacc3324cb91946f19aea2ae818a7e9efc18",
+      "size_bytes": 2300
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/expectation.schema.json",
+      "path": "schemas/expectation.schema.json",
+      "role": "PROJECTION_ONLY",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "526bdf1fed8004c3dcb49b4c2418aefcbe639aafe573f4501f2f615e814d9e0e",
+      "size_bytes": 1096
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/human-decision.schema.json",
+      "path": "schemas/human-decision.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "dcee1d1efc4fe8a227253f6a7b810f4741253cd72cfcd274bb0a190e1e7beab3",
+      "size_bytes": 2241
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json",
+      "path": "schemas/management-inventory-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "070109e6df562c9844ccbace8a11383d8ae63cf9d578659b60d5e064ac9fb47e",
+      "size_bytes": 1734
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/omission-detected.schema.json",
+      "path": "schemas/omission-detected.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "ce76b68290f1165eb90e8af80e07bba074d9948e4aa6c6a73eeef8f885737e20",
+      "size_bytes": 2331
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/profile-defs.schema.json",
+      "path": "schemas/profile-defs.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "2ba03e788e8199f7bfa5490d1e1ce5f80b50459e97c6b6e8e26170e76937f118",
+      "size_bytes": 874
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/qualified-omission-references.schema.json",
+      "path": "schemas/qualified-omission-references.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "ed0fff4af3cce70ca92eda4f4d8a781e584f35cfdf49a54b8cf2e4347194e77d",
+      "size_bytes": 2208
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/recorded-e-plus-material.schema.json",
+      "path": "schemas/recorded-e-plus-material.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "617cffbd1947a41b3d07e42ff16fa76a972326d52d12a9da1479318a6e3c6b01",
+      "size_bytes": 1209
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/search-scope.schema.json",
+      "path": "schemas/search-scope.schema.json",
+      "role": "PROJECTION_ONLY",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "430cd279d3a0065302e6e1d7814928cf33f03e2c8e36433691a8439241f21f4c",
+      "size_bytes": 928
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/timed-decision-record.schema.json",
+      "path": "schemas/timed-decision-record.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "75e58070fa40d1be6f6277ba862a9cd8f9fff277ab0f9365ae48e95ff62ebf0d",
+      "size_bytes": 825
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/timed-search-observation.schema.json",
+      "path": "schemas/timed-search-observation.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "ef66e4d34bac9cb46bf77968c44a6b2e4750b91fd79558095cb0735af918d157",
+      "size_bytes": 898
+    },
+    {
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json",
+      "path": "schemas/versioned-e-minus-expectation.schema.json",
+      "role": "STRUCTURAL_PROFILE",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "algorithm": "sha256",
+      "digest": "da4ed87870c6de83e22c2a54bbbbaa404d91b03521bfb14023a14cf90b585375",
+      "size_bytes": 1765
+    }
+  ]
+}

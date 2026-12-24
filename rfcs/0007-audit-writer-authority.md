@@ -2,72 +2,24 @@
 
 Status: Draft  
 Author: Martín Nicolás Sánchez Morales  
-Created: 2026  
-Aligned with: Core Lite v0.2  
-Canonical specification: `core/lite/JANUS_CORE_LITE_v0.2.md`
+Created: 2026
 
----
+This nonnormative Draft is subordinate to Core Lite v0.2.
 
-## Authority and scope
+## Exclusive writer
 
-Core Lite v0.2 is the primary normative authority. This Draft explains the
-exclusive technical writer boundary. References to other Draft RFCs are
-informative and do not define the writer's authority.
+The Audit Writer is the only mechanism authorized to append canonical governance events to `AUDIT_LOG`. Implementations must prevent direct or alternate writes that bypass it.
 
----
+## Core responsibilities
 
-## Summary
+The writer prevents bypass and is the exclusive canonical appender. It incorporates accepted records into append-only history under the applicable canonical event rules.
 
-An authorized Audit Writer is the exclusive mechanism for appending governance
-events to `AUDIT_LOG`. It records and validates events; it does not decide,
-originate human authority, or write to the other canonical logs.
+For `HUMAN_DECISION`, the writer rejects incorporation when canonical `object_refs` do not resolve against previously incorporated history. It otherwise incorporates a record of a prior human act. It does not originate the decision, resolve competence, infer authority, or substitute automation for the human.
 
----
+## Draft Framework extension
 
-## Specification
-
-### Exclusive writer
-
-All governance events appended to `AUDIT_LOG` must be written exclusively
-through an authorized Audit Writer. Direct writes that bypass it must be
-prevented.
-
-The Audit Writer validates the applicable canonical event contract, stable
-identity, mandatory references, and append-only conditions before
-incorporation. A rejected write is a technical rejection; it is not a
-`HUMAN_DECISION` and does not create human authority.
-
-### Human decision boundary
-
-For `HUMAN_DECISION`, the Audit Writer validates and incorporates a record of a
-prior human act. It must not originate, infer, simulate, or substitute for that
-act. The responsible authority is identified by `actor_ref`, not by the
-technical writer.
-
-If mandatory `object_refs` do not resolve against already incorporated history,
-the Audit Writer prevents incorporation. It does not repair the decision by
-inventing objects or evidence.
-
-### Log boundary and append-only behavior
-
-The Audit Writer appends only to `AUDIT_LOG`; it does not modify
-`MANAGEMENT_LOG` or `SCHEMA_LOG`. Corrections to domain activity are appended to
-`MANAGEMENT_LOG`; schema corrections or evolution are appended to
-`SCHEMA_LOG`; governance corrections are appended to `AUDIT_LOG` with a
-resolvable backward reference.
-
-Prior events are never overwritten or deleted.
-
----
+A noncanonical Framework profile may assign broader structural checks for event-specific fields, timestamps, reference sets, or qualified E− support. Those proposed checks are not universal Audit Writer duties under Core Lite v0.2, and they cannot turn an unqualified absence into E− or create human authority.
 
 ## Security considerations
 
-The authority boundary must be enforced at the storage or transport surface and
-must prevent bypass, event forgery, unresolved mandatory references, mutation
-of history, and autonomous creation of human authority.
-
----
-
-## License
-
-MIT License
+Controls should address bypass, unauthorized injection, ambiguous authority, unresolved references, and post-write mutation.

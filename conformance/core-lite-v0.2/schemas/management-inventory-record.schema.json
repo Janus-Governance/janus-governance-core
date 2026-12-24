@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/management-inventory-record.schema.json",
+  "title": "Management inventory receipt and adjustment",
+  "$comment": "Concrete in-memory test profile of material stored or interpreted by the Core harness.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "sku",
+    "warehouse_ref"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "INVENTORY_RECEIPT",
+        "INVENTORY_ADJUSTMENT"
+      ]
+    },
+    "sku": {
+      "type": "string",
+      "minLength": 1
+    },
+    "warehouse_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "INVENTORY_RECEIPT"
+          }
+        },
+        "required": [
+          "event_type"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "required": [
+          "units_received"
+        ],
+        "type": "object",
+        "properties": {
+          "units_received": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "INVENTORY_ADJUSTMENT"
+          }
+        },
+        "required": [
+          "event_type"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "required": [
+          "units_delta"
+        ],
+        "type": "object",
+        "properties": {
+          "units_delta": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ]
+}

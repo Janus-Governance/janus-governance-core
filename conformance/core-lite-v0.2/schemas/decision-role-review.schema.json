@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/decision-role-review.schema.json",
+  "title": "Synthetic review of a recorded decision",
+  "$comment": "In-memory reviewer output from the conformance fixture only. A review uses resolved material from separate roles and never conveys human authority.",
+  "type": "object",
+  "properties": {
+    "object_refs": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^.+$": {
+          "type": "object",
+          "properties": {
+            "origin_log": {
+              "type": "string",
+              "minLength": 1
+            },
+            "identity": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "origin_log",
+            "identity"
+          ]
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "artifact_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "artifact_ref",
+          "artifact_digest"
+        ]
+      }
+    },
+    "management_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "units_received": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "record_ref",
+          "units_received"
+        ]
+      }
+    },
+    "schema_ref": {
+      "type": "object",
+      "properties": {
+        "schema_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_kind": {
+          "enum": [
+            "string",
+            "number"
+          ]
+        },
+        "matching_object_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "schema_ref",
+        "record_kind",
+        "matching_object_refs"
+      ]
+    }
+  },
+  "required": [
+    "object_refs",
+    "evidence_refs",
+    "management_refs",
+    "schema_ref"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "janus-core-conformance-fixtures-v1",
+  "fixture_family": "CANONICAL_STORAGE_ACCOUNTABILITY",
+  "cases": [
+    {
+      "case_id": "accountability-bound-act",
+      "polarity": "VALID",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D014"
+      ],
+      "instance": {
+        "event_id": "synthetic-accountability-decision",
+        "actor_ref": "opaque-actor",
+        "scope_ref": "opaque-scope",
+        "occurred_at": "2026-11-08T00:00:01Z",
+        "object_refs": [
+          {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "synthetic-accountable-object"
+          }
+        ],
+        "attributed_act": "Authorize the inventory correction for the synthetic stock record",
+        "act_evidence": {
+          "governance_event_ref": "synthetic-accountability-decision:synthetic-act",
+          "subject_type": "EVENT",
+          "subject_ref": "synthetic-accountability-decision",
+          "system_of_record_ref": "synthetic-accountability-archive",
+          "artifact_ref": "synthetic-accountability-act",
+          "artifact_version": "v1",
+          "artifact_digest": "108a0b7b136910151d1ca54b7e4cce2ad8e7f4311cc1c4c5d9f2f7c429b659aa",
+          "content_byte_length": 334
+        }
+      },
+      "expected_keyword": null,
+      "expected_instance_path": null,
+      "expected_schema_path_predicate": "NO_ERRORS",
+      "allowed_keywords": [],
+      "allowed_instance_paths": []
+    },
+    {
+      "case_id": "accountability-missing-act-link",
+      "polarity": "INVALID",
+      "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D014"
+      ],
+      "instance": {
+        "event_id": "synthetic-accountability-decision",
+        "actor_ref": "opaque-actor",
+        "scope_ref": "opaque-scope",
+        "occurred_at": "2026-11-08T00:00:01Z",
+        "object_refs": [
+          {
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "synthetic-accountable-object"
+          }
+        ],
+        "attributed_act": "Authorize the inventory correction for the synthetic stock record",
+        "act_evidence": {
+          "governance_event_ref": "synthetic-accountability-decision:synthetic-act",
+          "subject_type": "EVENT",
+          "subject_ref": "synthetic-accountability-decision",
+          "system_of_record_ref": "synthetic-accountability-archive",
+          "artifact_ref": "synthetic-accountability-act",
+          "artifact_version": "v1",
+          "content_byte_length": 334
+        }
+      },
+      "expected_keyword": "required",
+      "expected_instance_path": "/act_evidence",
+      "expected_schema_path_predicate": "ENDS_WITH:/required",
+      "allowed_keywords": [
+        "required"
+      ],
+      "allowed_instance_paths": [
+        "/act_evidence"
+      ]
+    }
+  ]
+}

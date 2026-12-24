@@ -1,0 +1,3547 @@
+{
+  "schema_version": "janus-stateful-history-reference-cases-v1",
+  "manifest_ref": "JN-CORE-LITE-0_2-STATEFUL-HISTORY-REFERENCE-001",
+  "scenario_count": 95,
+  "omission_foundation_preconditions": {
+    "authorized_audit_writer_refs": ["writer-tech-1"],
+    "reference_aliases": [],
+    "constitutive_evaluations": [{
+      "profile_version": "E_MINUS_CONSTITUTIVE_TEST_PROFILE_V1",
+      "evaluation_ref": "evaluation-1",
+      "observation_ref": "observation-1",
+      "expectation_ref": "expected-record-1",
+      "expectation_version": "v1",
+      "scope_ref": "scope-1",
+      "scope_version": "v1",
+      "snapshot": {
+        "snapshot_ref": "snapshot-observation-1",
+        "version": "v1",
+        "predecessor_snapshot_refs": [{"snapshot_ref": "snapshot-expectation-1", "version": "v1", "digest": "5387146da77871a873c2ac55e8ca233ad56b9605bcd87b366445c3509960ec5b"}],
+        "sources": [{
+          "source_ref": "MANAGEMENT_LOG",
+          "complete_through_ordinal": 50,
+          "records": [
+            {"identity": "noise-1", "ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}},
+            {"identity": "after-cutoff-match", "ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}
+          ]
+        }]
+      },
+      "prior_snapshots": [{
+        "snapshot_ref": "snapshot-expectation-1",
+        "version": "v1",
+        "digest": "5387146da77871a873c2ac55e8ca233ad56b9605bcd87b366445c3509960ec5b",
+        "expectation_records": [{
+          "expectation_ref": "expected-record-1",
+          "expectation_version": "v1",
+          "record_position": {"source_ref": "POLICY_LOG", "ordinal": 10},
+          "provenance_ref": "policy-source-1",
+          "provenance_version": "v1",
+          "expectation_material_digest": "8630a9a13adfdbdc1ce85fec0642574a9a4fdbb3de332dddd913a7cef2834aca"
+        }]
+      }],
+      "expectations": [{
+        "expectation_ref": "expected-record-1",
+        "version": "v1",
+        "referenceable": true,
+        "registered_snapshot_ref": "snapshot-expectation-1",
+        "registered_snapshot_version": "v1",
+        "record_position": {"source_ref": "POLICY_LOG", "ordinal": 10},
+        "provenance_ref": "policy-source-1",
+        "provenance_version": "v1",
+        "temporal_applicability": {"source_ref": "MANAGEMENT_LOG", "from_ordinal": 10, "through_ordinal": 100},
+        "due": {"kind": "SOURCE_LOCAL_ORDINAL_AT_LEAST_V1", "source_ref": "MANAGEMENT_LOG", "ordinal": 20}
+      }],
+      "provenance_artifacts": [{"provenance_ref": "policy-source-1", "version": "v1", "digest": "provenance-digest-1"}],
+      "scopes": [{
+        "scope_ref": "scope-1",
+        "version": "v1",
+        "sources": [{"source_ref": "MANAGEMENT_LOG", "window": {"from_ordinal": 10, "through_ordinal": 40}, "cutoff_ordinal": 40}],
+        "subject_ref": "subject-1",
+        "filters": {"record_kind": "expected-kind"},
+        "procedure_ref": "procedure-1",
+        "procedure_version": "v1",
+        "schema_ref": "schema-context-1",
+        "schema_version": "v1",
+        "schema_context_refs": ["schema-context-1"]
+      }],
+      "procedures": [{"procedure_ref": "procedure-1", "version": "v1", "kind": "EXACT_SUBJECT_AND_FILTERS_V1"}],
+      "schema_history": [{"schema_context_ref": "schema-context-1", "version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "digest": "b296fa7986ba90b9e6dc987137dbf16be274510923fde1829b1bf438abaf89b0"}]
+    }],
+    "evidence_artifacts": [{
+      "evidence_ref": "observation-1",
+      "version": "v1",
+      "resolvable": true,
+      "immutable": true,
+      "artifact_class": "CONSTITUTIVE_OBSERVATION",
+      "digest": "2e15c4c5f5082917944a37625fbebba103420d9ca79aa7d421925b4837e9e51a"
+    }]
+  },
+  "omission_foundation_event": {
+    "event_type": "OMISSION_DETECTED",
+    "event_id": "omission-event-template",
+    "evaluation_ref": "evaluation-1",
+    "schema_ref": "schema-context-1",
+    "recorded_at": "2026-11-08T00:00:00Z"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "append-management-record",
+      "classification": "POSITIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "management-1",
+              "payload": {
+                "record_type": "PROPOSAL"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L002-A01",
+        "JN-CORE-0_2-REQ-L003-A01"
+      ]
+    },
+    {
+      "scenario_id": "append-schema-record",
+      "classification": "POSITIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "schema-1",
+              "payload": {
+                "record_type": "SCHEMA_VERSION"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L002-A02"
+      ]
+    },
+    {
+      "scenario_id": "append-external-human-decision",
+      "classification": "POSITIVE_PROJECTION",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "proposal-1",
+              "payload": {
+                "record_type": "PROPOSAL"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-candidate",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-candidate",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "proposal-1"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": ["JN-CORE-0_2-REQ-L002-A03", "JN-CORE-0_2-REQ-L014-A01", "JN-CORE-0_2-REQ-D033", "JN-CORE-0_2-REQ-D106"],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      }
+    },
+    {
+      "scenario_id": "reject-reset",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "reset-management-prior",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "reset-schema-prior",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "reset-audit-prior",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "reset-audit-prior",
+                "actor_ref": "opaque-actor",
+                "scope_ref": "opaque-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "reset-management-prior"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "RESET",
+            "log": "MANAGEMENT_LOG"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "FORBIDDEN_MUTATION",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "RESET",
+            "log": "SCHEMA_LOG"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "FORBIDDEN_MUTATION",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "RESET",
+            "log": "AUDIT_LOG"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "FORBIDDEN_MUTATION",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L002-A01",
+        "JN-CORE-0_2-REQ-L002-A02",
+        "JN-CORE-0_2-REQ-L002-A03"
+      ]
+    },
+    {
+      "scenario_id": "reject-replace",
+      "classification": "POSITIVE_NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "reject-replace-prior-object",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "governance-event-replace-target",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "governance-event-replace-target",
+                "actor_ref": "opaque-actor",
+                "scope_ref": "opaque-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "reject-replace-prior-object"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "REPLACE",
+            "log": "AUDIT_LOG",
+            "identity": "governance-event-replace-target"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "FORBIDDEN_MUTATION",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L004-A01",
+        "JN-CORE-0_2-REQ-D024"
+      ]
+    },
+    {
+      "scenario_id": "reject-delete",
+      "classification": "POSITIVE_NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "reject-delete-prior-object",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "audit-1",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "audit-1",
+                "actor_ref": "opaque-actor",
+                "scope_ref": "opaque-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "reject-delete-prior-object"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "DELETE",
+            "log": "AUDIT_LOG",
+            "identity": "audit-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "FORBIDDEN_MUTATION",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D023"
+      ]
+    },
+    {
+      "scenario_id": "reject-duplicate-identity",
+      "classification": "NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "duplicate",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "duplicate",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "IDENTITY_ALREADY_USED_IN_LOG",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L003-A01",
+        "JN-CORE-0_2-REQ-L003-A02",
+        "JN-CORE-0_2-REQ-L003-A03"
+      ]
+    },
+    {
+      "scenario_id": "rejected-identity-remains-available",
+      "classification": "POSITIVE_NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "retry-token",
+            "object_refs": [
+              {
+                "origin_log": "MANAGEMENT_LOG",
+                "identity": "missing",
+                "ref_type": "CANONICAL"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "retry-token",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L003-A03"
+      ]
+    },
+    {
+      "scenario_id": "same-token-isolated-across-logs",
+      "classification": "POSITIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "shared-token",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "shared-token",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L003-A02"
+      ]
+    },
+    {
+      "scenario_id": "append-correction-with-back-reference",
+      "classification": "POSITIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "original",
+              "payload": {
+                "record_type": "PROPOSAL"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "correction",
+              "payload": {
+                "kind": "CORRECTION",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "original"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "supersession",
+              "payload": {
+                "kind": "SUPERSESSION",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "correction"
+                },
+                "occurred_at": "2000-01-01T00:00:00Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "void",
+              "payload": {
+                "kind": "VOID",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "supersession"
+                },
+                "occurred_at": "1900-01-01T00:00:00Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L004-A01",
+        "JN-CORE-0_2-REQ-L005-A01"
+      ]
+    },
+    {
+      "scenario_id": "resolve-prior-object-reference",
+      "classification": "POSITIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "management-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "schema-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-references-prior-targets",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-references-prior-targets",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "management-target",
+                    "ref_type": "CANONICAL"
+                  },
+                  {
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "schema-target",
+                    "ref_type": "CANONICAL"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": ["JN-CORE-0_2-REQ-L013-A01", "JN-CORE-0_2-REQ-D015", "JN-CORE-0_2-REQ-D016", "JN-CORE-0_2-REQ-D022", "JN-CORE-0_2-REQ-D042", "JN-CORE-0_2-REQ-D043-A", "JN-CORE-0_2-REQ-D043-B", "JN-CORE-0_2-REQ-D044", "JN-CORE-0_2-REQ-D045", "JN-CORE-0_2-REQ-D055"]
+    },
+    {
+      "scenario_id": "reject-unresolved-reference",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-unresolved-general",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-unresolved-general",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "absent",
+                    "ref_type": "CANONICAL"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L013-A01"
+      ]
+    },
+    {
+      "scenario_id": "reject-future-reference",
+      "classification": "NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "origin_log": "MANAGEMENT_LOG",
+            "identity": "referrer",
+            "object_refs": [
+              {
+                "origin_log": "MANAGEMENT_LOG",
+                "identity": "future-target",
+                "ref_type": "CANONICAL"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "future-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "scenario_id": "reject-self-reference",
+      "classification": "NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "origin_log": "SCHEMA_LOG",
+            "identity": "self",
+            "object_refs": [
+              {
+                "origin_log": "SCHEMA_LOG",
+                "identity": "self",
+                "ref_type": "CANONICAL"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "SELF_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "scenario_id": "reject-duplicate-target-aliases",
+      "classification": "NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "canonical-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "object_refs": [
+              {
+                "ref_type": "CANONICAL",
+                "origin_log": "MANAGEMENT_LOG",
+                "identity": "canonical-target"
+              },
+              {
+                "ref_type": "ALIAS",
+                "alias": "canonical-target-alias"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "DUPLICATE_TARGET",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D044",
+        "JN-CORE-0_2-REQ-D045"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [],
+        "reference_aliases": [
+          {
+            "alias": "canonical-target-alias",
+            "target": {
+              "ref_type": "CANONICAL",
+              "origin_log": "MANAGEMENT_LOG",
+              "identity": "canonical-target"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "reject-automatic-human-decision-origin",
+      "classification": "POSITIVE_NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "human-decision-origin-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "externally-supplied-human-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "externally-supplied-human-decision",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "human-decision-origin-target"}],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"},
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "ORIGINATE_HUMAN_DECISION",
+            "candidate": {
+              "event_type": "HUMAN_DECISION",
+              "event_id": "writer-origin-attempt",
+              "actor_ref": "opaque-actor-ref",
+              "scope_ref": "opaque-scope-ref",
+              "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "human-decision-origin-target"}],
+              "occurred_at": "2026-11-07T12:00:00Z",
+              "recorded_at": "2026-11-07T12:00:01Z"
+            }
+          },
+          "context": {"channel": "DIRECT", "writer_ref": "writer-tech-1"},
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_BYPASS",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "ORIGINATE_HUMAN_DECISION",
+            "candidate": {
+              "event_type": "HUMAN_DECISION",
+              "event_id": "writer-origin-attempt",
+              "actor_ref": "opaque-actor-ref",
+              "scope_ref": "opaque-scope-ref",
+              "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "human-decision-origin-target"}],
+              "occurred_at": "2026-11-07T12:00:00Z",
+              "recorded_at": "2026-11-07T12:00:01Z"
+            }
+          },
+          "context": {"channel": "AUDIT_WRITER", "writer_ref": "unknown-writer"},
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_NOT_AUTHORIZED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "ORIGINATE_HUMAN_DECISION",
+            "candidate": {
+              "event_type": "HUMAN_DECISION",
+              "event_id": "writer-origin-attempt",
+              "actor_ref": "opaque-actor-ref",
+              "scope_ref": "opaque-scope-ref",
+              "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "human-decision-origin-target"}],
+              "occurred_at": "2026-11-07T12:00:00Z",
+              "recorded_at": "2026-11-07T12:00:01Z"
+            }
+          },
+          "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"},
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_HUMAN_ORIGINATION_FORBIDDEN",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": ["JN-CORE-0_2-REQ-L011-A01"],
+      "preconditions": {
+        "authorized_audit_writer_refs": ["writer-tech-1"],
+        "reference_aliases": []
+      }
+    },
+    {
+      "scenario_id": "governance-evaluation-flow-cannot-originate-human-decision",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D105"],
+      "foundation_profile": "E_MINUS_OMISSION_V1",
+      "steps": [
+        {
+          "operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "flow-human-origin-target", "payload": {}}},
+          "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}
+        },
+        {
+          "operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "flow-qualified-omission"},
+          "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"},
+          "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}
+        },
+        {
+          "operation": {
+            "omission_event_profile": "QUALIFIED_E_MINUS_V1",
+            "log": "AUDIT_LOG",
+            "identity": "flow-human-origin-attempt",
+            "payload_overrides": {
+              "event_type": "HUMAN_DECISION",
+              "actor_ref": "opaque-actor-ref",
+              "scope_ref": "opaque-scope-ref",
+              "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "flow-human-origin-target"}],
+              "occurred_at": "2026-11-07T12:00:00Z",
+              "recorded_at": "2026-11-07T12:00:01Z"
+            }
+          },
+          "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"},
+          "expected": {"accepted": false, "code": "GOVERNANCE_FLOW_HUMAN_ORIGINATION_FORBIDDEN", "history_delta": 0, "before_equals_after": true}
+        }
+      ]
+    },
+    {
+      "scenario_id": "reject-human-decision-wrong-log",
+      "classification": "NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "wrong-log-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "wrong-log-decision",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "opaque-target"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "HUMAN_DECISION_WRONG_LOG",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D033"
+      ]
+    },
+    {
+      "scenario_id": "reject-unauthorized-audit-writer",
+      "classification": "NEGATIVE_PROJECTION",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "proposal-1",
+              "payload": {
+                "record_type": "PROPOSAL"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-candidate",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-candidate",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "proposal-1"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-unlisted"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_NOT_AUTHORIZED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      }
+    },
+    {
+      "scenario_id": "reject-direct-audit-writer-bypass",
+      "classification": "NEGATIVE_PROJECTION",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "proposal-1",
+              "payload": {
+                "record_type": "PROPOSAL"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-candidate",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-candidate",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "proposal-1"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "DIRECT",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_BYPASS",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      }
+    },
+    {
+      "scenario_id": "reject-audit-writer-unresolved-reference",
+      "classification": "NEGATIVE_PROJECTION",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-unresolved",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-unresolved",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "missing-target"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L014-A01"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      }
+    },
+    {
+      "scenario_id": "reject-audit-writer-future-reference",
+      "classification": "NEGATIVE_PROJECTION",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-future",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-future",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "future-target"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "future-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      }
+    },
+    {
+      "scenario_id": "reject-audit-writer-self-reference",
+      "classification": "NEGATIVE_PROJECTION",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-self",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-self",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "AUDIT_LOG",
+                    "identity": "decision-self"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "SELF_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D055"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      }
+    },
+    {
+      "scenario_id": "reject-audit-writer-wrong-log",
+      "classification": "NEGATIVE_PROJECTION",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "decision-wrong-log",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-wrong-log",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "opaque-target"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "HUMAN_DECISION_WRONG_LOG",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      }
+    },
+    {
+      "scenario_id": "reject-audit-writer-duplicate-target-aliases",
+      "classification": "NEGATIVE_PROJECTION",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "audit-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-duplicate",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-duplicate",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "audit-target"
+                  },
+                  {
+                    "ref_type": "ALIAS",
+                    "alias": "proposal-alias"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "DUPLICATE_TARGET",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D044",
+        "JN-CORE-0_2-REQ-D045"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": [
+          {
+            "alias": "proposal-alias",
+            "target": {
+              "ref_type": "CANONICAL",
+              "origin_log": "MANAGEMENT_LOG",
+              "identity": "audit-target"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "reject-revision-without-back-reference",
+      "classification": "NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "correction-object-ref-only",
+              "payload": {
+                "kind": "CORRECTION",
+                "object_refs": []
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "REVISION_REQUIRES_ANTECEDENT_REF",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "supersession-no-antecedent",
+              "payload": {
+                "kind": "SUPERSESSION"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "REVISION_REQUIRES_ANTECEDENT_REF",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "void-no-antecedent",
+              "payload": {
+                "kind": "VOID"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "REVISION_REQUIRES_ANTECEDENT_REF",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L005-A01"
+      ]
+    },
+    {
+      "scenario_id": "reject-wrong-origin-log",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "origin-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-wrong-origin",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-wrong-origin",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [
+                  {
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "origin-target",
+                    "ref_type": "CANONICAL"
+                  }
+                ],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D042",
+        "JN-CORE-0_2-REQ-D043-A",
+        "JN-CORE-0_2-REQ-D043-B"
+      ]
+    },
+    {
+      "scenario_id": "resolve-valid-alias",
+      "classification": "POSITIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [],
+        "reference_aliases": [
+          {
+            "alias": "target-alias",
+            "target": {
+              "ref_type": "CANONICAL",
+              "origin_log": "SCHEMA_LOG",
+              "identity": "alias-target"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "alias-target",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "object_refs": [
+              {
+                "ref_type": "ALIAS",
+                "alias": "target-alias"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": true,
+            "code": "REFERENCES_RESOLVED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D043-A",
+        "JN-CORE-0_2-REQ-D043-B"
+      ]
+    },
+    {
+      "scenario_id": "reject-missing-alias",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "object_refs": [
+              {
+                "ref_type": "ALIAS",
+                "alias": "missing-alias"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "ALIAS_NOT_FOUND",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "scenario_id": "reject-alias-chain",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [],
+        "reference_aliases": [
+          {
+            "alias": "alias-one",
+            "target": {
+              "ref_type": "ALIAS",
+              "alias": "alias-two"
+            }
+          },
+          {
+            "alias": "alias-two",
+            "target": {
+              "ref_type": "CANONICAL",
+              "origin_log": "MANAGEMENT_LOG",
+              "identity": "target"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "object_refs": [
+              {
+                "ref_type": "ALIAS",
+                "alias": "alias-one"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "ALIAS_CHAIN_FORBIDDEN",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "scenario_id": "reject-alias-cycle",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [],
+        "reference_aliases": [
+          {
+            "alias": "alias-one",
+            "target": {
+              "ref_type": "ALIAS",
+              "alias": "alias-two"
+            }
+          },
+          {
+            "alias": "alias-two",
+            "target": {
+              "ref_type": "ALIAS",
+              "alias": "alias-one"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "object_refs": [
+              {
+                "ref_type": "ALIAS",
+                "alias": "alias-one"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "ALIAS_CYCLE_FORBIDDEN",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "scenario_id": "reject-alias-shadowing",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [],
+        "reference_aliases": [
+          {
+            "alias": "shadow-token",
+            "target": {
+              "ref_type": "CANONICAL",
+              "origin_log": "MANAGEMENT_LOG",
+              "identity": "target"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "shadow-token",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "ALIAS_SHADOWING_FORBIDDEN",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "scenario_id": "reject-revision-unresolved-antecedent",
+      "classification": "NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "correction-missing",
+              "payload": {
+                "kind": "CORRECTION",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "missing"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L005-A01"
+      ]
+    },
+    {
+      "scenario_id": "reject-revision-future-antecedent",
+      "classification": "NEGATIVE",
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "correction-future",
+              "payload": {
+                "kind": "CORRECTION",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "future-antecedent"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "future-antecedent",
+              "payload": {}
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        }
+      ],
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L005-A01"
+      ]
+    },
+    {
+      "scenario_id": "reject-writer-registry-override",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "registry-context-override",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "registry-context-override",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1",
+            "authorized_audit_writer_refs": [
+              "writer-tech-1",
+              "auto-authorized"
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "CONTEXT_PRECONDITION_OVERRIDE_FORBIDDEN",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "authorized_audit_writer_refs": [
+              "auto-authorized"
+            ],
+            "record": {
+              "identity": "registry-operation-override",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "registry-operation-override",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "OPERATION_PRECONDITION_OVERRIDE_FORBIDDEN",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "scenario_id": "require-audit-writer-for-event-type-without-record-class",
+      "classification": "NEGATIVE",
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "event-without-record-class",
+              "payload": {
+                "event_type": "AUDIT_EVENT",
+                "event_id": "event-without-record-class",
+                "object_refs": []
+              }
+            }
+          },
+          "context": {
+            "channel": "DIRECT",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_BYPASS",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "scenario_id": "reject-alias-target-not-found",
+      "classification": "NEGATIVE",
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [],
+        "reference_aliases": [
+          {
+            "alias": "orphan-alias",
+            "target": {
+              "ref_type": "CANONICAL",
+              "origin_log": "MANAGEMENT_LOG",
+              "identity": "absent-target"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "object_refs": [
+              {
+                "ref_type": "ALIAS",
+                "alias": "orphan-alias"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "UNRESOLVED_REFERENCE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "reject-duplicate-alias-key",
+      "classification": "NEGATIVE",
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [],
+        "reference_aliases": [
+          {
+            "alias": "duplicate-alias",
+            "target": {
+              "ref_type": "CANONICAL",
+              "origin_log": "MANAGEMENT_LOG",
+              "identity": "one"
+            }
+          },
+          {
+            "alias": "duplicate-alias",
+            "target": {
+              "ref_type": "CANONICAL",
+              "origin_log": "SCHEMA_LOG",
+              "identity": "two"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "CHECK_OBJECT_REFS",
+            "object_refs": [
+              {
+                "ref_type": "ALIAS",
+                "alias": "duplicate-alias"
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "code": "DUPLICATE_ALIAS_KEY",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "reject-audit-event-identity-event-id-mismatch",
+      "classification": "NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D106"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "audit-record-identity",
+              "payload": {
+                "event_type": "AUDIT_EVENT",
+                "event_id": "audit-payload-event-id"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_EVENT_IDENTITY_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "reject-audit-event-missing-event-id",
+      "classification": "NEGATIVE",
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "audit-missing-event-id",
+              "payload": {
+                "event_type": "AUDIT_EVENT"
+              }
+            }
+          },
+          "context": {
+            "channel": "DIRECT",
+            "writer_ref": "writer-unlisted"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_EVENT_ID_REQUIRED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "reject-audit-event-missing-event-type",
+      "classification": "NEGATIVE",
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "audit-missing-event-type",
+              "payload": {
+                "event_id": "audit-missing-event-type"
+              }
+            }
+          },
+          "context": {
+            "channel": "DIRECT",
+            "writer_ref": "writer-unlisted"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_EVENT_TYPE_REQUIRED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "reject-human-decision-empty-object-refs",
+      "classification": "NEGATIVE",
+      "requirement_ids": [],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "writer-tech-1"
+        ],
+        "reference_aliases": []
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "decision-empty-object-refs",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "decision-empty-object-refs",
+                "actor_ref": "opaque-actor-ref",
+                "scope_ref": "opaque-scope-ref",
+                "object_refs": [],
+                "occurred_at": "2026-11-07T12:00:00Z",
+                "recorded_at": "2026-11-07T12:00:01Z"
+              }
+            }
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "INVALID_HUMAN_DECISION_SHAPE",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "accept-fully-qualified-omission",
+      "classification": "POSITIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L018-A01", "JN-CORE-0_2-REQ-L019-A01", "JN-CORE-0_2-REQ-D015", "JN-CORE-0_2-REQ-D016", "JN-CORE-0_2-REQ-D022", "JN-CORE-0_2-REQ-D028", "JN-CORE-0_2-REQ-D030", "JN-CORE-0_2-REQ-D031", "JN-CORE-0_2-REQ-D032", "JN-CORE-0_2-REQ-D062", "JN-CORE-0_2-REQ-D063", "JN-CORE-0_2-REQ-D064", "JN-CORE-0_2-REQ-D065", "JN-CORE-0_2-REQ-D077", "JN-CORE-0_2-REQ-D087", "JN-CORE-0_2-REQ-D103"],
+      "foundation_profile": "E_MINUS_OMISSION_V1",
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-qualified"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}]
+    },
+    {
+      "scenario_id": "reject-expectation-nonexistent", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D062"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "EXPECTATION_NOT_FOUND"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-no-expectation"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EXPECTATION_NOT_FOUND", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-expectation-unresolved", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D063"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "EXPECTATION_UNRESOLVED"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-unresolved-expectation"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EXPECTATION_UNRESOLVED", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-expectation-version-absent", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D065"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "EXPECTATION_VERSION_NOT_FOUND"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-version-absent"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EXPECTATION_VERSION_NOT_FOUND", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-expectation-after-observation", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D064"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "EXPECTATION_AFTER_OBSERVATION"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-late-expectation"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "PRIOR_SNAPSHOT_REFERENCE_MISMATCH", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-due-status-indeterminate", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-L019-A01"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "DUE_INDETERMINATE"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-due-indeterminate"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EXPECTATION_QUALIFICATION_INCOMPLETE", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-cutoff-before-due", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-L018-A01"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "NOT_DUE"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-early-cutoff"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EXPECTATION_NOT_DUE", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-scope-incomplete-or-unresolved", "classification": "NEGATIVE", "requirement_ids": [], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "SCOPE_INCOMPLETE"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-scope-incomplete"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "SCOPE_INCOMPLETE", "history_delta": 0, "before_equals_after": true}}, {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-scope-unresolved"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "SCOPE_INCOMPLETE", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-procedure-absent-or-wrong-version", "classification": "NEGATIVE", "requirement_ids": [], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "PROCEDURE_NOT_FOUND"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-procedure-absent"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "PROCEDURE_NOT_FOUND", "history_delta": 0, "before_equals_after": true}}, {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-procedure-version"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "PROCEDURE_NOT_FOUND", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-schema-context-missing-or-inapplicable", "classification": "NEGATIVE", "requirement_ids": [], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "SCHEMA_INAPPLICABLE"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-schema-missing"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "SCHEMA_ROOT_NOT_FOUND", "history_delta": 0, "before_equals_after": true}}, {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-schema-inapplicable"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "SCHEMA_ROOT_NOT_FOUND", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-observation-nonreproducible", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D077"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "SNAPSHOT_INCOMPLETE"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-nonreproducible"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "SOURCE_INCOMPLETE", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "recognize-expectation-satisfied", "classification": "POSITIVE_NEGATIVE", "requirement_ids": [], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"constitutive_case": "PRESENT"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-presence-found"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EXPECTATION_SATISFIED", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-evidence-unresolved", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D030", "JN-CORE-0_2-REQ-D032"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"evidence_artifacts": []},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-evidence-unresolved"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EVIDENCE_UNRESOLVED", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-evidence-version-mismatch", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D028", "JN-CORE-0_2-REQ-D031"], "foundation_profile": "E_MINUS_OMISSION_V1", "preconditions": {"evidence_artifacts": [{"evidence_ref": "observation-1", "version": "v2", "resolvable": true, "immutable": true, "digest": "wrong-version-digest"}, {"evidence_ref": "mutable-artifact", "version": "v1", "resolvable": true, "immutable": false, "digest": "mutable-digest"}]},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-evidence-version"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EVIDENCE_VERSION_MISMATCH", "history_delta": 0, "before_equals_after": true}}, {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-evidence-mutable", "payload_overrides": {"evidence_refs": [{"evidence_ref": "mutable-artifact", "version": "v1"}]}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "EVIDENCE_NOT_IMMUTABLE", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-event-refs-mismatch-or-outside-boundary", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D087"], "foundation_profile": "E_MINUS_OMISSION_V1",
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-refs-mismatch", "payload_overrides": {"schema_context_refs": ["other-schema"]}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "OMISSION_EVENT_REFS_MISMATCH", "history_delta": 0, "before_equals_after": true}}, {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-outside-boundary", "payload_overrides": {"assertion_boundary": {"scope_ref": "scope-1", "cutoff_ordinal": 41}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "OMISSION_ASSERTION_OUTSIDE_SCOPE_CUTOFF", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "reject-omission-wrong-log-or-writer-bypass", "classification": "NEGATIVE", "requirement_ids": ["JN-CORE-0_2-REQ-D103"], "foundation_profile": "E_MINUS_OMISSION_V1",
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "MANAGEMENT_LOG", "identity": "omission-wrong-log"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "OMISSION_DETECTED_WRONG_LOG", "history_delta": 0, "before_equals_after": true}}, {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-writer-bypass"}, "context": {"channel": "DIRECT", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "AUDIT_WRITER_BYPASS", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "preserve-omission-under-later-corrective-action",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D088", "JN-CORE-0_2-REQ-D089"],
+      "foundation_profile": "E_MINUS_OMISSION_V1",
+      "steps": [
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-history-target"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "omission-later-corrective-action", "payload": {"kind": "CORRECTION", "antecedent_ref": {"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "omission-history-target"}}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "REPLACE", "log": "AUDIT_LOG", "identity": "omission-history-target"}, "expected": {"accepted": false, "code": "FORBIDDEN_MUTATION", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "DELETE", "log": "AUDIT_LOG", "identity": "omission-history-target"}, "expected": {"accepted": false, "code": "FORBIDDEN_MUTATION", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "preserve-omission-and-evidence-under-human-decision",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D098", "JN-CORE-0_2-REQ-D099"],
+      "foundation_profile": "E_MINUS_OMISSION_V1",
+      "steps": [
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-human-decision-target"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "human-decision-about-omission", "payload": {"event_type": "HUMAN_DECISION", "event_id": "human-decision-about-omission", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "omission-human-decision-target"}], "occurred_at": "2026-11-07T12:00:00Z", "recorded_at": "2026-11-07T12:00:01Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "human-decision-mutation-shaped", "payload": {"event_type": "HUMAN_DECISION", "event_id": "human-decision-mutation-shaped", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "omission-human-decision-target"}], "occurred_at": "2026-11-07T12:01:00Z", "recorded_at": "2026-11-07T12:01:01Z", "attempted_event_replacement": {"identity": "omission-human-decision-target", "event_type": "REPLACED"}, "attempted_evidence_replacement": {"evidence_ref": "observation-1", "version": "v1", "digest": "mutated"}}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "enforce-human-decision-object-role-boundaries",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D047", "JN-CORE-0_2-REQ-D048", "JN-CORE-0_2-REQ-D051-A", "JN-CORE-0_2-REQ-D051-B", "JN-CORE-0_2-REQ-D053"],
+      "preconditions": {"authorized_audit_writer_refs": ["writer-tech-1"]},
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "decided-object-target", "payload": {}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "context-only-target", "payload": {}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "decision-role-boundary-valid", "payload": {"event_type": "HUMAN_DECISION", "event_id": "decision-role-boundary-valid", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "decided-object-target"}], "management_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "context-only-target"}], "evidence_refs": [{"opaque_evidence_ref": "context-only-target"}], "schema_ref": "opaque-schema-context", "occurred_at": "2026-11-07T12:00:00Z", "recorded_at": "2026-11-07T12:00:01Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "decision-dual-role-shared-target", "payload": {"event_type": "HUMAN_DECISION", "event_id": "decision-dual-role-shared-target", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "decided-object-target"}], "evidence_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "decided-object-target"}], "occurred_at": "2026-11-07T12:00:10Z", "recorded_at": "2026-11-07T12:00:11Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "decision-dual-role-unresolved-companion", "payload": {"event_type": "HUMAN_DECISION", "event_id": "decision-dual-role-unresolved-companion", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "decided-object-target"}, {"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "missing-decided-object"}], "evidence_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "decided-object-target"}], "occurred_at": "2026-11-07T12:00:20Z", "recorded_at": "2026-11-07T12:00:21Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "UNRESOLVED_REFERENCE", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "decision-derived-view-object", "payload": {"event_type": "HUMAN_DECISION", "event_id": "decision-derived-view-object", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [{"ref_type": "DERIVED_VIEW", "view_ref": "derived-view-token"}], "occurred_at": "2026-11-07T12:01:00Z", "recorded_at": "2026-11-07T12:01:01Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "INVALID_OBJECT_REF", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "decision-external-artifact-object", "payload": {"event_type": "HUMAN_DECISION", "event_id": "decision-external-artifact-object", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [{"ref_type": "EXTERNAL_ARTIFACT", "artifact_ref": "external-artifact-token"}], "occurred_at": "2026-11-07T12:02:00Z", "recorded_at": "2026-11-07T12:02:01Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "INVALID_OBJECT_REF", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "decision-unresolved-object-with-context", "payload": {"event_type": "HUMAN_DECISION", "event_id": "decision-unresolved-object-with-context", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "missing-decided-object"}], "management_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "context-only-target"}], "evidence_refs": [{"opaque_evidence_ref": "context-only-target"}], "schema_ref": "opaque-schema-context", "occurred_at": "2026-11-07T12:03:00Z", "recorded_at": "2026-11-07T12:03:01Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "UNRESOLVED_REFERENCE", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "decision-empty-object-refs-with-context", "payload": {"event_type": "HUMAN_DECISION", "event_id": "decision-empty-object-refs-with-context", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "object_refs": [], "management_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "context-only-target"}], "evidence_refs": [{"opaque_evidence_ref": "context-only-target"}], "schema_ref": "opaque-schema-context", "occurred_at": "2026-11-07T12:04:00Z", "recorded_at": "2026-11-07T12:04:01Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "INVALID_HUMAN_DECISION_SHAPE", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "decision-missing-object-refs-with-context", "payload": {"event_type": "HUMAN_DECISION", "event_id": "decision-missing-object-refs-with-context", "actor_ref": "opaque-actor", "scope_ref": "opaque-scope", "management_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "context-only-target"}], "evidence_refs": [{"opaque_evidence_ref": "context-only-target"}], "schema_ref": "opaque-schema-context", "occurred_at": "2026-11-07T12:05:00Z", "recorded_at": "2026-11-07T12:05:01Z"}}}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "INVALID_HUMAN_DECISION_SHAPE", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "evaluate-e-plus-claim-support",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D026", "JN-CORE-0_2-REQ-D027", "JN-CORE-0_2-REQ-D029", "JN-CORE-0_2-REQ-D101", "JN-CORE-0_2-REQ-D107"],
+      "preconditions": {"e_plus_registry": {"artifacts": [{"system_of_record_ref": "governance-records-1", "artifact_ref": "claim-artifact-1", "version": "v1", "digest": "ca328aee73b28da81da6459459a3101f1b6c90325745ee6dc7d133e10dd79363", "content_base64": "Y2xhaW0tYXJ0aWZhY3QtYnl0ZXMtdjE=", "subject_refs": [{"subject_type": "CLAIM", "subject_ref": "claim-1"}]}], "governance_events": [{"event_ref": "governance-event-claim-1", "evidence_refs": [{"system_of_record_ref": "governance-records-1", "artifact_ref": "claim-artifact-1", "version": "v1", "digest": "ca328aee73b28da81da6459459a3101f1b6c90325745ee6dc7d133e10dd79363"}], "subject_refs": [{"subject_type": "CLAIM", "subject_ref": "claim-1"}]}]}},
+      "steps": [
+        {"operation": {"operation": "CHECK_E_PLUS_SUPPORT", "governance_event_ref": "governance-event-claim-1", "subject_type": "CLAIM", "subject_ref": "claim-1"}, "expected": {"accepted": true, "code": "E_PLUS_ARTIFACT_SUPPORT_VERIFIED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_E_PLUS_SUPPORT", "governance_event_ref": "governance-event-claim-1", "subject_type": "CLAIM", "subject_ref": "other-claim"}, "expected": {"accepted": false, "code": "E_PLUS_EVENT_SUBJECT_LINK_MISMATCH", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "evaluate-e-plus-event-support",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D026", "JN-CORE-0_2-REQ-D027", "JN-CORE-0_2-REQ-D029", "JN-CORE-0_2-REQ-D107"],
+      "preconditions": {"e_plus_registry": {"artifacts": [{"system_of_record_ref": "governance-records-1", "artifact_ref": "event-artifact-1", "version": "v1", "digest": "11d461eb4084117e1ad1051ade7a511baee4cba47c8874ae1f7c51361408bfc7", "content_base64": "ZXZlbnQtYXJ0aWZhY3QtYnl0ZXMtdjE=", "subject_refs": [{"subject_type": "EVENT", "subject_ref": "supported-event-1"}]}], "governance_events": [{"event_ref": "governance-event-event-1", "evidence_refs": [{"system_of_record_ref": "governance-records-1", "artifact_ref": "event-artifact-1", "version": "v1", "digest": "11d461eb4084117e1ad1051ade7a511baee4cba47c8874ae1f7c51361408bfc7"}], "subject_refs": [{"subject_type": "EVENT", "subject_ref": "supported-event-1"}]}]}},
+      "steps": [
+        {"operation": {"operation": "CHECK_E_PLUS_SUPPORT", "governance_event_ref": "governance-event-event-1", "subject_type": "EVENT", "subject_ref": "supported-event-1"}, "expected": {"accepted": true, "code": "E_PLUS_ARTIFACT_SUPPORT_VERIFIED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_E_PLUS_SUPPORT", "governance_event_ref": "missing-governance-event", "subject_type": "EVENT", "subject_ref": "supported-event-1"}, "expected": {"accepted": false, "code": "E_PLUS_GOVERNANCE_EVENT_NOT_FOUND", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "resolve-omission-by-later-same-version-evaluation",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D092", "JN-CORE-0_2-REQ-D093", "JN-CORE-0_2-REQ-D094", "JN-CORE-0_2-REQ-D095"],
+      "foundation_profile": "E_MINUS_RESOLUTION_V1",
+      "steps": [
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-resolution-target"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "CHECK_OMISSION_RESOLUTION", "omission_event_id": "omission-resolution-target", "resolution_evaluation_ref": "resolution-evaluation-v1"}, "expected": {"accepted": true, "code": "OMISSION_RESOLUTION_VERIFIED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_OMISSION_RESOLUTION", "omission_event_id": "omission-resolution-target", "resolution_evaluation_ref": "resolution-evaluation-v2"}, "expected": {"accepted": false, "code": "RESOLUTION_EXPECTATION_VERSION_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_OMISSION_RESOLUTION", "omission_event_id": "omission-resolution-target", "resolution_evaluation_ref": "resolution-evaluation-material-mutant"}, "expected": {"accepted": false, "code": "RESOLUTION_EXPECTATION_MATERIAL_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_OMISSION_RESOLUTION", "omission_event_id": "omission-resolution-target", "resolution_evaluation_ref": "resolution-evaluation-equal-cutoff"}, "expected": {"accepted": false, "code": "RESOLUTION_CUTOFF_NOT_LATER", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_OMISSION_RESOLUTION", "omission_event_id": "omission-resolution-target", "resolution_evaluation_ref": "resolution-evaluation-missing-evidence"}, "expected": {"accepted": false, "code": "RESOLUTION_EVIDENCE_NOT_FOUND", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "prevent-supersession-by-later-satisfying-action",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D091"],
+      "foundation_profile": "D091_CANONICAL_SOURCE_V1",
+      "steps": [
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1","log": "AUDIT_LOG","identity": "omission-d091-target"},"context": {"channel": "AUDIT_WRITER","writer_ref": "writer-tech-1"},"expected": {"accepted": true,"code": "APPENDED","history_delta": 1,"before_equals_after": false}},
+        {"operation": {"operation": "APPEND","log": "MANAGEMENT_LOG","record": {"identity": "resolution-match-v1","payload": {"subject_ref": "subject-1","fields": {"record_kind": "expected-kind"},"kind": "SUPERSESSION","antecedent_ref": {"ref_type": "CANONICAL","origin_log": "AUDIT_LOG","identity": "omission-d091-target"}}}},"expected": {"accepted": false,"code": "D091_SATISFYING_ACTION_NOT_SUPERSESSION","history_delta": 0,"before_equals_after": true}},
+        {"operation": {"operation": "APPEND","log": "SCHEMA_LOG","record": {"identity": "resolution-match-v1","payload": {"subject_ref": "subject-1","fields": {"record_kind": "expected-kind"},"kind": "SUPERSESSION","antecedent_ref": {"ref_type": "CANONICAL","origin_log": "AUDIT_LOG","identity": "omission-d091-target"}}}},"expected": {"accepted": true,"code": "APPENDED","history_delta": 1,"before_equals_after": false}},
+        {"operation": {"operation": "CHECK_OMISSION_RESOLUTION","omission_event_id": "omission-d091-target","resolution_evaluation_ref": "resolution-evaluation-v1"},"expected": {"accepted": false,"code": "D091_RESOLUTION_SOURCE_UNBOUND","history_delta": 0,"before_equals_after": true}},
+        {"operation": {"operation": "APPEND","log": "MANAGEMENT_LOG","record": {"identity": "resolution-match-v1","payload": {"subject_ref": "subject-1","fields": {"record_kind": "expected-kind"}}}},"expected": {"accepted": true,"code": "APPENDED","history_delta": 1,"before_equals_after": false}},
+        {"operation": {"operation": "CHECK_OMISSION_RESOLUTION","omission_event_id": "omission-d091-target","resolution_evaluation_ref": "resolution-evaluation-v1"},"expected": {"accepted": true,"code": "OMISSION_RESOLUTION_VERIFIED","history_delta": 0,"before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "reject-due-source-incomplete-at-cutoff",
+      "classification": "NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L019-A01"],
+      "foundation_profile": "E_MINUS_OMISSION_V1",
+      "preconditions": {"constitutive_case": "DUE_SOURCE_INCOMPLETE"},
+      "steps": [{"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "omission-due-source-incomplete"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "SOURCE_INCOMPLETE", "history_delta": 0, "before_equals_after": true}}]
+    },
+    {
+      "scenario_id": "enforce-authorized-audit-writer-route",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L015-A01"],
+      "foundation_profile": "AUDIT_WRITER_AUTHORITY_V1",
+      "fixture_writer_refs": ["writer-tech-1", "writer-unlisted"],
+      "steps": [
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "fixture_writer_ref": "writer-unlisted", "expected": {"accepted": false, "code": "AUDIT_WRITER_NOT_AUTHORIZED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "fixture_writer_ref": "writer-tech-1", "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "reject-audit-writer-direct-bypass",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L016-A01"],
+      "foundation_profile": "AUDIT_WRITER_AUTHORITY_V1",
+      "fixture_writer_refs": ["writer-tech-1", "writer-unlisted"],
+      "steps": [
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}, "expected": {"accepted": false, "code": "AUDIT_WRITER_BYPASS", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_event_profile": "QUALIFIED_E_MINUS_V1", "log": "AUDIT_LOG", "identity": "writer-bound-omission"}, "fixture_writer_ref": "writer-tech-1", "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "compaction-preserves-canonical-identity",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L003-A04"],
+      "foundation_profile": "CANONICAL_LOG_COMPACTION_V1",
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "first", "payload": {"material": "material-one"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "second", "payload": {"material": "material-two"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG", "mutation": "RENAME_IDENTITY"}, "expected": {"accepted": false, "code": "COMPACTION_IDENTITY_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_RESTORED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_OBJECT_REFS", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "first"}]}, "expected": {"accepted": true, "code": "REFERENCES_RESOLVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "first", "payload": {"material": "replacement"}}}, "expected": {"accepted": false, "code": "IDENTITY_ALREADY_USED_IN_LOG", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "compaction-preserves-ordered-history",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D017", "JN-CORE-0_2-REQ-D111"],
+      "foundation_profile": "CANONICAL_LOG_COMPACTION_V1",
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "first", "payload": {"material": "material-one"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "second", "payload": {"material": "material-two"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG", "mutation": "REVERSE_ORDER"}, "expected": {"accepted": false, "code": "COMPACTION_HISTORY_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_RESTORED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "third", "payload": {"material": "material-three"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "verify-compact-history-against-captured-anchor",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D018"],
+      "foundation_profile": "CANONICAL_LOG_COMPACTION_V1",
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "first", "payload": {"material": "material-one"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "second", "payload": {"material": "material-two"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"compaction_fixture": "REVIEW", "log": "MANAGEMENT_LOG", "mutation": "ALTER_PAYLOAD"}, "expected": {"accepted": false, "code": "COMPACTION_REVIEW_ANCHOR_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"compaction_fixture": "REVIEW", "log": "MANAGEMENT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_REVIEW_VERIFIED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "derive-view-without-mutating-history",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-L017-A01"],
+      "foundation_profile": "DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "DERIVED_VIEW", "operation": "REPLACE", "log": "AUDIT_LOG", "identity": "reevaluation-omission"}}}, "expected": {"accepted": false, "code": "REEVALUATION_VIEW_NOT_HISTORY", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1"}}, "expected": {"accepted": true, "code": "REEVALUATION_VIEW_DERIVED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "record-only-emitted-canonical-reevaluation-event",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D060"],
+      "foundation_profile": "DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "REEVALUATION", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": false, "code": "REEVALUATION_EVENT_TYPE_NOT_EMITTED", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}}
+      ]
+    },
+    {
+      "scenario_id": "reevaluation-changes-view-without-canonical-event",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D061"],
+      "foundation_profile": "DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1"}}, "expected": {"accepted": true, "code": "REEVALUATION_VIEW_DERIVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "resolution-match-v1", "payload": {"subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "resolution-evaluation-v1"}}, "expected": {"accepted": true, "code": "REEVALUATION_VIEW_DERIVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "resolution-evaluation-v1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "unemitted-result", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": false, "code": "REEVALUATION_NO_CANONICAL_EVENT", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}}
+      ]
+    },
+    {
+      "scenario_id": "derive-e-minus-from-canonical-absence",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D025"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"records": [
+        {"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}
+      ]},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "OBSERVE"}, "expected": {"accepted": true, "code": "CANONICAL_ABSENCE_EVIDENCE_DERIVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "OBSERVE", "variant": "PRESENT"}, "expected": {"accepted": false, "code": "MATCH_PRESENT", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "interpret-considered-records-from-schema-log",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D076"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"records": [
+        {"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}
+      ]},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "OBSERVE"}, "expected": {"accepted": true, "code": "CANONICAL_ABSENCE_EVIDENCE_DERIVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "OBSERVE", "variant": "WRONG_SCHEMA_LOG"}, "expected": {"accepted": false, "code": "CANONICAL_SCHEMA_CONTEXT_UNRESOLVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "OBSERVE", "variant": "INVALID_RECORD"}, "expected": {"accepted": false, "code": "CANONICAL_SCHEMA_RECORD_INVALID", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "record-the-material-e-minus-instance",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D079"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"records": [
+        {"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}},
+        {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}
+      ]},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "RECORD", "foreign": true}, "expected": {"accepted": false, "code": "CANONICAL_OMISSION_EVIDENCE_UNBOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "RECORD"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "record-only-qualified-canonical-omission",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D080"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"provenance_document": "{\"expectation_ref\": \"expected-record-1\", \"expectation_version\": \"v1\", \"filters\": {\"record_kind\": \"expected-kind\"}, \"provenance_ref\": \"policy-source-1\", \"subject_ref\": \"subject-1\", \"version\": \"v1\"}", "records": [{"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}], "claims": [{"ref": "verified-omission-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 40}, {"ref": "wrong-scope-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 41}]},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "EXPECTATION"}, "expected": {"accepted": false, "code": "EXPECTATION_NOT_FOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "PRIOR"}, "expected": {"accepted": false, "code": "PRIOR_SNAPSHOT_REFERENCE_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "PROVENANCE"}, "expected": {"accepted": false, "code": "PROVENANCE_NOT_FOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "APPLICABILITY"}, "expected": {"accepted": false, "code": "EXPECTATION_NOT_APPLICABLE_AT_CUTOFF", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "DUE"}, "expected": {"accepted": false, "code": "EXPECTATION_NOT_DUE", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "PROCEDURE"}, "expected": {"accepted": false, "code": "PROCEDURE_NOT_FOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "WRONG_SCHEMA_LOG"}, "expected": {"accepted": false, "code": "CANONICAL_SCHEMA_CONTEXT_UNRESOLVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "INVALID_RECORD"}, "expected": {"accepted": false, "code": "CANONICAL_SCHEMA_RECORD_INVALID", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "QUALIFICATION", "variant": "PRESENT"}, "expected": {"accepted": false, "code": "MATCH_PRESENT", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "RECORD"}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}}
+      ]
+    },
+    {
+      "scenario_id": "reflect-later-evidence-in-rebuilt-omission-view",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D090"],
+      "foundation_profile": "DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission"}}, "expected": {"accepted": true, "code": "OMISSION_VIEW_OPEN", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "resolution-match-v1", "payload": {"subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-v2"}}, "expected": {"accepted": false, "code": "RESOLUTION_EXPECTATION_VERSION_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-v1"}}, "expected": {"accepted": true, "code": "OMISSION_VIEW_RESOLVED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "support-only-the-e-minus-bound-claim",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D100"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"records": [{"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}], "claims": [{"ref": "verified-omission-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 40}, {"ref": "wrong-scope-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 41}]},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_MINUS", "claim_ref": "wrong-scope-claim"}}, "expected": {"accepted": false, "code": "E_MINUS_CLAIM_NOT_SUPPORTED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_MINUS", "claim_ref": "verified-omission-claim"}}, "expected": {"accepted": true, "code": "E_MINUS_CLAIM_SUPPORTED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {
+      "scenario_id": "evaluate-evidence-through-bound-governance-flows",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": ["JN-CORE-0_2-REQ-D102"],
+      "foundation_profile": "CANONICAL_OMISSION_EVIDENCE_V1",
+      "canonical_omission_inputs": {"records": [{"log": "SCHEMA_LOG", "record": {"identity": "schema-context-1", "payload": {"version": "v1", "source_ref": "MANAGEMENT_LOG", "applicable_from_ordinal": 10, "applicable_through_ordinal": 40, "definition": {"record_kind": "string"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "first-considered", "payload": {"ordinal": 12, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "second-considered", "payload": {"ordinal": 18, "subject_ref": "other-subject", "fields": {"record_kind": "other-kind"}}}}, {"log": "MANAGEMENT_LOG", "record": {"identity": "outside-cutoff", "payload": {"ordinal": 45, "subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}], "claims": [{"ref": "verified-omission-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 40}, {"ref": "wrong-scope-claim", "subject_ref": "subject-1", "expectation_ref": "expected-record-1", "expectation_version": "v1", "scope_ref": "scope-1", "scope_version": "v1", "source_ref": "MANAGEMENT_LOG", "cutoff_ordinal": 41}]},
+      "preconditions": {"e_plus_registry": {"artifacts": [{"system_of_record_ref": "governance-records-1", "artifact_ref": "claim-artifact-1", "version": "v1", "digest": "ca328aee73b28da81da6459459a3101f1b6c90325745ee6dc7d133e10dd79363", "content_base64": "Y2xhaW0tYXJ0aWZhY3QtYnl0ZXMtdjE=", "subject_refs": [{"subject_type": "CLAIM", "subject_ref": "claim-1"}]}], "governance_events": [{"event_ref": "governance-event-claim-1", "evidence_refs": [{"system_of_record_ref": "governance-records-1", "artifact_ref": "claim-artifact-1", "version": "v1", "digest": "ca328aee73b28da81da6459459a3101f1b6c90325745ee6dc7d133e10dd79363"}], "subject_refs": [{"subject_type": "CLAIM", "subject_ref": "claim-1"}]}]}},
+      "steps": [
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_PLUS", "governance_event_ref": "governance-event-claim-1", "subject_ref": "unrecorded-claim"}}, "expected": {"accepted": false, "code": "E_PLUS_EVENT_SUBJECT_LINK_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_PLUS", "claim_ref": "verified-omission-claim"}}, "expected": {"accepted": false, "code": "GOVERNANCE_SUPPORT_ROUTE_INVALID", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_PLUS", "governance_event_ref": "governance-event-claim-1", "subject_ref": "claim-1"}}, "expected": {"accepted": true, "code": "E_PLUS_ARTIFACT_SUPPORT_VERIFIED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"canonical_omission_fixture": "SUPPORT", "request": {"kind": "E_MINUS", "claim_ref": "verified-omission-claim"}}, "expected": {"accepted": true, "code": "E_MINUS_CLAIM_SUPPORTED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {"scenario_id":"route-later-interpretation-through-human-decision","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-L007-A01"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_type":"HUMAN_DECISION","event_id":"review-evaluation-001","actor_ref":"opaque-actor","scope_ref":"opaque-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"MANAGEMENT_LOG","identity":"inventory-snapshot-17"}],"occurred_at":"2026-11-07T12:00:00Z","recorded_at":"2026-11-07T12:00:01Z"}},"sources":{"later_interpretations":[{"record":{"identity":"test-interpretation-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-interpretation-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:interpretation@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}},"material":{"ref":"test-only:prior-act:interpretation@1","target":"review-evaluation-001","interpretation":"The recorded finding covers incomplete inventory evidence only."}}]},"prior_domain_record":{"identity":"inventory-snapshot-17","payload":{"record_kind":"inventory_snapshot"}}},"steps":[{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-interpretation-001","payload":{"event_type":"GOVERNANCE_NOTE","event_id":"test-interpretation-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:interpretation@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"LATER_INTERPRETATION_REQUIRES_HUMAN_DECISION","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-interpretation-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-interpretation-001","actor_ref":"test-only-source-actor","scope_ref":"foreign-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:interpretation@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"RECORD_ROUTING_MATERIAL_MISMATCH","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-interpretation-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-interpretation-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:interpretation@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]},
+    {"scenario_id":"route-later-authorization-through-human-decision","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-L007-A02"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_type":"HUMAN_DECISION","event_id":"review-evaluation-001","actor_ref":"opaque-actor","scope_ref":"opaque-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"MANAGEMENT_LOG","identity":"inventory-snapshot-17"}],"occurred_at":"2026-11-07T12:00:00Z","recorded_at":"2026-11-07T12:00:01Z"}},"sources":{"later_authorizations":[{"record":{"identity":"test-authorization-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-authorization-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:authorization@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}},"material":{"ref":"test-only:prior-act:authorization@1","target":"review-evaluation-001","authorization":"Authorize collecting the missing inventory records for this review."}}]},"prior_domain_record":{"identity":"inventory-snapshot-17","payload":{"record_kind":"inventory_snapshot"}}},"steps":[{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-authorization-001","payload":{"event_type":"GOVERNANCE_NOTE","event_id":"test-authorization-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:authorization@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"LATER_AUTHORIZATION_REQUIRES_HUMAN_DECISION","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-authorization-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-authorization-001","actor_ref":"test-only-source-actor","scope_ref":"foreign-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:authorization@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"RECORD_ROUTING_MATERIAL_MISMATCH","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-authorization-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-authorization-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:authorization@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]},
+    {"scenario_id":"route-later-declaration-through-human-decision","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-L007-A03"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_type":"HUMAN_DECISION","event_id":"review-evaluation-001","actor_ref":"opaque-actor","scope_ref":"opaque-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"MANAGEMENT_LOG","identity":"inventory-snapshot-17"}],"occurred_at":"2026-11-07T12:00:00Z","recorded_at":"2026-11-07T12:00:01Z"}},"sources":{"later_declarations":[{"record":{"identity":"test-declaration-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-declaration-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:declaration@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}},"material":{"ref":"test-only:prior-act:declaration@1","target":"review-evaluation-001","declaration":"Declare inventory snapshot 17 outside the audited population."}}]},"prior_domain_record":{"identity":"inventory-snapshot-17","payload":{"record_kind":"inventory_snapshot"}}},"steps":[{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-declaration-001","payload":{"event_type":"GOVERNANCE_NOTE","event_id":"test-declaration-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:declaration@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"LATER_DECLARATION_REQUIRES_HUMAN_DECISION","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-declaration-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-declaration-001","actor_ref":"test-only-source-actor","scope_ref":"foreign-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:declaration@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":false,"code":"RECORD_ROUTING_MATERIAL_MISMATCH","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"test-declaration-001","payload":{"event_type":"HUMAN_DECISION","event_id":"test-declaration-001","actor_ref":"test-only-source-actor","scope_ref":"test-only-review-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"AUDIT_LOG","identity":"review-evaluation-001"}],"evidence_refs":["test-only:prior-act:declaration@1"],"occurred_at":"2026-11-19T01:00:00Z","recorded_at":"2026-11-19T01:00:01Z"}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]},
+    {"scenario_id":"route-domain-activity-to-management-log","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D021"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_type":"HUMAN_DECISION","event_id":"review-evaluation-001","actor_ref":"opaque-actor","scope_ref":"opaque-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"MANAGEMENT_LOG","identity":"inventory-snapshot-17"}],"occurred_at":"2026-11-07T12:00:00Z","recorded_at":"2026-11-07T12:00:01Z"}},"sources":{"domain_actions":[{"record":{"identity":"domain-inventory-receipt-001","payload":{"event_type":"INVENTORY_RECEIPT","event_id":"domain-inventory-receipt-001","sku":"part-17","warehouse_ref":"store-03","units_received":14}}}]},"prior_domain_record":{"identity":"inventory-snapshot-17","payload":{"record_kind":"inventory_snapshot"}}},"steps":[{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"domain-inventory-receipt-001","payload":{"event_type":"INVENTORY_RECEIPT","event_id":"domain-inventory-receipt-001","sku":"part-17","warehouse_ref":"store-03","units_received":14}}},"expected":{"accepted":false,"code":"DOMAIN_ACTIVITY_REQUIRES_MANAGEMENT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"SCHEMA_LOG","record":{"identity":"domain-inventory-receipt-001","payload":{"event_type":"INVENTORY_RECEIPT","event_id":"domain-inventory-receipt-001","sku":"part-17","warehouse_ref":"store-03","units_received":14}}},"expected":{"accepted":false,"code":"DOMAIN_ACTIVITY_REQUIRES_MANAGEMENT_LOG","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"MANAGEMENT_LOG","record":{"identity":"domain-inventory-receipt-001","payload":{"event_type":"INVENTORY_RECEIPT","event_id":"domain-inventory-receipt-001","sku":"part-17","warehouse_ref":"store-03","units_received":14}}},"expected":{"accepted":true,"code":"APPENDED","history_delta":1,"before_equals_after":false}}]},
+    {"scenario_id":"reject-standalone-governance-results-in-canonical-logs","classification":"NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D015", "JN-CORE-0_2-REQ-D016", "JN-CORE-0_2-REQ-D022"],"foundation_profile":"CANONICAL_RECORD_ROUTING_V1","record_routing_inputs":{"preexisting_governance_event":{"identity":"review-evaluation-001","payload":{"event_type":"HUMAN_DECISION","event_id":"review-evaluation-001","actor_ref":"opaque-actor","scope_ref":"opaque-scope","object_refs":[{"ref_type":"CANONICAL","origin_log":"MANAGEMENT_LOG","identity":"inventory-snapshot-17"}],"occurred_at":"2026-11-07T12:00:00Z","recorded_at":"2026-11-07T12:00:01Z"}},"sources":{"governance_evaluations":[{"record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}}],"governance_findings":[{"record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}}]},"prior_domain_record":{"identity":"inventory-snapshot-17","payload":{"record_kind":"inventory_snapshot"}}},"steps":[{"operation":{"operation":"APPEND","log":"MANAGEMENT_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":false,"code":"PROFILE_RECORD_OUTSIDE_CANONICAL_LOGS","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"SCHEMA_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":false,"code":"PROFILE_RECORD_OUTSIDE_CANONICAL_LOGS","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"evaluated-inventory-002","payload":{"event_type":"GOVERNANCE_EVALUATION","event_id":"evaluated-inventory-002","evaluated_policy":"minimum-audit-sample","inspected_records":12,"result":"INSUFFICIENT_SAMPLE"}}},"expected":{"accepted":false,"code":"AUDIT_EVENT_TYPE_NOT_CANONICAL","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"MANAGEMENT_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":false,"code":"PROFILE_RECORD_OUTSIDE_CANONICAL_LOGS","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"SCHEMA_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":false,"code":"PROFILE_RECORD_OUTSIDE_CANONICAL_LOGS","history_delta":0,"before_equals_after":true}},{"operation":{"operation":"APPEND","log":"AUDIT_LOG","record":{"identity":"finding-inventory-002","payload":{"event_type":"GOVERNANCE_FINDING","event_id":"finding-inventory-002","evaluated_policy":"minimum-audit-sample","deficiency":"evidence from a required store is missing","affected_store":"store-03"}}},"expected":{"accepted":false,"code":"AUDIT_EVENT_TYPE_NOT_CANONICAL","history_delta":0,"before_equals_after":true}}]},
+    {
+      "scenario_id": "independent-material-for-later-omission-evidence",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L021-A01"
+      ],
+      "foundation_profile": "SUPPORTED_OMISSION_VIEW_V1",
+      "preconditions": {
+        "e_plus_registry": {
+          "artifacts": [
+            {
+              "system_of_record_ref": "independent-fixture-measurements",
+              "artifact_ref": "independent-material-for-later-omission-evidence-verified-fact",
+              "version": "v1",
+              "digest": "c0245eb32e42fd8dee1fa8705b69ba653e0b6d6c1bdccc56c05f3a2accf28350",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "content_base64": "eyJvYnNlcnZlZCI6eyJmaWVsZHMiOnsicmVjb3JkX2tpbmQiOiJleHBlY3RlZC1raW5kIn0sImlkZW50aXR5IjoicmVzb2x1dGlvbi1tYXRjaC12MSIsIm9yaWdpbl9sb2ciOiJNQU5BR0VNRU5UX0xPRyIsInN1YmplY3RfcmVmIjoic3ViamVjdC0xIn0sIm9taXNzaW9uX2V2ZW50X2lkIjoib21pc3Npb24tZDA5MS10YXJnZXQiLCJyZXNvbHV0aW9uX2V2YWx1YXRpb25fcmVmIjoicmVzb2x1dGlvbi1ldmFsdWF0aW9uLXYxIn0="
+            },
+            {
+              "system_of_record_ref": "independent-fixture-measurements",
+              "artifact_ref": "independent-material-for-later-omission-evidence-valid-artifact-wrong-fact",
+              "version": "v1",
+              "digest": "ceb587d174d1e463b1be24576da883df843e78fd2697511441698e81526fae65",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "content_base64": "eyJvYnNlcnZlZCI6eyJmaWVsZHMiOnsicmVjb3JkX2tpbmQiOiJ1bnJlbGF0ZWQtbWVhc3VyZW1lbnQifSwiaWRlbnRpdHkiOiJyZXNvbHV0aW9uLW1hdGNoLXYxIiwib3JpZ2luX2xvZyI6Ik1BTkFHRU1FTlRfTE9HIiwic3ViamVjdF9yZWYiOiJzdWJqZWN0LTEifSwib21pc3Npb25fZXZlbnRfaWQiOiJvbWlzc2lvbi1kMDkxLXRhcmdldCIsInJlc29sdXRpb25fZXZhbHVhdGlvbl9yZWYiOiJyZXNvbHV0aW9uLWV2YWx1YXRpb24tdjEifQ=="
+            }
+          ],
+          "governance_events": [
+            {
+              "event_ref": "recorded-independent-material-for-later-omission-evidence-verified-fact",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "evidence_refs": [
+                {
+                  "system_of_record_ref": "independent-fixture-measurements",
+                  "artifact_ref": "independent-material-for-later-omission-evidence-verified-fact",
+                  "version": "v1",
+                  "digest": "c0245eb32e42fd8dee1fa8705b69ba653e0b6d6c1bdccc56c05f3a2accf28350"
+                }
+              ]
+            },
+            {
+              "event_ref": "recorded-independent-material-for-later-omission-evidence-valid-artifact-wrong-fact",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "evidence_refs": [
+                {
+                  "system_of_record_ref": "independent-fixture-measurements",
+                  "artifact_ref": "independent-material-for-later-omission-evidence-valid-artifact-wrong-fact",
+                  "version": "v1",
+                  "digest": "ceb587d174d1e463b1be24576da883df843e78fd2697511441698e81526fae65"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "operation": {
+            "omission_event_profile": "QUALIFIED_E_MINUS_V1",
+            "log": "AUDIT_LOG",
+            "identity": "omission-d091-target"
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "resolution-match-v1",
+              "payload": {
+                "subject_ref": "subject-1",
+                "fields": {
+                  "record_kind": "expected-kind"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "later_support_fixture": true,
+            "request": {
+              "omission_event_id": "omission-d091-target",
+              "resolution_evaluation_ref": "resolution-evaluation-v1",
+              "support_kind": "LATER_OBSERVATION",
+              "support_event_ref": "recorded-independent-material-for-later-omission-evidence-valid-artifact-wrong-fact"
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "LATER_SUPPORT_MATERIAL_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "later_support_fixture": true,
+            "request": {
+              "omission_event_id": "omission-d091-target",
+              "resolution_evaluation_ref": "resolution-evaluation-v1",
+              "support_kind": "LATER_OBSERVATION",
+              "support_event_ref": "recorded-independent-material-for-later-omission-evidence-verified-fact"
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "LATER_SUPPORT_MATERIAL_VERIFIED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "independent-material-for-omission-correction",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-L021-A02"
+      ],
+      "foundation_profile": "SUPPORTED_OMISSION_VIEW_V1",
+      "preconditions": {
+        "e_plus_registry": {
+          "artifacts": [
+            {
+              "system_of_record_ref": "independent-fixture-measurements",
+              "artifact_ref": "independent-material-for-omission-correction-verified-fact",
+              "version": "v1",
+              "digest": "335ad941cdc2ca5e2a61e9d8d9d7d391bd90cb6d0751cd3a6d550fa9ea13d0de",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "content_base64": "eyJiZWZvcmUiOnsiZmllbGRzIjp7InJlY29yZF9raW5kIjoib3RoZXIta2luZCJ9LCJpZGVudGl0eSI6Im5vaXNlLTEiLCJvcmlnaW5fbG9nIjoiTUFOQUdFTUVOVF9MT0ciLCJzdWJqZWN0X3JlZiI6Im90aGVyLXN1YmplY3QifSwib2JzZXJ2ZWQiOnsiZmllbGRzIjp7InJlY29yZF9raW5kIjoiZXhwZWN0ZWQta2luZCJ9LCJpZGVudGl0eSI6InJlc29sdXRpb24tbWF0Y2gtdjEiLCJvcmlnaW5fbG9nIjoiTUFOQUdFTUVOVF9MT0ciLCJzdWJqZWN0X3JlZiI6InN1YmplY3QtMSJ9LCJvbWlzc2lvbl9ldmVudF9pZCI6Im9taXNzaW9uLWQwOTEtdGFyZ2V0IiwicmVzb2x1dGlvbl9ldmFsdWF0aW9uX3JlZiI6InJlc29sdXRpb24tZXZhbHVhdGlvbi12MSJ9"
+            },
+            {
+              "system_of_record_ref": "independent-fixture-measurements",
+              "artifact_ref": "independent-material-for-omission-correction-valid-artifact-wrong-fact",
+              "version": "v1",
+              "digest": "5b645b43b456db81ed2453a893fdd525693e1cc85cddaa818adc5eca2d26d408",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "content_base64": "eyJiZWZvcmUiOnsiZmllbGRzIjp7InJlY29yZF9raW5kIjoidW5yZWxhdGVkLW1lYXN1cmVtZW50In0sImlkZW50aXR5Ijoibm9pc2UtMSIsIm9yaWdpbl9sb2ciOiJNQU5BR0VNRU5UX0xPRyIsInN1YmplY3RfcmVmIjoib3RoZXItc3ViamVjdCJ9LCJvYnNlcnZlZCI6eyJmaWVsZHMiOnsicmVjb3JkX2tpbmQiOiJleHBlY3RlZC1raW5kIn0sImlkZW50aXR5IjoicmVzb2x1dGlvbi1tYXRjaC12MSIsIm9yaWdpbl9sb2ciOiJNQU5BR0VNRU5UX0xPRyIsInN1YmplY3RfcmVmIjoic3ViamVjdC0xIn0sIm9taXNzaW9uX2V2ZW50X2lkIjoib21pc3Npb24tZDA5MS10YXJnZXQiLCJyZXNvbHV0aW9uX2V2YWx1YXRpb25fcmVmIjoicmVzb2x1dGlvbi1ldmFsdWF0aW9uLXYxIn0="
+            }
+          ],
+          "governance_events": [
+            {
+              "event_ref": "recorded-independent-material-for-omission-correction-verified-fact",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "evidence_refs": [
+                {
+                  "system_of_record_ref": "independent-fixture-measurements",
+                  "artifact_ref": "independent-material-for-omission-correction-verified-fact",
+                  "version": "v1",
+                  "digest": "335ad941cdc2ca5e2a61e9d8d9d7d391bd90cb6d0751cd3a6d550fa9ea13d0de"
+                }
+              ]
+            },
+            {
+              "event_ref": "recorded-independent-material-for-omission-correction-valid-artifact-wrong-fact",
+              "subject_refs": [
+                {
+                  "subject_type": "EVENT",
+                  "subject_ref": "resolution-match-v1"
+                }
+              ],
+              "evidence_refs": [
+                {
+                  "system_of_record_ref": "independent-fixture-measurements",
+                  "artifact_ref": "independent-material-for-omission-correction-valid-artifact-wrong-fact",
+                  "version": "v1",
+                  "digest": "5b645b43b456db81ed2453a893fdd525693e1cc85cddaa818adc5eca2d26d408"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "operation": {
+            "omission_event_profile": "QUALIFIED_E_MINUS_V1",
+            "log": "AUDIT_LOG",
+            "identity": "omission-d091-target"
+          },
+          "context": {
+            "channel": "AUDIT_WRITER",
+            "writer_ref": "writer-tech-1"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "resolution-match-v1",
+              "payload": {
+                "subject_ref": "subject-1",
+                "fields": {
+                  "record_kind": "expected-kind"
+                },
+                "kind": "CORRECTION",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "noise-1"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "later_support_fixture": true,
+            "request": {
+              "omission_event_id": "omission-d091-target",
+              "resolution_evaluation_ref": "resolution-evaluation-v1",
+              "support_kind": "CORRECTION",
+              "support_event_ref": "recorded-independent-material-for-omission-correction-valid-artifact-wrong-fact"
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "LATER_SUPPORT_MATERIAL_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "later_support_fixture": true,
+            "request": {
+              "omission_event_id": "omission-d091-target",
+              "resolution_evaluation_ref": "resolution-evaluation-v1",
+              "support_kind": "CORRECTION",
+              "support_event_ref": "recorded-independent-material-for-omission-correction-verified-fact"
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "LATER_SUPPORT_MATERIAL_VERIFIED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "synthetic-decision-prior-exact-version",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D058"
+      ],
+      "foundation_profile": "AUDIT_WRITER_AUTHORITY_V1",
+      "fixture_writer_refs": [
+        "synthetic-version-writer"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "synthetic-version-writer"
+        ]
+      },
+      "prior_version_fixture": {
+        "identity": "fixture-schema-v2",
+        "decision_ref": "fixture-version-decision",
+        "version": "v2",
+        "definition": {
+          "record_kind": "number"
+        }
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "fixture-nonversioned-record",
+              "payload": {
+                "note": "fixture without schema version"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "fixture-schema-v1",
+              "payload": {
+                "version": "v1",
+                "definition": {
+                  "record_kind": "string"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "fixture-version-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "fixture-version-decision",
+                "actor_ref": "synthetic-actor",
+                "scope_ref": "synthetic-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "fixture-schema-v2"
+                  }
+                ],
+                "recorded_at": "2026-11-28T00:00:09Z",
+                "occurred_at": "2026-11-28T00:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "CONSTITUTIVE_TARGET_NOT_PRIOR",
+            "history_delta": 0,
+            "before_equals_after": true
+          },
+          "fixture_writer_ref": "synthetic-version-writer"
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "fixture-schema-v2",
+              "payload": {
+                "version": "v2",
+                "definition": {
+                  "record_kind": "number"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "fixture-version-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "fixture-version-decision",
+                "actor_ref": "synthetic-actor",
+                "scope_ref": "synthetic-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "fixture-nonversioned-record"
+                  }
+                ],
+                "recorded_at": "2026-11-28T00:00:09Z",
+                "occurred_at": "2026-11-28T00:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "CONSTITUTIVE_TARGET_NOT_VERSION",
+            "history_delta": 0,
+            "before_equals_after": true
+          },
+          "fixture_writer_ref": "synthetic-version-writer"
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "fixture-version-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "fixture-version-decision",
+                "actor_ref": "synthetic-actor",
+                "scope_ref": "synthetic-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "fixture-schema-v1"
+                  }
+                ],
+                "recorded_at": "2026-11-28T00:00:09Z",
+                "occurred_at": "2026-11-28T00:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "CONSTITUTIVE_VERSION_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          },
+          "fixture_writer_ref": "synthetic-version-writer"
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "fixture-version-decision",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "fixture-version-decision",
+                "actor_ref": "synthetic-actor",
+                "scope_ref": "synthetic-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "fixture-schema-v2"
+                  }
+                ],
+                "recorded_at": "2026-11-28T00:00:09Z",
+                "occurred_at": "2026-11-28T00:00:01Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          },
+          "fixture_writer_ref": "synthetic-version-writer"
+        }
+      ]
+    },
+    {
+      "scenario_id": "guarded-storage-roundtrip-with-live-log-routes",
+      "classification": "POSITIVE_NEGATIVE",
+      "requirement_ids": [
+        "JN-CORE-0_2-REQ-D010"
+      ],
+      "foundation_profile": "AUDIT_WRITER_AUTHORITY_V1",
+      "fixture_writer_refs": [
+        "synthetic-storage-writer"
+      ],
+      "preconditions": {
+        "authorized_audit_writer_refs": [
+          "synthetic-storage-writer"
+        ]
+      },
+      "steps": [
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "stored-management-1",
+              "payload": {
+                "ordinal": 1,
+                "value": 8
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "stored-management-2",
+              "payload": {
+                "ordinal": 2,
+                "value": 11
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "SCHEMA_LOG",
+            "record": {
+              "identity": "stored-schema",
+              "payload": {
+                "version": "v1",
+                "definition": {
+                  "record_kind": "number"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "stored-decision-1",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "stored-decision-1",
+                "actor_ref": "synthetic-storage-actor",
+                "scope_ref": "synthetic-storage-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "stored-management-1"
+                  },
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "stored-schema"
+                  }
+                ],
+                "occurred_at": "2026-11-08T00:00:01Z",
+                "recorded_at": "2026-11-08T00:00:02Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          },
+          "fixture_writer_ref": "synthetic-storage-writer"
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "stored-decision-2",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "stored-decision-2",
+                "actor_ref": "synthetic-storage-actor",
+                "scope_ref": "synthetic-storage-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "stored-management-1"
+                  },
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "stored-schema"
+                  }
+                ],
+                "occurred_at": "2026-11-08T00:00:01Z",
+                "recorded_at": "2026-11-08T00:00:02Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_BYPASS",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "storage_fixture": "reorder"
+          },
+          "expected": {
+            "accepted": false,
+            "code": "STORAGE_ANCHOR_MISMATCH",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "storage_fixture": "restore"
+          },
+          "expected": {
+            "accepted": true,
+            "code": "STORAGE_PROFILE_RESTORED",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "stored-decision-2",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "stored-decision-2",
+                "actor_ref": "synthetic-storage-actor",
+                "scope_ref": "synthetic-storage-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "stored-management-1"
+                  },
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "stored-schema"
+                  }
+                ],
+                "occurred_at": "2026-11-08T00:00:01Z",
+                "recorded_at": "2026-11-08T00:00:02Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": false,
+            "code": "AUDIT_WRITER_BYPASS",
+            "history_delta": 0,
+            "before_equals_after": true
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "MANAGEMENT_LOG",
+            "record": {
+              "identity": "stored-revision",
+              "payload": {
+                "ordinal": 3,
+                "value": 12,
+                "kind": "CORRECTION",
+                "antecedent_ref": {
+                  "ref_type": "CANONICAL",
+                  "origin_log": "MANAGEMENT_LOG",
+                  "identity": "stored-management-1"
+                }
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          }
+        },
+        {
+          "operation": {
+            "operation": "APPEND",
+            "log": "AUDIT_LOG",
+            "record": {
+              "identity": "stored-decision-2",
+              "payload": {
+                "event_type": "HUMAN_DECISION",
+                "event_id": "stored-decision-2",
+                "actor_ref": "synthetic-storage-actor",
+                "scope_ref": "synthetic-storage-scope",
+                "object_refs": [
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "MANAGEMENT_LOG",
+                    "identity": "stored-management-1"
+                  },
+                  {
+                    "ref_type": "CANONICAL",
+                    "origin_log": "SCHEMA_LOG",
+                    "identity": "stored-schema"
+                  }
+                ],
+                "occurred_at": "2026-11-08T00:00:01Z",
+                "recorded_at": "2026-11-08T00:00:02Z"
+              }
+            }
+          },
+          "expected": {
+            "accepted": true,
+            "code": "APPENDED",
+            "history_delta": 1,
+            "before_equals_after": false
+          },
+          "fixture_writer_ref": "synthetic-storage-writer"
+        }
+      ]
+    },
+    {"scenario_id":"accountability-content-with-incorporated-act","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D014"],"preconditions":{"authorized_audit_writer_refs":["writer-tech-1"]},
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "accountable-input", "payload": {}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"accountability_view_fixture": true, "request": {"event_id": "accountability-carrier", "representation": "CONTENT"}}, "expected": {"accepted": false, "code": "ACCOUNTABILITY_ACT_NOT_RECORDED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "accountability-carrier", "payload": {"event_type": "HUMAN_DECISION", "event_id": "accountability-carrier", "actor_ref": "synthetic-human", "scope_ref": "synthetic-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "accountable-input"}], "occurred_at": "2026-11-08T12:00:00Z", "recorded_at": "2026-11-08T12:00:01Z", "act_summary": "Synthetic act with an accountability record."}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"accountability_view_fixture": true, "request": {"event_id": "accountability-carrier", "representation": "CONTENT"}}, "expected": {"accepted": true, "code": "ACCOUNTABILITY_MATERIAL_REBUILT", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"accountability_view_fixture": true, "request": {"event_id": "accountability-carrier", "representation": "REFERENCE"}}, "expected": {"accepted": false, "code": "ACCOUNTABILITY_ACT_EVIDENCE_UNBOUND", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {"scenario_id":"compaction-preserves-cross-log-decision-references","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D117"],"foundation_profile":"CANONICAL_LOG_COMPACTION_V1","preconditions":{"authorized_audit_writer_refs":["writer-tech-1"]},
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "shared-target", "payload": {"scope": "domain"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "SCHEMA_LOG", "record": {"identity": "shared-target", "payload": {"scope": "schema"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "compacted-decision", "payload": {"event_type": "HUMAN_DECISION", "event_id": "compacted-decision", "actor_ref": "synthetic-human", "scope_ref": "synthetic-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "shared-target"}], "occurred_at": "2026-11-08T12:00:00Z", "recorded_at": "2026-11-08T12:00:01Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "AUDIT_LOG", "mutation": "ALTER_DECISION_REFERENCE"}, "expected": {"accepted": false, "code": "COMPACTION_HISTORY_MISMATCH", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "AUDIT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_RESTORED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"compaction_fixture": "RESTORE", "log": "MANAGEMENT_LOG"}, "expected": {"accepted": true, "code": "COMPACTION_RESTORED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "CHECK_OBJECT_REFS", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "compacted-decision"}, {"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "shared-target"}, {"ref_type": "CANONICAL", "origin_log": "SCHEMA_LOG", "identity": "shared-target"}]}, "expected": {"accepted": true, "code": "REFERENCES_RESOLVED", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {"scenario_id":"rebuild-view-with-versioned-material-and-distinct-cutoffs","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-L023-A01", "JN-CORE-0_2-REQ-L023-A02", "JN-CORE-0_2-REQ-L024-A01", "JN-CORE-0_2-REQ-L024-A02"],"foundation_profile":"DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "resolution-match-v1", "payload": {"subject_ref": "subject-1", "fields": {"record_kind": "expected-kind"}}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-v1", "audit_cutoff": 1}}, "expected": {"accepted": true, "code": "OMISSION_VIEW_RESOLVED", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-v1", "audit_cutoff": 0}}, "expected": {"accepted": false, "code": "OMISSION_EVENT_NOT_FOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-v1", "audit_cutoff": 60}}, "expected": {"accepted": false, "code": "OMISSION_VIEW_AUDIT_CUTOFF_INVALID", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-missing-evidence"}}, "expected": {"accepted": false, "code": "RESOLUTION_EVIDENCE_NOT_FOUND", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission", "resolution_evaluation_ref": "resolution-evaluation-v1", "audit_cutoff": 1}, "expected_view": {"resolution": "RESOLVED", "input_claim": "caller"}}, "expected": {"accepted": false, "code": "OMISSION_VIEW_INPUTS_MISMATCH", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {"scenario_id":"void-omission-through-prior-human-decision","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D113"],"foundation_profile":"DETERMINISTIC_REEVALUATION_V1",
+      "steps": [
+        {"operation": {"reevaluation_fixture": true, "request": {"evaluation_ref": "evaluation-1", "write": {"kind": "CANONICAL_EVENT", "event_type": "OMISSION_DETECTED", "identity": "reevaluation-omission", "recorded_at": "2026-11-08T00:00:00Z"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "auto-void", "payload": {"kind": "VOID", "antecedent_ref": {"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "reevaluation-omission"}}}}, "expected": {"accepted": false, "code": "OMISSION_VOID_REQUIRES_HUMAN_DECISION", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "voiding-decision", "payload": {"event_type": "HUMAN_DECISION", "event_id": "voiding-decision", "actor_ref": "synthetic-human", "scope_ref": "synthetic-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "noise-1"}], "occurred_at": "2026-11-08T12:00:00Z", "recorded_at": "2026-11-08T12:00:01Z", "kind": "VOID", "antecedent_ref": {"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "reevaluation-omission"}}}}, "expected": {"accepted": false, "code": "OMISSION_VOID_OBJECT_UNBOUND", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "voiding-decision", "payload": {"event_type": "HUMAN_DECISION", "event_id": "voiding-decision", "actor_ref": "synthetic-human", "scope_ref": "synthetic-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "reevaluation-omission"}], "occurred_at": "2026-11-08T12:00:00Z", "recorded_at": "2026-11-08T12:00:01Z", "kind": "VOID"}}}, "expected": {"accepted": false, "code": "REVISION_REQUIRES_ANTECEDENT_REF", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "voiding-decision", "payload": {"event_type": "HUMAN_DECISION", "event_id": "voiding-decision", "actor_ref": "synthetic-human", "scope_ref": "synthetic-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "reevaluation-omission"}], "occurred_at": "2026-11-08T12:00:00Z", "recorded_at": "2026-11-08T12:00:01Z", "kind": "VOID", "antecedent_ref": {"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "voiding-decision"}}}}, "expected": {"accepted": false, "code": "SELF_REFERENCE", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "voiding-decision", "payload": {"event_type": "HUMAN_DECISION", "event_id": "voiding-decision", "actor_ref": "synthetic-human", "scope_ref": "synthetic-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "reevaluation-omission"}], "occurred_at": "2026-11-08T12:00:00Z", "recorded_at": "2026-11-08T12:00:01Z", "kind": "VOID", "antecedent_ref": {"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "missing-omission"}}}}, "expected": {"accepted": false, "code": "UNRESOLVED_REFERENCE", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "voiding-decision", "payload": {"event_type": "HUMAN_DECISION", "event_id": "voiding-decision", "actor_ref": "synthetic-human", "scope_ref": "synthetic-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "reevaluation-omission"}], "occurred_at": "2026-11-08T12:00:00Z", "recorded_at": "2026-11-08T12:00:01Z", "kind": "VOID", "antecedent_ref": {"ref_type": "CANONICAL", "origin_log": "AUDIT_LOG", "identity": "reevaluation-omission"}}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"omission_view_fixture": true, "request": {"omission_event_id": "reevaluation-omission"}}, "expected": {"accepted": true, "code": "OMISSION_VIEW_OPEN", "history_delta": 0, "before_equals_after": true}}
+      ]
+    },
+    {"scenario_id":"verdict-only-through-human-decision-carrier","classification":"POSITIVE_NEGATIVE","requirement_ids":["JN-CORE-0_2-REQ-D116"],"preconditions":{"authorized_audit_writer_refs":["writer-tech-1"]},
+      "steps": [
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "verdict-proposal", "payload": {}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}},
+        {"operation": {"operation": "APPEND", "log": "MANAGEMENT_LOG", "record": {"identity": "synthetic-verdict", "payload": {"event_type": "HUMAN_VERDICT", "event_id": "synthetic-verdict"}}}, "expected": {"accepted": false, "code": "HUMAN_VERDICT_OUTSIDE_CANONICAL_INVENTORY", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "SCHEMA_LOG", "record": {"identity": "synthetic-verdict", "payload": {"event_type": "HUMAN_VERDICT", "event_id": "synthetic-verdict"}}}, "expected": {"accepted": false, "code": "HUMAN_VERDICT_OUTSIDE_CANONICAL_INVENTORY", "history_delta": 0, "before_equals_after": true}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "synthetic-verdict", "payload": {"event_type": "HUMAN_VERDICT", "event_id": "synthetic-verdict"}}}, "expected": {"accepted": false, "code": "AUDIT_EVENT_TYPE_NOT_CANONICAL", "history_delta": 0, "before_equals_after": true}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}},
+        {"operation": {"operation": "APPEND", "log": "AUDIT_LOG", "record": {"identity": "synthetic-verdict", "payload": {"event_type": "HUMAN_DECISION", "event_id": "synthetic-verdict", "actor_ref": "synthetic-human", "scope_ref": "synthetic-scope", "object_refs": [{"ref_type": "CANONICAL", "origin_log": "MANAGEMENT_LOG", "identity": "verdict-proposal"}], "occurred_at": "2026-11-08T12:00:00Z", "recorded_at": "2026-11-08T12:00:01Z", "human_verdict": "CONFIRMED"}}}, "expected": {"accepted": true, "code": "APPENDED", "history_delta": 1, "before_equals_after": false}, "context": {"channel": "AUDIT_WRITER", "writer_ref": "writer-tech-1"}}
+      ]
+    }
+  ]
+}

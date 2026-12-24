@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/accountability-record.schema.json",
+  "title": "Bound synthetic accountability record",
+  "$comment": "Read projection of the canonical record in the synthetic test profile. No assertion about real authority, competence or authenticity.",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attributed_act": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "origin_log": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identity": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "origin_log",
+          "identity"
+        ]
+      }
+    },
+    "act_evidence": {
+      "type": "object",
+      "properties": {
+        "artifact_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "artifact_ref",
+        "artifact_version",
+        "artifact_digest"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "actor_ref",
+    "scope_ref",
+    "occurred_at",
+    "attributed_act",
+    "object_refs",
+    "act_evidence"
+  ]
+}

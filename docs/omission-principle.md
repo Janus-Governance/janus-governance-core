@@ -1,61 +1,18 @@
 # Omission as Structured Evidence
 
-## 1. Core Idea
+This pedagogical note is informative and subordinate to Core Lite v0.2.
 
-Most systems record what happened.
-Janus also records what should have happened but did not.
+## Core idea
 
-In Janus, omission is not silence.
-Omission is structured evidence.
+Absence is not automatically evidence. E− exists only under the complete requirements restated in `governance/governance-scope.md`: the expectation version is recorded before observation and declares provenance, temporal applicability, and due condition; due status is determinable at a compliant cutoff; the scope, versioned procedure, schema context for all considered records, and observation are reproducible.
 
-This document is informative. Janus Core Lite v0.2 is the normative source and defines the conditions for E−.
+When those conditions are met, `OMISSION_DETECTED` may record the E− observation in `AUDIT_LOG`. The event is not itself E− and does not automatically establish fault, accountability, noncompliance, or a human decision.
 
-## 2. Classical Model vs Janus Model
+## Distinctions
 
-Classical systems:
-- positive event recorded
-- absence remains silent
+- E+ and E− are evidence classes, not Boolean values or exhaustive outcomes.
+- `HUMAN_DECISION` records a prior human authority act and is not E+.
+- a current view derived from omission records does not replace historical events
+- illustrative runtime output does not prove Core conformance
 
-Janus:
-- E+ = evidence explicitly recorded in a system of record
-- E− = evidence derived from a verified absence that satisfies the expectation, scope, observation, and schema-context requirements in Core §5
-- governance evaluation uses evidence without redefining the Core evidence classes
-
-## 3. Why This Matters
-
-Omissions are often the most critical failures in socio-technical systems.
-Examples:
-- missing validation
-- missing human decision
-- missing required review
-- missing protocol step
-
-## 4. Canonical Janus Expression
-
-E+ = explicit evidence
-E− = verified omission evidence under Core §5
-
-For governance-required activity:
-
-E+ and E− are evidence classes, not interchangeable verdict labels.
-
-A missing event supports E− only when every condition in Core §5 is met. A conforming omission record uses the Core-defined `OMISSION_DETECTED` governance event.
-
-## 5. Runtime Demonstration
-
-The Node demo illustrates a simplified omission-detection flow by emitting audit events when a governance-required event is missing. Its implementation-specific labels and counts do not establish conformity or validate the Core under scale.
-
-Use this example:
-
-1000 CHANGE_PROPOSED
-→ 464 HUMAN_DECISION_REGISTERED
-→ 536 OMISSION_DETECTED (E−)
-
-Consistency:
-The arithmetic is a property of this generated example, not a normative Core equation.
-
-`HUMAN_DECISION_REGISTERED` is a runtime-specific label associated with the open technical divergence R1-011. The only canonical human-authority event is `HUMAN_DECISION`.
-
-## 6. Principle
-
-What did not happen, when it was required to happen, is part of system truth.
+The practical principle is narrower than “all silence is evidence”: a qualified, reproducible absence relative to a prior expectation can be preserved as evidence.

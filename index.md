@@ -2,36 +2,28 @@
 
 Official documentation entry point.
 
-➡ Start here: [Documentation Index](docs/index.md)
+## Primary specification
 
----
+- [Core Lite v0.2](core/lite/JANUS_CORE_LITE_v0.2.md) — primary internal normative baseline (Status: Draft)
+- [Documentation index](docs/index.md)
 
-## Core specification
-- Core Lite v0.2: `core/lite/JANUS_CORE_LITE_v0.2.md`
+## Draft RFCs
 
-## RFCs
-- RFC 0001–0008: see `rfcs/`
+RFC 0001–0008 are Draft, nonnormative proposals subordinate to Core Lite v0.2. See `rfcs/`.
 
-<h2>Executable Demonstration</h2>
+## Illustrative runtime material
 
-<p>Janus includes a minimal executable runtime demonstrating:</p>
+The [demo walkthrough](docs/demo-run.md) is illustrative. The [Node demo](runtimes/demo-node/README.md) is classified `LEGACY_NONCONFORMING_PENDING_GATE_3`; neither surface is executable proof or establishes Core conformance.
 
-<p>The runtime is a technical illustration. It does not redefine Core Lite v0.2 and does not establish conformity.</p>
-<ul>
-	<li>governance evaluation</li>
-	<li>omission detection</li>
-	<li>human authority registration</li>
-	<li>audit events</li>
-	<li>deterministic rebuild</li>
-</ul>
+Markdown sources and generated HTML outputs are technically reconciled. Deterministic generation and semantic and structural checks passed as `PASS_NOT_CONFORMANCE`. Gate 1 formal state is recorded only in the campaign ledger by an explicit HEAD decision; this document does not constitute or predict that decision. Publication remains **BLOCKED** pending explicit HEAD authorization for this scope. This does not establish runtime, CI, standards, release, publication, or conformance status.
 
-<p>
-	<a href="https://github.com/Janus-Governance/janus-governance-core/blob/main/docs/demo-run.md">60-second demo walkthrough</a>
-	·
-	<a href="https://github.com/Janus-Governance/janus-governance-core/tree/main/runtimes/demo-node">Reference runtime</a>
-</p>
+## Papers
 
-<pre><code>node runtimes/demo-node/demo.js</code></pre>
+- [Janus Foundational Paper v1.0.2](https://doi.org/10.5281/zenodo.23460644)
+- [Janus Framework Paper v1.1](https://doi.org/10.5281/zenodo.23459840)
+- [The Missing Decision Layer v1.1](https://doi.org/10.5281/zenodo.23459866)
+- [Spanish translation of the Janus Foundational Paper v1.0.2 (PDF)](https://github.com/Janus-Governance/janus-governance-core/blob/fe208cf6f21fb5ac01711875e69ef0823a0ae14e/docs/paper/janus-foundational-paper-v1.0.2-es-419.pdf)
 
 ## Repository
+
 https://github.com/Janus-Governance/janus-governance-core

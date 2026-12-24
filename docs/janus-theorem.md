@@ -1,44 +1,15 @@
-# Illustrative Janus Governance Completeness Model
+# Historical Note — Governance Coverage Intuition
 
-## 1. Context
+This document preserves a pedagogical intuition formerly described as a “completeness property.” It is nonnormative and does not assert a theorem, exhaustive outcome algebra, runtime proof, or measurable conformance result.
 
-Janus is a governance evaluation model where actions that require oversight must produce structured evidence.
+## Evidence classes
 
-This document is informative. It presents an illustrative completeness model; it does not add a Core requirement or establish conformity. Janus Core Lite v0.2 remains the normative source.
+E+ classifies explicit recorded evidence. E− classifies evidence derived from a verified absence under the full Core v0.2 conditions. They are neither Boolean complements nor mutually exhaustive outcomes, and they are not event types or verdicts.
 
-Janus distinguishes two types of evidence:
+`HUMAN_DECISION` is a canonical event recording a prior human act; it is not E+. `OMISSION_DETECTED` records a qualified E− observation; it is not itself E−.
 
-E+ = evidence explicitly recorded in a system of record
-E− = evidence derived from a verified absence that meets all conditions in Core §5
+## Limited intuition
 
-## 2. Core Rule
+A governance design can reduce silent failure by declaring versioned expectations and observing both available records and qualified absences. That design goal does not imply that every activity resolves into exactly one of E+ or E−, that every missing record is E−, or that the resulting system is complete.
 
-Core Lite v0.2 states that a claim is supported if E+ recorded evidence exists OR E− verified omission exists. E− exists only when every condition in Core §5 is met; `OMISSION_DETECTED` records an instance of E− meeting those conditions.
-
-Interpretation, escalation, and accountability MAY require human judgment. Governance evaluation flows may produce `OMISSION_DETECTED`; they do not originate `HUMAN_DECISION`.
-
-## 3. Informative Interpretation
-
-This document uses “completeness” only as an informal description of examining recorded evidence and verified omissions within a defined evaluation. Core Lite v0.2 does not define E+ and E− as Boolean outcomes, an exhaustive partition, a union called “governance truth”, or an equation for all governance outcomes.
-
-## 4. Deterministic Rebuild
-
-Given all log records, relevant schemas, and referenced evidence artifacts, an implementation SHOULD be able to deterministically rebuild governance-relevant views and findings. This is the rebuildability rule stated by Core §4; it is not a completeness proof.
-
-## 5. Runtime Illustration
-
-The reference runtime illustrates selected behavior for its generated dataset. It does not prove semantic conformity with the Core.
-
-Example:
-
-1000 CHANGE_PROPOSED  
-→ 464 HUMAN_DECISION_REGISTERED
-→ 536 OMISSION_DETECTED (E−)
-
-Dataset accounting only: 464 + 536 = 1000.
-
-`HUMAN_DECISION_REGISTERED` is a runtime-specific label associated with the open technical divergence R1-011. The only canonical human-authority event is `HUMAN_DECISION`.
-
-## 6. Principle
-
-This illustrative model adds no completeness definition to the Core. The Core rules quoted above remain controlling.
+Any historical counts or stress-test examples belong to illustrative runtime material and provide no normative or statistical claim about Core Lite v0.2.

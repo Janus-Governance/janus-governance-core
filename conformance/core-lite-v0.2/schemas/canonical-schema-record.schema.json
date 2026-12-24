@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://janus.invalid/conformance/core-lite-v0.2/canonical-schema-record.schema.json",
+  "title": "Source-local structural definitions in SCHEMA_LOG",
+  "$comment": "Concrete in-memory test profile of material stored or interpreted by the Core harness.",
+  "type": "object",
+  "required": [
+    "source_ref",
+    "version",
+    "applicable_from_ordinal",
+    "applicable_through_ordinal",
+    "definition"
+  ],
+  "properties": {
+    "source_ref": {
+      "type": "string",
+      "enum": [
+        "MANAGEMENT_LOG",
+        "AUDIT_LOG"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "applicable_from_ordinal": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "applicable_through_ordinal": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "definition": {
+      "type": "object",
+      "required": [
+        "record_kind"
+      ],
+      "properties": {
+        "record_kind": {
+          "type": "string",
+          "enum": [
+            "string",
+            "number"
+          ]
+        }
+      }
+    }
+  }
+}
