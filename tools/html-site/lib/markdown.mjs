@@ -11,7 +11,8 @@ const MARKDOWN_OPTIONS = Object.freeze({
 });
 
 export function createHeadingIdFactory() {
-  const counts = new Map();
+  const used = new Set(['main-content']);
+  const nextSuffix = new Map();
   return (text) => {
     const base = text
       .normalize('NFKD')
@@ -20,9 +21,17 @@ export function createHeadingIdFactory() {
       .replace(/[^\p{L}\p{N}]+/gu, '-')
       .replace(/-+/g, '-')
       .replace(/^-|-$/g, '') || 'section';
-    const count = (counts.get(base) ?? 0) + 1;
-    counts.set(base, count);
-    return count === 1 ? base : `${base}-${count}`;
+    let id = base;
+    if (used.has(id)) {
+      let suffix = nextSuffix.get(base) ?? 2;
+      do {
+        id = `${base}-${suffix}`;
+        suffix += 1;
+      } while (used.has(id));
+      nextSuffix.set(base, suffix);
+    }
+    used.add(id);
+    return id;
   };
 }
 
@@ -157,7 +166,7 @@ export async function renderMarkdownSource(sourcePath, context) {
   markdown.renderer.rules.fence = (tokens, index, options, environment, renderer) => {
     const rendered = defaultFence(tokens, index, options, environment, renderer);
     const info = markdown.utils.escapeHtml(tokens[index].info.trim());
-    return rendered.replace('<code', `<code data-janus-code-info="${info}"`);
+    return rendered.replace('<code', () => `<code data-janus-code-info="${info}"`);
   };
   const defaultLinkClose = markdown.renderer.rules.link_close
     ?? ((tokens, index, options, environment, renderer) => renderer.renderToken(tokens, index, options));

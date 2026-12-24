@@ -46,6 +46,12 @@ function textContent(node) {
   return (node?.childNodes ?? []).map(textContent).join('');
 }
 
+function textOnlyContent(node, label) {
+  const children = node.childNodes ?? [];
+  invariant(children.every((child) => child.nodeName === '#text'), `${label} must contain only text`);
+  return children.map((child) => child.value).join('');
+}
+
 function requireOnlyWhitespaceText(node, label) {
   for (const child of node.childNodes ?? []) {
     if (child.nodeName === '#text') invariant(child.value.trim() === '', `${label} contains undeclared visible text`);
@@ -55,6 +61,13 @@ function requireOnlyWhitespaceText(node, label) {
 function exactlyOne(nodes, label) {
   invariant(nodes.length === 1, `${label} must occur exactly once`);
   return nodes[0];
+}
+
+function requiredChromeChild(node, tag, label) {
+  requireOnlyWhitespaceText(node, label);
+  const child = exactlyOne(directElements(node), label);
+  invariant(child.tagName === tag, `${label} must be ${tag}`);
+  return child;
 }
 
 function fenceLanguageClass(info) {
@@ -70,7 +83,8 @@ export function parseStrict(html, label) {
 }
 
 function independentHeadingIdFactory() {
-  const counts = new Map();
+  const occupied = new Set(['main-content']);
+  const nextSuffix = new Map();
   return (text) => {
     const base = text
       .normalize('NFKD')
@@ -79,9 +93,15 @@ function independentHeadingIdFactory() {
       .replace(/[^\p{L}\p{N}]+/gu, '-')
       .replace(/-+/g, '-')
       .replace(/^-|-$/g, '') || 'section';
-    const count = (counts.get(base) ?? 0) + 1;
-    counts.set(base, count);
-    return count === 1 ? base : `${base}-${count}`;
+    let id = base;
+    if (occupied.has(id)) {
+      let suffix = nextSuffix.get(base) ?? 2;
+      while (occupied.has(`${base}-${suffix}`)) suffix += 1;
+      id = `${base}-${suffix}`;
+      nextSuffix.set(base, suffix + 1);
+    }
+    occupied.add(id);
+    return id;
   };
 }
 
@@ -323,7 +343,7 @@ function domInline(nodes, chrome) {
     }
     if (node.tagName === 'code') {
       requireAttributes(node, {}, 'inline code');
-      result.push({ type: 'inline_code', value: textContent(node) });
+      result.push({ type: 'inline_code', value: textOnlyContent(node, 'inline code') });
     } else if (['em', 'strong', 's'].includes(node.tagName)) {
       requireAttributes(node, {}, `source ${node.tagName}`);
       result.push({ type: node.tagName, children: domInline(node.childNodes ?? [], chrome) });
@@ -370,14 +390,15 @@ function domBlock(node, chrome) {
   }
   if (node.tagName === 'pre') {
     requireAttributes(node, {}, 'source code block wrapper');
-    const code = exactlyOne(directElements(node).filter((child) => child.tagName === 'code'), 'code block child');
+    const code = exactlyOne(node.childNodes ?? [], 'code block child');
+    invariant(code.tagName === 'code', 'code block child must be code');
     const info = attr(code, 'data-janus-code-info');
     if (info === null) requireAttributes(code, {}, 'indented code');
     else {
       const languageClass = fenceLanguageClass(info);
       requireAttributes(code, languageClass ? { 'data-janus-code-info': info, class: languageClass } : { 'data-janus-code-info': info }, 'fenced code');
     }
-    return { type: 'code_block', kind: info === null ? 'indented' : 'fenced', info: info ?? '', languageClass: info === null ? null : fenceLanguageClass(info), value: textContent(code) };
+    return { type: 'code_block', kind: info === null ? 'indented' : 'fenced', info: info ?? '', languageClass: info === null ? null : fenceLanguageClass(info), value: textOnlyContent(code, 'code block content') };
   }
   if (node.tagName === 'hr') {
     requireAttributes(node, {}, 'source thematic break');
@@ -815,8 +836,7 @@ function validateCommonSecurity(document, html, entry, configuration, repoRoot, 
 function validateNavigation(node, entry, configuration) {
   const chrome = configuration.contract.chrome_text;
   requireAttributes(node, { class: 'primary-navigation', 'aria-label': chrome.primary_navigation_label }, 'primary navigation');
-  requireOnlyWhitespaceText(node, 'primary navigation');
-  const list = exactlyOne(directElements(node).filter((child) => child.tagName === 'ul'), 'primary navigation list');
+  const list = requiredChromeChild(node, 'ul', 'primary navigation list');
   requireAttributes(list, {}, 'primary navigation list');
   requireOnlyWhitespaceText(list, 'primary navigation list');
   const items = directElements(list);
@@ -824,34 +844,31 @@ function validateNavigation(node, entry, configuration) {
   invariant(items.length === expected.length && items.every((item) => item.tagName === 'li'), 'primary navigation item structure mismatch');
   for (let index = 0; index < expected.length; index += 1) {
     requireAttributes(items[index], {}, 'primary navigation item');
-    requireOnlyWhitespaceText(items[index], 'primary navigation item');
-    const link = exactlyOne(directElements(items[index]).filter((child) => child.tagName === 'a'), 'primary navigation link');
+    const link = requiredChromeChild(items[index], 'a', 'primary navigation link');
     const href = expectedSiteHref(entry.output, expected[index].route);
     requireAttributes(link, { href }, 'primary navigation link');
-    invariant(attr(link, 'href') === href && textContent(link) === expected[index].label, 'primary navigation content mismatch');
+    invariant(attr(link, 'href') === href && textOnlyContent(link, 'primary navigation link') === expected[index].label, 'primary navigation content mismatch');
   }
 }
 
 function validateBreadcrumb(node, entry, configuration) {
   const chrome = configuration.contract.chrome_text;
   requireAttributes(node, { class: 'breadcrumb', 'aria-label': chrome.breadcrumb_label }, 'breadcrumb');
-  requireOnlyWhitespaceText(node, 'breadcrumb');
-  const list = exactlyOne(directElements(node).filter((child) => child.tagName === 'ol'), 'breadcrumb list');
+  const list = requiredChromeChild(node, 'ol', 'breadcrumb list');
   requireAttributes(list, {}, 'breadcrumb list');
   requireOnlyWhitespaceText(list, 'breadcrumb list');
   const items = directElements(list);
   invariant(items.length === (entry.route === '/' ? 1 : 2) && items.every((item) => item.tagName === 'li'), 'breadcrumb item count mismatch');
   if (entry.route !== '/') {
     requireAttributes(items[0], {}, 'breadcrumb home item');
-    requireOnlyWhitespaceText(items[0], 'breadcrumb home item');
-    const home = exactlyOne(directElements(items[0]).filter((child) => child.tagName === 'a'), 'breadcrumb home link');
+    const home = requiredChromeChild(items[0], 'a', 'breadcrumb home link');
     const href = expectedSiteHref(entry.output, '/');
     requireAttributes(home, { href }, 'breadcrumb home link');
-    invariant(attr(home, 'href') === href && textContent(home) === chrome.breadcrumb_home, 'breadcrumb home mismatch');
+    invariant(attr(home, 'href') === href && textOnlyContent(home, 'breadcrumb home link') === chrome.breadcrumb_home, 'breadcrumb home mismatch');
   }
   const current = items.at(-1);
   requireAttributes(current, { 'aria-current': 'page' }, 'breadcrumb current item');
-  invariant(attr(current, 'aria-current') === 'page' && textContent(current) === entry.title, 'breadcrumb current item mismatch');
+  invariant(attr(current, 'aria-current') === 'page' && textOnlyContent(current, 'breadcrumb current item') === entry.title, 'breadcrumb current item mismatch');
 }
 
 function validateStatusPanel(node, entry, manifest, configuration) {
@@ -947,7 +964,7 @@ function validateClosedChrome(document, entry, manifest, configuration, sourceHa
   requireAttributes(headerChildren[0], { class: 'site-name' }, 'site name');
   invariant(textContent(headerChildren[0]) === chrome.site_name, 'site name mismatch');
   requireAttributes(headerChildren[1], { class: 'publication-block', role: 'status' }, 'publication block');
-  invariant(textContent(headerChildren[1]) === chrome.blocked_banner, 'publication block mismatch');
+  invariant(textOnlyContent(headerChildren[1], 'publication block') === chrome.blocked_banner, 'publication block mismatch');
   invariant(headerChildren[2].tagName === 'nav' && hasClass(headerChildren[2], 'primary-navigation'), 'primary navigation structure mismatch');
   validateNavigation(headerChildren[2], entry, configuration);
   invariant(breadcrumb.tagName === 'nav' && hasClass(breadcrumb, 'breadcrumb'), 'breadcrumb structure mismatch');

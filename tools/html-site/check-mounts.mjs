@@ -22,11 +22,14 @@ const content = file => readFileSync(file, 'utf8');
 const manifest = JSON.parse(content('site/source-manifest.json'));
 const configuration = JSON.parse(content('tools/html-site/generation-contract.json'));
 
+const stableCut = '31ebbf473550fa9dbd65f03e38add5662cb5d8a2';
 const approvedCandidate = 'cb42dbfb6bf5d859ee9bcf1fe7488c2fdaee648a';
 const integrationParent = '0e7029623ab5cd64bfc106ba0302f7513c66dccb';
-assert.equal(git('rev-parse', 'HEAD^'), approvedCandidate);
-assert.equal(git('rev-parse', 'HEAD^^'), integrationParent);
-assert.equal(git('rev-parse', 'HEAD^^^'), main);
+assert.equal(git('rev-parse', '--is-shallow-repository'), 'false', 'mount checks require full history');
+git('merge-base', '--is-ancestor', stableCut, 'HEAD');
+assert.equal(git('rev-parse', `${stableCut}^`), approvedCandidate);
+assert.equal(git('rev-parse', `${stableCut}^^`), integrationParent);
+assert.equal(git('rev-parse', `${stableCut}^^^`), main);
 for (const target of protectedPaths) {
   assert.equal(git('rev-parse', `HEAD:${target}`), git('rev-parse', `${main}:${target}`), target);
 }

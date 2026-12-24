@@ -47,13 +47,16 @@ function footerHtml(manifest, configuration, sourceHash) {
 }
 
 function applyTemplate(configuration, values) {
-  let html = configuration.template;
-  for (const [name, value] of Object.entries(values)) {
-    const marker = `{{${name}}}`;
-    invariant(html.includes(marker), `base template marker is missing: ${marker}`);
-    html = html.replace(marker, value);
+  const seen = new Set();
+  const html = configuration.template.replace(/\{\{([A-Z_]+)\}\}/g, (marker, name) => {
+    invariant(Object.hasOwn(values, name), `unknown base template marker: ${marker}`);
+    invariant(!seen.has(name), `duplicate base template marker: ${marker}`);
+    seen.add(name);
+    return values[name];
+  });
+  for (const name of Object.keys(values)) {
+    invariant(seen.has(name), `base template marker is missing: {{${name}}}`);
   }
-  invariant(!/\{\{[A-Z_]+\}\}/.test(html), 'unresolved base template marker');
   invariant(!html.includes('\r'), 'generated output must use LF line endings');
   return html.endsWith('\n') ? html : `${html}\n`;
 }

@@ -32,7 +32,7 @@ For each document, heading identifiers are generated in source order:
 4. Replace every run of characters other than Unicode letters and numbers with `-`.
 5. Trim leading and trailing `-` characters and collapse repeated `-` characters.
 6. Use `section` when normalization would otherwise be empty.
-7. For repetitions, retain the first identifier and append stable suffixes `-2`, `-3`, and so on.
+7. Reserve `main-content` for the skip-link target. If an identifier is already taken, use the first available suffix `-2`, `-3`, and so on, skipping identifiers assigned to any earlier heading.
 
 Local fragments are validated against these generated identifiers.
 

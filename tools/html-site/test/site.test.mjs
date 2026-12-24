@@ -3,6 +3,7 @@ import { chmod, cp, lstat, mkdir, readFile, readdir, stat, symlink, unlink, writ
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { before, test } from 'node:test';
+import { parse } from 'parse5';
 import {
   assertContainedPath,
   createGuardedTestRoot,
@@ -35,6 +36,7 @@ let oracle;
 let fixtureBase;
 let baselineOutput;
 let syntheticOutput;
+let syntheticContext;
 let fixtureCounter = 0;
 
 async function copyRelative(fromRoot, toRoot, relative) {
@@ -81,8 +83,8 @@ async function copyOutput(source, label) {
   return destination;
 }
 
-async function verifyFailure(outputDir, repoRoot = repositoryRoot, sourceManifest = manifest) {
-  await assert.rejects(() => verifyGeneratedSite({ repoRoot, outputDir, manifest: sourceManifest, configuration }));
+async function verifyFailure(outputDir, repoRoot = repositoryRoot, sourceManifest = manifest, expected) {
+  await assert.rejects(() => verifyGeneratedSite({ repoRoot, outputDir, manifest: sourceManifest, configuration }), expected);
 }
 
 async function findOutputContaining(outputRoot, needle) {
@@ -93,7 +95,7 @@ async function findOutputContaining(outputRoot, needle) {
   throw new Error(`output marker not found: ${needle}`);
 }
 
-async function tamper(label, needle, replacement, source = baselineOutput) {
+async function tamper(label, needle, replacement, source = baselineOutput, expected) {
   const outputDir = await copyOutput(source, label);
   const relative = await findOutputContaining(outputDir, needle);
   const file = path.join(outputDir, ...relative.split('/'));
@@ -101,7 +103,11 @@ async function tamper(label, needle, replacement, source = baselineOutput) {
   const changed = value.replace(needle, replacement);
   assert.notEqual(changed, value, `${label} must mutate output`);
   await writeFile(file, changed, 'utf8');
-  await verifyFailure(outputDir);
+  if (source === syntheticOutput) {
+    await verifyFailure(outputDir, syntheticContext.root, syntheticContext.manifest, expected);
+  } else {
+    await verifyFailure(outputDir, repositoryRoot, manifest, expected);
+  }
 }
 
 async function mutateManifest(label, mutation) {
@@ -153,6 +159,7 @@ before(async () => {
   syntheticManifest.outputs.find((entry) => entry.content_source === 'docs/demo-run.md').title = 'Synthetic';
   await writeFile(syntheticManifestPath, `${JSON.stringify(syntheticManifest, null, 2)}\n`, 'utf8');
   syntheticOutput = (await buildFixtureOutput(syntheticRoot, 'synthetic')).outputRoot;
+  syntheticContext = { root: syntheticRoot, manifest: syntheticManifest };
   await verifyGeneratedSite({ repoRoot: syntheticRoot, outputDir: syntheticOutput, manifest: syntheticManifest, configuration });
 });
 
@@ -214,6 +221,83 @@ test('duplicate repository-source indicator fails', () => tamper('indicator-dupl
 test('wrong repository-source indicator class fails', () => tamper('indicator-class', 'class="repository-source-indicator"', 'class="repository-source-indicator extra"'));
 test('wrong repository-source indicator aria fails', () => tamper('indicator-aria', 'aria-label="Repository source"', 'aria-label="Other"'));
 test('wrong repository-source indicator text fails', () => tamper('indicator-text', '> [repository source]</span>', '> changed</span>'));
+
+test('inline code rejects nested tags that preserve its text', () => tamper(
+  'inline-code-nested', '<code>rfcs/</code>', '<code><span hidden>rfcs/</span></code>',
+  baselineOutput, /inline code must contain only text/));
+test('fenced code rejects a visible sibling', () => tamper(
+  'fence-sibling', '</code></pre>', '</code><span>Extra prose</span></pre>',
+  syntheticOutput, /code block child must occur exactly once/));
+test('fenced code rejects direct wrapper text', () => tamper(
+  'fence-wrapper-text', '</code></pre>', '</code>Extra prose</pre>',
+  syntheticOutput, /code block child must occur exactly once/));
+test('indented code rejects nested tags that preserve its text', () => tamper(
+  'indented-nested', '<pre><code>indented code', '<pre><code><span hidden>indented code</span>',
+  syntheticOutput, /code block content must contain only text/));
+
+test('primary navigation rejects a sibling alongside its list', () => tamper(
+  'nav-list-sibling', 'aria-label="Primary"><ul>', 'aria-label="Primary"><span>Extra prose</span><ul>',
+  baselineOutput, /primary navigation list must occur exactly once/));
+test('primary navigation rejects a sibling alongside a link', () => tamper(
+  'nav-link-sibling', '<li><a href="./">Home</a></li>', '<li><a href="./">Home</a><span>Extra prose</span></li>',
+  baselineOutput, /primary navigation link must occur exactly once/));
+test('primary navigation link labels must remain text-only', () => tamper(
+  'nav-link-label', '<li><a href="./">Home</a></li>', '<li><a href="./"><span hidden>Home</span></a></li>',
+  baselineOutput, /primary navigation link must contain only text/));
+test('breadcrumb rejects a sibling alongside its list', () => tamper(
+  'breadcrumb-list-sibling', 'aria-label="Breadcrumb"><ol>', 'aria-label="Breadcrumb"><span>Extra prose</span><ol>',
+  baselineOutput, /breadcrumb list must occur exactly once/));
+test('breadcrumb rejects a sibling alongside the home link', () => tamper(
+  'breadcrumb-link-sibling', 'aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li>',
+  'aria-label="Breadcrumb"><ol><li><a href="../">Home</a><span>Extra prose</span></li>',
+  baselineOutput, /breadcrumb home link must occur exactly once/));
+test('breadcrumb home label must remain text-only', () => tamper(
+  'breadcrumb-link-label', 'aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li>',
+  'aria-label="Breadcrumb"><ol><li><a href="../"><span hidden>Home</span></a></li>',
+  baselineOutput, /breadcrumb home link must contain only text/));
+test('current breadcrumb label must remain text-only', () => tamper(
+  'breadcrumb-current-label', '<li aria-current="page">Janus Governance Core</li>',
+  '<li aria-current="page"><span hidden>Janus Governance Core</span></li>',
+  baselineOutput, /breadcrumb current item must contain only text/));
+test('publication warning rejects hidden descendants preserving its text', () => tamper(
+  'publication-hidden-content', '>Publication blocked</p>', '><span hidden>Publication blocked</span></p>',
+  baselineOutput, /publication block must contain only text/));
+
+async function renderAndVerifyExtendedSource(label, extra) {
+  const root = await freshFixture(label);
+  const sourcePath = path.join(root, 'docs/demo-run.md');
+  await chmod(sourcePath, 0o600);
+  const original = await readFile(sourcePath, 'utf8');
+  await writeFile(sourcePath, `${original}\n${extra}\n`, 'utf8');
+  const { fixtureManifest, outputRoot } = await buildFixtureOutput(root, label);
+  await verifyGeneratedSite({ repoRoot: root, outputDir: outputRoot, manifest: fixtureManifest, configuration });
+  return readFile(path.join(outputRoot, 'docs/demo-run.html'), 'utf8');
+}
+
+test('heading IDs skip already issued suffixes and preserve valid fragments', async () => {
+  const headings = ['Intro', 'Intro-2', 'Intro', 'Topic', 'Topic', 'Topic-2', 'Main Content'];
+  const ids = ['intro', 'intro-2', 'intro-3', 'topic', 'topic-2', 'topic-2-2', 'main-content-2'];
+  const links = ids.map((id) => `[link ${id}](#${id})`).join(' ');
+  const html = await renderAndVerifyExtendedSource('heading-collisions',
+    `${headings.map((heading) => `## ${heading}`).join('\n\n')}\n\n${links}`);
+  for (const [index, id] of ids.entries()) {
+    assert.ok(html.includes(`<h2 id="${id}">${headings[index]}</h2>`), id);
+    assert.ok(html.includes(`href="./demo-run.html#${id}"`), id);
+  }
+});
+
+test('template and fence metadata preserve literal dollar sequences and marker text', async () => {
+  const code = "$$ $& $` $' {{FOOTER}} {{UNKNOWN}}";
+  const html = await renderAndVerifyExtendedSource('literal-template-content',
+    ['```js amount-$$ note-{{FOOTER}}', code, '```'].join('\n'));
+  const nodes = [parse(html)];
+  for (const node of nodes) nodes.push(...(node.childNodes ?? []));
+  const fenced = nodes.filter((node) => node.tagName === 'code' && node.attrs?.some(
+    ({ name, value }) => name === 'data-janus-code-info' && value === 'js amount-$$ note-{{FOOTER}}'
+  ));
+  assert.equal(fenced.length, 1);
+  assert.deepEqual(fenced[0].childNodes.map(({ nodeName, value }) => [nodeName, value]), [['#text', `${code}\n`]]);
+});
 
 test('hidden publication block fails exact attributes', () => tamper('hidden-publication', '<p class="publication-block" role="status">', '<p class="publication-block" role="status" hidden>'));
 test('hidden status panel fails exact attributes', () => tamper('hidden-status', '<section class="status-panel">', '<section class="status-panel" hidden>'));
