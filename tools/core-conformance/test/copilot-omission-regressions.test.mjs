@@ -144,3 +144,56 @@ test('claim support rejects unresolved, ambiguous and mismatched observation sco
   assert.equal(supportsOmissionClaim(claim, different, observation, artifact), false);
   assert.equal(supportsOmissionClaim(claim, input, { ...observation, evaluation_ref: 'foreign' }, artifact), false);
 });
+
+test('claim support requires an explicit cutoff and a consulted source', () => {
+  const { input, logs, claim } = fixture();
+  const { result, artifact } = evaluateCanonicalOmission(input, logs);
+  const { observation } = result;
+  const { cutoff_ordinal, ...withoutCutoff } = claim;
+  assert.equal(supportsOmissionClaim(claim, input, observation, artifact), true);
+  assert.equal(supportsOmissionClaim(withoutCutoff, input, observation, artifact), false);
+  assert.equal(supportsOmissionClaim({ ...withoutCutoff, source_ref: 'other-source' }, input, observation, artifact), false);
+  assert.equal(supportsOmissionClaim({ ...claim, source_ref: 'other-source' }, input, observation, artifact), false);
+  for (const invalid of [undefined, null, -1, 1.5, NaN, Infinity, '40', Number.MAX_SAFE_INTEGER + 1, cutoff_ordinal + 1]) {
+    assert.equal(supportsOmissionClaim({ ...claim, cutoff_ordinal: invalid }, input, observation, artifact), false);
+  }
+});
+
+test('claim support rejects missing and ambiguous observed cutoff material', () => {
+  const { input, logs, claim } = fixture();
+  const { result, artifact } = evaluateCanonicalOmission(input, logs);
+  const { observation } = result;
+  const { cutoffs, ...withoutCutoffs } = observation;
+  for (const invalid of [withoutCutoffs, { ...observation, cutoffs: [] },
+    { ...observation, cutoffs: [cutoffs[0], cutoffs[0]] },
+    { ...observation, cutoffs: [{ source_ref: claim.source_ref }] },
+    { ...observation, cutoffs: [{ source_ref: 'other-source', cutoff_ordinal: claim.cutoff_ordinal }] }]) {
+    assert.equal(supportsOmissionClaim(claim, input, invalid, artifact), false);
+  }
+  const { source_ref, ...withoutSource } = claim;
+  assert.equal(supportsOmissionClaim(withoutSource, input, observation, artifact), false);
+});
+
+test('stateful E-minus claim routing preserves rejection and the canonical logs', () => {
+  const { foundation, scenario, claim } = fixture();
+  const inputs = scenario.canonical_omission_inputs;
+  const { cutoff_ordinal, ...withoutCutoff } = claim;
+  inputs.claims = [
+    claim,
+    { ...withoutCutoff, ref: 'claim-missing-cutoff', source_ref: 'other-source' }
+  ];
+  const flow = createCanonicalOmissionFixture(foundation, inputs);
+  const before = JSON.stringify(flow.state.logs);
+  const decision = flow.support(flow.state, { kind: 'E_MINUS', claim_ref: 'claim-missing-cutoff' });
+  assert.equal(decision.accepted, false);
+  assert.equal(decision.code, 'E_MINUS_CLAIM_NOT_SUPPORTED');
+  assert.equal(decision.history_delta, 0);
+  assert.equal(decision.before_hash, decision.after_hash);
+  assert.equal(JSON.stringify(decision.next_state.logs), before);
+  const positive = flow.support(flow.state, { kind: 'E_MINUS', claim_ref: claim.ref });
+  assert.equal(positive.accepted, true);
+  assert.equal(positive.history_delta, 0);
+  assert.equal(positive.before_hash, positive.after_hash);
+  assert.equal(JSON.stringify(positive.next_state.logs), before);
+  assert.equal(JSON.stringify(flow.state.logs), before);
+});
