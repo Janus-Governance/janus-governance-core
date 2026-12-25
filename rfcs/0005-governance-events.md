@@ -2,76 +2,23 @@
 
 Status: Draft  
 Author: Martín Nicolás Sánchez Morales  
-Created: 2026  
-Aligned with: Core Lite v0.2  
-Canonical specification: `core/lite/JANUS_CORE_LITE_v0.2.md`
+Created: 2026
 
----
+This nonnormative Draft is subordinate to Core Lite v0.2.
 
-## Authority and scope
+## Canonical set
 
-Core Lite v0.2 is the primary normative authority. This Draft explains its
-governance events. Cross-references to other Draft RFCs are informative
-navigation only and do not create normative dependencies.
+Core Lite v0.2 defines two canonical governance event types:
 
----
+- `OMISSION_DETECTED`
+- `HUMAN_DECISION`
 
-## Summary
+Names used by implementations, including registration events, gate outcomes, verdicts, or workflow statuses, are not canonical merely because they are recorded. A future canonical event requires explicit adoption by a later normative Core version, not an RFC Draft alone.
 
-Governance events are append-only `AUDIT_LOG` records concerning observation,
-evaluation, findings, or accountable human acts. Core Lite v0.2 defines two
-canonical event types: `OMISSION_DETECTED` and `HUMAN_DECISION`.
+## Distinct origins
 
----
+Evaluation may originate a structural `OMISSION_DETECTED` candidate after the E− conditions are met. `HUMAN_DECISION` instead records a prior human authority act and cannot be originated by evaluation, AI, or the Audit Writer.
 
-## Specification
+## Recording
 
-### Common event rules
-
-Every canonical `AUDIT_LOG` event carries `event_type` and `event_id`.
-`event_id` is stable, unique within the log, never reused, and persistent under
-compaction. Events are appended exclusively through an authorized Audit Writer.
-
-An event that corrects, supersedes, or voids an earlier event is appended as a
-new event with a resolvable backward reference. Existing governance events are
-never overwritten or deleted.
-
-### Canonical event types
-
-- `OMISSION_DETECTED` is produced by evaluation only when E− satisfies every
-  condition of Core §5. Its required fields are defined by Core §6.
-- `HUMAN_DECISION` represents a prior human act. Evaluation, evidence,
-  detection, agents, and runtimes do not originate it. Its required fields and
-  reference-resolution rules are defined by Core §4.
-
-The two event types are not interchangeable. Evidence is referenced by events;
-it does not automatically become an event or a human decision.
-
-This Draft does not expand the canonical event set. Any future canonical event
-requires an accepted normative change compatible with Core; a Draft RFC cannot
-introduce one unilaterally.
-
-### Log boundary
-
-Domain events and actions belong in `MANAGEMENT_LOG`. Structural definitions
-and schema evolution used to interpret records belong in `SCHEMA_LOG`.
-Governance events, accountability records, and audit findings belong in
-`AUDIT_LOG`. An E− expectation must be a defined, referenceable, versioned
-artifact recorded before the observation; Core Lite v0.2 does not prescribe
-the log or store in which that expectation is recorded. The applicable
-`SCHEMA_LOG` supplies structural and schema context only. `AUDIT_LOG` is not
-the primary domain record.
-
----
-
-## Security considerations
-
-Implementations must prevent unauthorized event insertion, unstable identity,
-unresolved mandatory references, mutation of prior events, and automated
-substitution for required human authority.
-
----
-
-## License
-
-MIT License
+Events of either type are appended exclusively through the Audit Writer and must fulfill their event-specific requirements. Core requires `HUMAN_DECISION.object_refs` to resolve before incorporation; evidence uses immutable, resolvable artifact references where Core requires them. Other resolution duties depend on the applicable event or implementation profile, and no event may reference itself. Derived current views do not replace historical events. `GOVERNANCE_FINDING` is outside the canonical event inventory. Findings may be represented by permitted content or references of canonical events, or by derived views and logically separate profile records.

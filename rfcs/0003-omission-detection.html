@@ -1,125 +1,115 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RFC 0003 — Omission Detection</title>
-    <meta name="description" content="RFC 0003 — Omission
-Detection — Janus RFC." />
-    <style>
-      :root { color-scheme: dark; }
-      body { margin: 0; padding: 0; background: #000; color: #fff;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
-          "Apple Color Emoji", "Segoe UI Emoji"; line-height: 1.6; }
-      .container { max-width: 800px; margin: 0 auto; padding: 56px 20px 64px; }
-      .back { display: inline-block; margin-bottom: 18px; color: #cfcfcf;
-        font-size: 0.98rem; text-decoration: none; }
-      .back:hover, .back:focus { color: #fff; text-decoration: underline;
-        text-underline-offset: 3px; }
-      h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
-        margin: 0 0 18px; text-align: left; }
-      h2 { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.01em;
-        margin: 24px 0 10px; }
-      h3 { font-size: 1.1rem; font-weight: 650; margin: 18px 0 8px; }
-      p { margin: 0 0 12px; color: #cfcfcf; }
-      a { color: #fff; text-decoration: none; }
-      a:hover, a:focus { text-decoration: underline; text-underline-offset: 3px; }
-      ul, ol { margin: 0 0 14px; padding-left: 22px; color: #cfcfcf; }
-      li { margin: 6px 0; }
-      code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          "Liberation Mono", "Courier New", monospace; font-size: 0.95em;
-        color: #fff; background: #111; padding: 0.15em 0.35em; border-radius: 6px; }
-      pre { margin: 0 0 14px; padding: 12px 14px; background: #0b0b0b;
-        border: 1px solid #1a1a1a; border-radius: 10px; overflow: auto; }
-      pre code { padding: 0; background: transparent; border-radius: 0; color: #cfcfcf; }
-      blockquote { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid #222;
-        background: #0b0b0b; border-radius: 8px; }
-      blockquote p { margin: 0; }
-      hr { border: 0; border-top: 1px solid #111; margin: 20px 0; }
-    </style>
-  </head>
-  <body>
-    <main class="container">
-      <a class="back" href="/rfcs/">Back to RFCs</a>
-<h1 id="rfc-0003--omission-detection">RFC 0003 — Omission Detection</h1>
-<p>Status: Draft<br />
-Author: Martín Nicolás Sánchez Morales<br />
-Created: 2026<br />
-Aligned with: Core Lite v0.2<br />
-Canonical specification:
-<code>core/lite/JANUS_CORE_LITE_v0.2.md</code></p>
-<hr />
-<h2 id="authority-and-scope">Authority and scope</h2>
-<p>Core Lite v0.2 is the primary normative authority. This Draft
-explains omission detection without adding Core requirements. Any
-divergence is resolved in favor of the canonical Core and recorded
-rather than silently rewritten.</p>
-<hr />
-<h2 id="summary">Summary</h2>
-<p><code>OMISSION_DETECTED</code> records an instance of E− that
-satisfies every condition in Core Lite v0.2 §5. It records a verified
-omission; it is not a human decision and is not evidence that an
-implementation is semantically conformant.</p>
-<hr />
-<h2 id="specification">Specification</h2>
-<h3 id="omission-detection">Omission detection</h3>
-<p>A missing record alone is not E−. Omission detection requires,
-cumulatively:</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Draft nonnormative RFC subordinate to Core Lite v0.2.">
+<title>RFC 0003 — Omission Detection</title>
+<style data-janus-template-style>
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 76rem;
+  padding: 0 1rem 2rem;
+}
+
+.skip-link {
+  left: -10000px;
+  position: absolute;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.site-header,
+.technical-footer {
+  border-block: 1px solid currentColor;
+  margin-block: 1rem;
+  padding-block: 1rem;
+}
+
+.site-name {
+  font-weight: 700;
+}
+
+.publication-block {
+  border: 2px solid currentColor;
+  font-weight: 700;
+  padding: 0.5rem;
+}
+
+.primary-navigation ul,
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+}
+
+.document-status,
+.authority-badge,
+.repository-source-indicator {
+  font-weight: 600;
+}
+
+pre {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid currentColor;
+  padding: 0.35rem;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+<p class="site-name">Janus Governance Core</p>
+<p class="publication-block" role="status">Publication blocked</p>
+<nav class="primary-navigation" aria-label="Primary"><ul><li><a href="../">Home</a></li><li><a href="./">RFCs</a></li></ul></nav>
+</header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">RFC 0003 — Omission Detection</li></ol></nav>
+<main id="main-content">
+<section class="status-panel"><p class="document-status"><span class="document-status-prefix">Document status:</span> <span class="document-status-value">DRAFT</span></p><p class="authority-badge"><span class="authority-prefix">Governing authority:</span> <span class="authority-name">Core Lite v0.2</span> <span class="authority-status">STABLE</span></p></section>
+<article data-janus-source-content="rfcs/0003-omission-detection.md">
+<h1 id="rfc-0003-omission-detection">RFC 0003 — Omission Detection</h1>
+<p>Status: Draft<br>
+Author: Martín Nicolás Sánchez Morales<br>
+Created: 2026</p>
+<p>This nonnormative Draft is subordinate to Core Lite v0.2.</p>
+<h2 id="detection-conditions">Detection conditions</h2>
+<p>Omission detection applies a versioned procedure to deterministic sources, subject, filters, window, and cutoff. It requires an expectation version recorded before observation that declares provenance, temporal applicability, and due condition; a cutoff at or after that condition with due status determinable from what was consulted up to the cutoff; applicable <code>SCHEMA_LOG</code> context for every record or event considered; and a reproducible absence observation.</p>
+<h2 id="event-profile">Event profile</h2>
+<p>When the full E− conditions are met, an <code>OMISSION_DETECTED</code> candidate may be prepared with:</p>
 <ul>
-<li>a referenceable expectation version recorded before observation,
-including provenance, temporal applicability, and the due time or
-condition;</li>
-<li>a deterministic scope containing sources, subject, filters, window,
-cutoff, and the versioned evaluation procedure;</li>
-<li>a cutoff no earlier than the expectation's due time, with due status
-determinable from the consulted material;</li>
-<li>applicable <code>SCHEMA_LOG</code> context for every record or event
-considered; and</li>
-<li>a reproducible observation relative to the scope and cutoff.</li>
+<li><code>event_type</code> and <code>event_id</code></li>
+<li><code>expectation_ref</code></li>
+<li><code>scope_ref</code>, including the deterministic cutoff</li>
+<li><code>schema_ref</code></li>
+<li>nonempty <code>evidence_refs</code></li>
+<li><code>recorded_at</code>, the event's only own time</li>
+<li>optional <code>management_refs</code></li>
 </ul>
-<h3 id="omission_detected-contract"><code>OMISSION_DETECTED</code>
-contract</h3>
-<p>When the cumulative conditions are met, evaluation may produce an
-<code>OMISSION_DETECTED</code> event. The event must include:</p>
-<ul>
-<li><code>event_type</code>;</li>
-<li><code>event_id</code>;</li>
-<li><code>expectation_ref</code>, identifying the expectation version
-evaluated;</li>
-<li><code>scope_ref</code>, identifying the deterministic search scope
-and cutoff;</li>
-<li><code>schema_ref</code>;</li>
-<li><code>evidence_refs</code>, containing at least one reference;
-and</li>
-<li><code>recorded_at</code>, the event's only own time.</li>
-</ul>
-<p><code>management_refs</code> is optional. Search execution time
-belongs in the observation artifact. The event asserts absence only
-within the recorded scope and up to the recorded cutoff. It is appended
-to <code>AUDIT_LOG</code> exclusively through an authorized Audit
-Writer.</p>
-<h3 id="later-evidence-correction-and-resolution">Later evidence,
-correction, and resolution</h3>
-<p>Later evidence or corrective action does not overwrite, delete, or
-modify the historical event. Its effect appears in the deterministically
-rebuilt view and must be supported by referenceable evidence.</p>
-<p>An omission is resolved only by a later evaluation of the same
-expectation version, using a later cutoff and corresponding evidence.
-Evaluation of a different expectation version does not resolve it. A
-later action satisfying the expectation is not a supersession of the
-historical event.</p>
-<p><code>OMISSION_DETECTED</code> is distinct from
-<code>HUMAN_DECISION</code>. Evaluation does not originate a human
-decision. A human decision about an omission modifies neither the event
-nor its evidence and constitutes neither E+ nor E−.</p>
-<hr />
-<h2 id="security-considerations">Security considerations</h2>
-<p>Incomplete search scope, retroactive expectations, inconsistent
-schemas, corrupted logs, unresolved references, or unauthorized writers
-must not be accepted as omission detection.</p>
-<hr />
-<h2 id="license">License</h2>
-<p>MIT License</p>
-    </main>
-  </body>
+<p>The candidate is submitted through the exclusive Audit Writer boundary for incorporation into <code>AUDIT_LOG</code> under the applicable event rules. Search-execution time belongs in the observation artifact. The event records E−; it is not itself E− and does not by itself establish fault, noncompliance, or human accountability.</p>
+<h2 id="historical-treatment">Historical treatment</h2>
+<p>Later evidence, action, or a derived current view does not erase the historical omission event. Resolution requires a later evaluation of the same expectation version, with a later cutoff and corresponding evidence; evaluation against another expectation version does not resolve it. A <code>HUMAN_DECISION</code> about the omission changes neither the event nor its evidence and constitutes neither E+ nor E−.</p>
+</article>
+</main>
+<footer class="technical-footer"><p><span class="contract-version"><span class="technical-label">Contract:</span> janus-html-source-authority-v1</span> <span class="generator-version"><span class="technical-label">Generator:</span> 1.0.0</span> <span class="source-hash"><span class="technical-label">Source SHA-256:</span> 8e0a34ec5041a868de66dfbd56b790c77ded8368494f20a61b9bf8b25d0505ca</span></p></footer>
+</body>
 </html>

@@ -1,31 +1,44 @@
-
----
-Janus is not a framework or a tool.
-
-It is a governance layer for AI-assisted systems.
-
-If you are new:
-
-1. Read the Core → understand the rules
-2. Use the Framework → apply the rules
-3. Explore Runtimes → see real execution
----
+# Janus Governance Core
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23460644.svg)](https://doi.org/10.5281/zenodo.23460644)
 
-License: MIT
+Janus is a stack-agnostic governance layer for AI-assisted systems. It is not a framework, workflow engine, or runtime.
 
-<p align="center">
-  <img src="assets/logo/janus-logo.svg" width="160" alt="Janus logo">
-</p>
+[Janus project](https://janusgovernance.org) · [Janus Framework](https://framework.janusgovernance.org) · [Illustrative walkthrough](docs/demo-run.md)
 
-# Janus Governance Core
+## Normative hierarchy
 
-Minimal governance kernel for AI-assisted systems.
+The primary internal normative baseline is [Core Lite v0.2](core/lite/JANUS_CORE_LITE_v0.2.md), whose document status is Stable. The [glossary](docs/glossary.md) is subordinate to it. RFC 0001–0008 remain Draft, nonnormative proposals; architecture, explanatory, demo, and runtime documents are informative.
 
-→ Start here: https://janusgovernance.org  
-→ Framework stack: https://framework.janusgovernance.org  
+The [documentation index](docs/index.md) locates the Core specification for this repository revision.
 
+Core defines canonical semantics. Versioned implementation profiles define operational choices under Core. Janus Framework is one project that supplies profiles and runtimes. Runtimes and demos may illustrate an implementation but do not redefine or prove Core conformance.
+
+## Core model
+
+- append-only `MANAGEMENT_LOG`, `SCHEMA_LOG`, and `AUDIT_LOG`
+- E+ explicit-evidence and E− omission-evidence classes
+- canonical `OMISSION_DETECTED` and `HUMAN_DECISION` events
+- exclusive Audit Writer boundary for `AUDIT_LOG`
+- referenceable context sufficient to support later reconstruction
+
+`HUMAN_DECISION` records a prior act of a designated human authority. AI and evaluation may analyze or prepare non-authoritative material. Only a record of an already-performed human act can become `HUMAN_DECISION`; the Audit Writer is the exclusive canonical appender, rejects incorporation when canonical `object_refs` do not resolve, and cannot originate the act, competence, or human judgment.
+
+## Reading order
+
+1. `core/lite/JANUS_CORE_LITE_v0.2.md`
+2. `docs/glossary.md`
+3. `docs/architecture/` and `docs/governance/`
+4. Draft RFCs in `rfcs/`
+5. illustrative demos and runtime material
+
+## Repository contents
+
+- `core/lite/` — primary normative Core Lite specification
+- `docs/` — subordinate glossary and informative documentation
+- `rfcs/` — Draft, nonnormative proposals
+- `runtimes/` and `demos/` — illustrative implementation material; the current Node demo is legacy and nonconforming pending Gate 3 source migration
+- `archive/` — historical and out-of-scope material
 
 ## Papers
 
@@ -62,150 +75,15 @@ This translation does not yet have a DOI; an independent Zenodo record has not b
 
 Version v1.0, its errata, and its addenda remain preserved in this repository as historical material.
 
----
-
-## 🚀 Quick Orientation
-
-- Understand the system → `docs/janus-explained.md`  
-- Explore the architecture → `docs/architecture/janus-stack.md`  
-- Run the deterministic demo → `docs/demo-run.md`  
-
----
-
-## What is Janus
-
-Janus is a minimal governance layer for human–AI development systems.
-
-It introduces three structural invariants:
-
-- append-only institutional logs  
-- dual evidence model (E+ / E−)  
-- explicit human authority decisions  
-
-Together these enable development environments where actions, decisions, and system states remain traceable, auditable, and deterministically reconstructible.
-
----
-
-## What this repository contains
-
-This repository defines the **Janus Core**:
-
-- canonical governance definitions  
-- RFC specifications  
-- architecture and glossary  
-- deterministic automated consistency checks
-
-It is **stack-agnostic** and does not depend on any runtime or implementation.
-
----
-
-## Deterministic Automated Consistency Checks (Node)
-
-This repository includes a minimal deterministic suite with reproducible, illustrative Janus Core Lite cases. Its output does not establish conformity.
-
----
-
-## Latest Updates
-
-- Deterministic automated consistency checks (Node) demonstrating reproducible Janus Core Lite cases
-- 60-second executable walkthrough
-- Runtime model documentation
-- "What is Janus" overview document
-- GitHub Pages section showing the illustrative walkthrough
-
-Links:
-
-- [docs/janus-explained.md](docs/janus-explained.md)
-- [docs/runtime-model.md](docs/runtime-model.md)
-- [docs/demo-run.md](docs/demo-run.md)
-- [runtimes/demo-node/](runtimes/demo-node/)
-
----
-
-Run:
-
-```bash
-node runtimes/demo-node/demo.js
-```
-
-Suite:
-
-```bash
-node demos/node/src/run-suite.js
-```
-
-Output:
-
-```
-demos/node/outputs/janus-validation-suite.json
-```
-
-The output filename retains a legacy implementation label; it does not denote semantic validation or certification.
-
----
-
-
-
-- `core/lite/` — Core Lite canonical specification  
-- `rfcs/` — RFC 0001–0008  
-- `docs/` — architecture and governance documentation  
-
-### Checks and demonstrations
-
-- `runtimes/demo-node/` — reference runtime  
-- `demos/node/` — consistency-check datasets and outputs
-
-### Non-normative material
-
-
-- `archive/` — historical and out-of-scope material  
-
----
-
-
-
-## High-level principles
-
-- Stack-agnostic Core  
-- Glossary-first semantic stability  
-- Append-only records  
-- Separation of concerns  
-- Closed-loop governance  
-- Human final authority (`HUMAN_DECISION`)  
-
----
-
 ## Status
 
-Core Lite: v0.2 Draft
+Core Lite v0.2 (Status: Stable) is the current internal normative baseline. Markdown sources and generated HTML outputs are technically reconciled, and deterministic generation plus semantic and structural checks passed as `PASS_NOT_CONFORMANCE`. Gate 1 formal state is recorded only in the campaign ledger by an explicit HEAD decision; this document does not constitute or predict that decision. Publication remains **BLOCKED** pending explicit HEAD authorization for this scope. This does not establish runtime, CI, standards, release, publication, or conformance status.
 
----
+## Paper Writing Protocol
 
-## Reading order
-1. `docs/glossary.md`  
-2. `docs/architecture/janus-stack.md`  
-3. `core/` specifications  
-
----
-
-## Governance note
-
-Janus defines closed-loop governance mechanics.  
-Final authority remains with designated humans and is explicitly recorded as `HUMAN_DECISION`.
-
----
+See [Janus LaTeX Paper Protocol](docs/janus-latex-paper-protocol.md).
 
 ## License
 
 MIT License  
 Copyright (c) 2026 Martín Nicolás Sánchez Morales
-
----
-
-## Paper Writing Protocol
-
-Technical papers in this project follow the Janus LaTeX Paper Protocol.
-
-See:
-- docs/janus-latex-paper-protocol.md
-

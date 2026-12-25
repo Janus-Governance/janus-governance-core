@@ -1,0 +1,88 @@
+{
+  "schema_version": "janus-core-b4-a-candidate-review-index-v1",
+  "status": "DRAFT_CANDIDATE_SCOPE_B4_A",
+  "base_commit": "8d960457688340d3c215fcaf9c056ca0600db339",
+  "reviewed_text_patch_sha256": "4ffe982ea2b4ed7af28f23c08238d2981fcadfe32a4db9fc355fea56f8fc551e",
+  "normative_source": {
+    "path": "core/lite/JANUS_CORE_LITE_v0.2.md",
+    "sha256": "a84c2d3f600937a9a7ca60a6dd9577847e8b6be19a9fc4d67b31a59af68a8eca"
+  },
+  "historical_inventory": {
+    "path": "conformance/core-lite-v0.2/requirements.json",
+    "sha256": "de94519d1c3f5850f1fcb0965a5ce7fbe32eb32c8fff2c3be81c304312a74cc5",
+    "scope": "GATE_2_HISTORICAL_BASELINE",
+    "commit": "8d960457688340d3c215fcaf9c056ca0600db339",
+    "test_fixture": "tools/core-conformance/test/fixtures/gate-2-canonical-storage-accountability.json"
+  },
+  "canonical_audit_event_types": [
+    "HUMAN_DECISION",
+    "OMISSION_DETECTED"
+  ],
+  "rows": [
+    {
+      "disposition": "REBOUND_TO_STATEFUL_ACCOUNTABILITY_REPRESENTATIONS",
+      "candidate_predicate": "allow accountability material as permitted event content, references or derived views",
+      "tests": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D014 accountability content, reference and view bind to one incorporated HUMAN_DECISION",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D014-profile-evidence",
+        "tools/core-conformance/test/schema-foundation.test.mjs#accountability-material-link"
+      ],
+      "requirement_id": "JN-CORE-0_2-REQ-D014",
+      "coverage_state": "REQUIREMENT_COMPLETE"
+    },
+    {
+      "disposition": "SUPERSEDED_FOR_CANONICAL_ADMISSION",
+      "candidate_predicate": "reject a standalone audit finding at the canonical audit append boundary",
+      "tests": [
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D015 separates finding format from canonical admission",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "requirement_id": "JN-CORE-0_2-REQ-D015",
+      "coverage_state": "REQUIREMENT_COMPLETE"
+    },
+    {
+      "disposition": "REBOUND_TO_CLOSED_EVENT_INVENTORY",
+      "candidate_predicate": "admit only HUMAN_DECISION and OMISSION_DETECTED under their event-specific rules",
+      "tests": [
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer",
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#D016-audit-log-governance-event",
+        "tools/core-conformance/test/schema-foundation.test.mjs#canonical-log-record-fields"
+      ],
+      "requirement_id": "JN-CORE-0_2-REQ-D016",
+      "coverage_state": "REQUIREMENT_COMPLETE"
+    },
+    {
+      "disposition": "SUPERSEDED_FOR_LOGICAL_ROUTING",
+      "candidate_predicate": "record canonical governance events in AUDIT_LOG and keep standalone evaluation results and findings outside it",
+      "tests": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#B4-A D022 keeps standalone evaluations and findings outside the canonical logs",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "requirement_id": "JN-CORE-0_2-REQ-D022",
+      "coverage_state": "REQUIREMENT_COMPLETE"
+    },
+    {
+      "disposition": "REBOUND_TO_ALL_AUDIT_APPENDS",
+      "candidate_predicate": "go through an authorized Audit Writer for every logical AUDIT_LOG append",
+      "tests": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L015-A01-authorized-audit-writer",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "requirement_id": "JN-CORE-0_2-REQ-L015-A01",
+      "coverage_state": "REQUIREMENT_COMPLETE"
+    },
+    {
+      "disposition": "PRESERVED_FOR_CANONICAL_APPENDS",
+      "candidate_predicate": "prevent direct writes that bypass the Audit Writer",
+      "tests": [
+        "tools/core-conformance/test/stateful-history-reference.test.mjs#L016-A01-no-direct-audit-writer-bypass",
+        "tools/core-conformance/test/b4-a-candidate.test.mjs#B4-A D016 admits both canonical types through the authorized writer"
+      ],
+      "requirement_id": "JN-CORE-0_2-REQ-L016-A01",
+      "coverage_state": "REQUIREMENT_COMPLETE"
+    }
+  ],
+  "reviewed_b4_a_patch_sha256": "bef9e77f1dba95e5c7f02a18dab8eecb1127061d4512e7a9a8aaf04531130c38",
+  "candidate_catalog_id": "JN-CORE-LITE-0_2-REQUIREMENTS-CANDIDATE-001",
+  "candidate_matrix_id": "JN-CORE-LITE-0_2-COVERAGE-CANDIDATE-001"
+}
