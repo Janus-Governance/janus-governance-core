@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { captureEPlusRegistry,digestEPlusContentBase64,evaluateConstitutiveEPlus,replayConstitutiveEPlus } from '../lib/e-plus-evaluator.mjs';
 
 const contentBase64='Y2xhaW0tYXJ0aWZhY3QtYnl0ZXMtdjE=';
@@ -34,5 +35,50 @@ test('Proxy traps are never executed',()=>{let traps=0;const value=input();value
 test('circular data fails closed',()=>{const value=input();value.registry.self=value.registry;code(value,'E_PLUS_CIRCULAR_DATA');});
 test('depth and node budgets fail closed',()=>{const deep=input();let cursor=deep.registry;for(let index=0;index<40;index++){cursor.extra={};cursor=cursor.extra;}code(deep,'E_PLUS_DEPTH_LIMIT');const wide=input();wide.registry.extra=Array.from({length:4096},()=>null);code(wide,'E_PLUS_NODE_LIMIT');});
 test('capture clones input and freezes every retained binding',()=>{const value=input(),source=value.registry,before=structuredClone(source),captured=captureEPlusRegistry(source);source.artifacts[0].version='changed';source.governance_events[0].subject_refs[0].subject_ref='changed';assert.equal(captured.artifacts[0].version,before.artifacts[0].version);assert.equal(captured.governance_events[0].subject_refs[0].subject_type,before.governance_events[0].subject_refs[0].subject_type);assert.equal(captured.governance_events[0].subject_refs[0].subject_ref,before.governance_events[0].subject_refs[0].subject_ref);assert.equal(Object.isFrozen(captured),true);assert.equal(Object.isFrozen(captured.artifacts[0]),true);assert.throws(()=>{captured.artifacts[0].version='mutated';});});
-test('evaluation is deterministic with exact capture and replay hashes',()=>{const first=evaluateConstitutiveEPlus(input()),second=evaluateConstitutiveEPlus(input());assert.deepEqual(first,second);assert.equal(first.capture_digest,'5f072fd5fd6a7177729825cd0fcc1e95735816953cb0e4b82d3f1e4f3cf8ab79');assert.equal(first.replay_digest,'c702b50aa7e64dcee1406b6adf6521453701a04d61b84dc0b588c9393209911e');assert.equal(first.binding.artifact_digest,digest);});
+test('evaluation is deterministic with exact capture and replay hashes',()=>{const first=evaluateConstitutiveEPlus(input()),second=evaluateConstitutiveEPlus(input());assert.deepEqual(first,second);assert.equal(first.capture_digest,'2e86ed5b994ce121cf19dcc75182f11f0a93ba12f20d7112236cfe805ac7e6de');assert.equal(first.replay_digest,'67f077b38ed4a39c4dcc6b6ab5edfa0b0fad46978d6f0e335c67e9c5a4d096a4');assert.equal(first.binding.artifact_digest,digest);});
 test('replay and raw octet digest bind only the exact supported proof',()=>{assert.equal(digestEPlusContentBase64(contentBase64),digest);const evaluated=evaluateConstitutiveEPlus(input());assert.equal(replayConstitutiveEPlus(input(),evaluated.replay_digest).matches,true);assert.equal(replayConstitutiveEPlus(input(),'a'.repeat(64)).matches,false);const missing=input();missing.governance_event_ref='missing';assert.equal(replayConstitutiveEPlus(missing,evaluated.replay_digest).matches,false);});
+
+test('capture encoding uses versioned collection boundaries', () => {
+  const value = input();
+  const { artifacts: [a], governance_events: [e] } = value.registry;
+  const ref = e.evidence_refs[0];
+  const encodeSubjects = entries => entries.map(({ subject_type, subject_ref }) => [subject_type, subject_ref]);
+  const packet = ['JANUS_E_PLUS_CAPTURE_V2',
+    [[a.system_of_record_ref, a.artifact_ref, a.version, a.digest, a.content_base64, encodeSubjects(a.subject_refs)]],
+    [[e.event_ref, [[ref.system_of_record_ref, ref.artifact_ref, ref.version, ref.digest]], encodeSubjects(e.subject_refs)]]];
+  const captured = captureEPlusRegistry(value.registry);
+  assert.equal(captured.capture_digest, createHash('sha256').update(JSON.stringify(packet)).digest('hex'));
+  const reorderedKeys = { governance_events: value.registry.governance_events, artifacts: value.registry.artifacts };
+  assert.equal(captureEPlusRegistry(reorderedKeys).capture_digest, captured.capture_digest);
+});
+
+test('E-plus replay distinguishes ordinary registry changes and declines historical fingerprints', () => {
+  const value = input();
+  const original = evaluateConstitutiveEPlus(value);
+  const positionalChanges = [
+    registry => registry.governance_events.push({ ...event(), event_ref: 'other-governance-event' }),
+    registry => registry.artifacts.push({ ...artifact(), artifact_ref: 'other-artifact' }),
+    registry => registry.governance_events[0].subject_refs.push(subject('CLAIM', 'additional-claim')),
+    registry => registry.artifacts[0].subject_refs.push(subject('CLAIM', 'additional-claim'))
+  ];
+  for (const change of positionalChanges) {
+    const changed = input();
+    change(changed.registry);
+    const checked = evaluateConstitutiveEPlus(changed);
+    assert.deepEqual(checked.binding, original.binding);
+    assert.notEqual(checked.capture_digest, original.capture_digest);
+    assert.equal(replayConstitutiveEPlus(changed, original.replay_digest).matches, false);
+  }
+  const historical = 'c702b50aa7e64dcee1406b6adf6521453701a04d61b84dc0b588c9393209911e';
+  assert.equal(replayConstitutiveEPlus(value, historical).matches, false);
+  assert.equal(replayConstitutiveEPlus(value, original.replay_digest).matches, true);
+});
+
+test('E-plus limits the encoded packet including collection metadata', () => {
+  const value = input();
+  const payload = Buffer.alloc(196608).toString('base64');
+  const digest = digestEPlusContentBase64(payload);
+  Object.assign(value.registry.artifacts[0], {content_base64: payload, digest});
+  value.registry.governance_events[0].evidence_refs[0].digest = digest;
+  code(value, 'E_PLUS_BYTE_LIMIT');
+});

@@ -41,11 +41,6 @@ function hasClass(node, name) {
   return (attr(node, 'class') ?? '').split(/\s+/).includes(name);
 }
 
-function textContent(node) {
-  if (node?.nodeName === '#text') return node.value;
-  return (node?.childNodes ?? []).map(textContent).join('');
-}
-
 function textOnlyContent(node, label) {
   const children = node.childNodes ?? [];
   invariant(children.every((child) => child.nodeName === '#text'), `${label} must contain only text`);
@@ -56,6 +51,12 @@ function requireOnlyWhitespaceText(node, label) {
   for (const child of node.childNodes ?? []) {
     if (child.nodeName === '#text') invariant(child.value.trim() === '', `${label} contains undeclared visible text`);
   }
+}
+
+function requireTextLabel(node, tag, attributes, expected, label) {
+  invariant(node.tagName === tag, `${label} must be a ${tag}`);
+  requireAttributes(node, attributes, label);
+  invariant(textOnlyContent(node, label) === expected, `${label} text mismatch`);
 }
 
 function exactlyOne(nodes, label) {
@@ -335,8 +336,8 @@ function domInline(nodes, chrome) {
       continue;
     }
     if (hasClass(node, 'repository-source-indicator')) {
-      requireAttributes(node, { class: 'repository-source-indicator', 'aria-label': chrome.repository_source_indicator_aria }, 'repository-source indicator');
-      invariant(textContent(node).trim() === chrome.repository_source_indicator_visible, 'repository-source indicator visible text differs');
+      requireTextLabel(node, 'span', { class: 'repository-source-indicator', 'aria-label': chrome.repository_source_indicator_aria },
+        ` ${chrome.repository_source_indicator_visible}`, 'repository-source indicator');
       const previous = nodes[index - 1];
       invariant(previous?.tagName === 'a' && attr(previous, 'data-janus-link-kind') === 'repository-source', 'repository-source indicator must immediately follow its link');
       continue;
@@ -874,43 +875,57 @@ function validateBreadcrumb(node, entry, configuration) {
 function validateStatusPanel(node, entry, manifest, configuration) {
   const chrome = configuration.contract.chrome_text;
   requireAttributes(node, { class: 'status-panel' }, 'status panel');
+  requireOnlyWhitespaceText(node, 'status panel');
   const children = directElements(node);
   invariant(children.length === 2 && children.every((child) => child.tagName === 'p'), 'status panel structure mismatch');
-  invariant(textContent(children[0]) === `${chrome.document_status_prefix} ${entry.document_status}`, 'document status chrome mismatch');
-  invariant(textContent(children[1]) === `${chrome.authority_prefix} ${chrome.authority_name} ${manifest.normative_authority_status}`, 'authority chrome mismatch');
-  requireAttributes(children[0], { class: 'document-status' }, 'document status paragraph');
-  requireAttributes(children[1], { class: 'authority-badge' }, 'authority paragraph');
-  const statusSpans = directElements(children[0]);
-  const authoritySpans = directElements(children[1]);
-  invariant(statusSpans.length === 2 && authoritySpans.length === 3, 'status panel span structure mismatch');
-  requireAttributes(statusSpans[0], { class: 'document-status-prefix' }, 'status prefix');
-  requireAttributes(statusSpans[1], { class: 'document-status-value' }, 'status value');
-  requireAttributes(authoritySpans[0], { class: 'authority-prefix' }, 'authority prefix');
-  requireAttributes(authoritySpans[1], { class: 'authority-name' }, 'authority name');
-  requireAttributes(authoritySpans[2], { class: 'authority-status' }, 'authority status');
+  const [status, authority] = children;
+  requireAttributes(status, { class: 'document-status' }, 'document status paragraph');
+  requireAttributes(authority, { class: 'authority-badge' }, 'authority paragraph');
+  const labels = [
+    [status, [
+      ['document-status-prefix', chrome.document_status_prefix, 'status prefix'],
+      ['document-status-value', entry.document_status, 'status value']
+    ]],
+    [authority, [
+      ['authority-prefix', chrome.authority_prefix, 'authority prefix'],
+      ['authority-name', chrome.authority_name, 'authority name'],
+      ['authority-status', manifest.normative_authority_status, 'authority status']
+    ]]
+  ];
+  for (const [paragraph, expected] of labels) {
+    const nodes = paragraph.childNodes ?? [];
+    invariant(nodes.length === expected.length * 2 - 1, 'status panel span structure mismatch');
+    for (const [index, [className, text, label]] of expected.entries()) {
+      requireTextLabel(nodes[index * 2], 'span', { class: className }, text, label);
+      if (index) {
+        const space = nodes[index * 2 - 1];
+        invariant(space.nodeName === '#text' && space.value === ' ', 'status panel separator mismatch');
+      }
+    }
+  }
 }
 
 function validateFooter(node, entry, manifest, configuration, sourceHash) {
   const chrome = configuration.contract.chrome_text;
   requireAttributes(node, { class: 'technical-footer' }, 'technical footer');
-  const paragraph = exactlyOne(directElements(node).filter((child) => child.tagName === 'p'), 'technical footer paragraph');
+  const paragraph = requiredChromeChild(node, 'p', 'technical footer paragraph');
   requireAttributes(paragraph, {}, 'technical footer paragraph');
   const groups = directElements(paragraph);
-  invariant(groups.length === 3 && groups.every((group) => group.tagName === 'span'), 'technical footer group count mismatch');
   const expected = [
-    `${chrome.contract_label} ${manifest.contract_version}`,
-    `${chrome.generator_label} ${configuration.contract.generator_version}`,
-    `${chrome.source_hash_label} ${sourceHash}`
+    ['contract-version', chrome.contract_label, manifest.contract_version],
+    ['generator-version', chrome.generator_label, configuration.contract.generator_version],
+    ['source-hash', chrome.source_hash_label, sourceHash]
   ];
-  const groupClasses = ['contract-version', 'generator-version', 'source-hash'];
-  for (let index = 0; index < groups.length; index += 1) {
-    requireAttributes(groups[index], { class: groupClasses[index] }, 'technical footer group');
-    const label = exactlyOne(directElements(groups[index]), 'technical footer label');
-    invariant(label.tagName === 'span', 'technical footer label tag mismatch');
-    requireAttributes(label, { class: 'technical-label' }, 'technical footer label');
-    invariant(textContent(groups[index]) === expected[index], 'technical footer content mismatch');
+  invariant(groups.length === expected.length && groups.every((group) => group.tagName === 'span'), 'technical footer group count mismatch');
+  for (const [index, [className, labelText, value]] of expected.entries()) {
+    requireAttributes(groups[index], { class: className }, 'technical footer group');
+    const groupNodes = groups[index].childNodes ?? [];
+    invariant(groupNodes.length === 2, 'technical footer content mismatch');
+    requireTextLabel(groupNodes[0], 'span', { class: 'technical-label' }, labelText, 'technical footer label');
+    invariant(groupNodes[1].nodeName === '#text' && groupNodes[1].value === ' ' + value, 'technical footer content mismatch');
   }
-  invariant(textContent(node) === expected.join(' '), 'technical footer contains injected prose');
+  const separatorNodes = (paragraph.childNodes ?? []).filter(child => child.nodeName === '#text');
+  invariant(separatorNodes.length === 2 && separatorNodes.every(child => child.value === ' '), 'technical footer contains injected prose');
   invariant(entry.publication_state === 'BLOCKED', 'footer validation requires blocked entry');
 }
 
@@ -928,7 +943,7 @@ function validateExactHead(document, entry, configuration) {
   requireAttributes(robots, { name: 'robots', content: configuration.contract.robots }, 'robots meta');
   requireAttributes(description, { name: 'description', content: entry.description }, 'description meta');
   requireAttributes(title, {}, 'title');
-  invariant(textContent(title) === entry.title, 'document title mismatch');
+  invariant(textOnlyContent(title, 'document title') === entry.title, 'document title mismatch');
   let style;
   if (alias) {
     const refresh = children[5];
@@ -941,7 +956,7 @@ function validateExactHead(document, entry, configuration) {
   } else style = children[5];
   invariant(style.tagName === 'style', 'reviewed inline style position mismatch');
   requireAttributes(style, { 'data-janus-template-style': '' }, 'reviewed inline style');
-  invariant(textContent(style).trim() === configuration.style.trim(), 'inline style differs from reviewed CSS');
+  invariant(textOnlyContent(style, 'inline style').trim() === configuration.style.trim(), 'inline style differs from reviewed CSS');
 }
 
 function validateClosedChrome(document, entry, manifest, configuration, sourceHash) {
@@ -953,16 +968,14 @@ function validateClosedChrome(document, entry, manifest, configuration, sourceHa
   const bodyElements = directElements(body);
   invariant(bodyElements.length === 5, `${entry.output} body must contain exactly five chrome/content structures`);
   const [skip, header, breadcrumb, main, footer] = bodyElements;
-  invariant(skip.tagName === 'a' && textContent(skip) === chrome.skip_link, 'skip link mismatch');
-  requireAttributes(skip, { class: 'skip-link', href: '#main-content' }, 'skip link');
+  requireTextLabel(skip, 'a', { class: 'skip-link', href: '#main-content' }, chrome.skip_link, 'skip link');
   invariant(header.tagName === 'header', 'site header structure mismatch');
   requireAttributes(header, { class: 'site-header' }, 'site header');
   requireOnlyWhitespaceText(header, 'site header');
   const headerChildren = directElements(header);
   invariant(headerChildren.length === 3, 'site header contains undeclared chrome');
   invariant(headerChildren[0].tagName === 'p' && headerChildren[1].tagName === 'p', 'site header text structures must be paragraphs');
-  requireAttributes(headerChildren[0], { class: 'site-name' }, 'site name');
-  invariant(textContent(headerChildren[0]) === chrome.site_name, 'site name mismatch');
+  requireTextLabel(headerChildren[0], 'p', { class: 'site-name' }, chrome.site_name, 'site name');
   requireAttributes(headerChildren[1], { class: 'publication-block', role: 'status' }, 'publication block');
   invariant(textOnlyContent(headerChildren[1], 'publication block') === chrome.blocked_banner, 'publication block mismatch');
   invariant(headerChildren[2].tagName === 'nav' && hasClass(headerChildren[2], 'primary-navigation'), 'primary navigation structure mismatch');
@@ -986,15 +999,13 @@ function validateAliasDom(document, article, entry, manifest, configuration) {
   requireOnlyWhitespaceText(article, 'alias fallback');
   const children = directElements(article);
   invariant(children.length === 2 && children[0].tagName === 'h1' && children[1].tagName === 'p', 'alias fallback exact structure mismatch');
-  requireAttributes(children[0], {}, 'alias heading');
+  requireTextLabel(children[0], 'h1', {}, entry.title, 'alias heading');
   requireAttributes(children[1], {}, 'alias paragraph');
-  invariant(textContent(children[0]) === entry.title, 'alias H1 mismatch');
   const paragraph = children[1];
   const links = directElements(paragraph);
   invariant(links.length === 1 && links[0].tagName === 'a', 'alias must contain exactly one fallback link');
   const href = expectedSiteHref(entry.output, entry.alias_target);
-  requireAttributes(links[0], { href }, 'alias fallback link');
-  invariant(attr(links[0], 'href') === href && textContent(links[0]) === entry.title, 'alias fallback link mismatch');
+  requireTextLabel(links[0], 'a', { href }, entry.title, 'alias fallback link');
   const textNodes = paragraph.childNodes.filter((node) => node.nodeName === '#text').map((node) => node.value);
   invariant(JSON.stringify(textNodes) === JSON.stringify([`${chrome.alias_continue_prefix} `, chrome.alias_continue_suffix]), 'alias prefix or suffix mismatch');
   const refresh = exactlyOne(elements(document, (node) => node.tagName === 'meta' && attr(node, 'http-equiv')?.toLowerCase() === 'refresh'), 'alias refresh');
@@ -1005,15 +1016,10 @@ function validateAliasDom(document, article, entry, manifest, configuration) {
   invariant(manifest.outputs.some((candidate) => candidate.source_kind === 'MARKDOWN' && candidate.route === entry.alias_target), 'alias target must resolve directly to Markdown');
 }
 
-function validateRepositoryIndicators(article, configuration) {
-  const chrome = configuration.contract.chrome_text;
+function validateRepositoryIndicators(article) {
   const repositoryLinks = elements(article, (node) => node.tagName === 'a' && attr(node, 'data-janus-link-kind') === 'repository-source');
   const indicators = elements(article, (node) => hasClass(node, 'repository-source-indicator'));
   invariant(indicators.length === repositoryLinks.length, 'repository-source indicator count mismatch');
-  for (const indicator of indicators) {
-    invariant(attr(indicator, 'aria-label') === chrome.repository_source_indicator_aria, 'repository-source indicator aria mismatch');
-    invariant(textContent(indicator).trim() === chrome.repository_source_indicator_visible, 'repository-source indicator visible text mismatch');
-  }
 }
 
 export async function verifyGeneratedSite({ repoRoot, outputDir, manifest, configuration }) {
@@ -1042,7 +1048,7 @@ export async function verifyGeneratedSite({ repoRoot, outputDir, manifest, confi
         JSON.stringify(actualModel) === JSON.stringify(expectedModel),
         `${entry.output} independent Markdown-token/DOM semantic comparison failed: expected=${JSON.stringify(expectedModel)} actual=${JSON.stringify(actualModel)}`
       );
-      validateRepositoryIndicators(article, configuration);
+      validateRepositoryIndicators(article);
       invariant(elements(document, (node) => node.tagName === 'meta' && attr(node, 'http-equiv')?.toLowerCase() === 'refresh').length === 0, 'Markdown output may not redirect');
       invariant(elements(document, (node) => node.tagName === 'link' && attr(node, 'rel') === 'canonical').length === 0, 'blocked Markdown output may not declare canonical');
     } else validateAliasDom(document, article, entry, manifest, configuration);

@@ -222,6 +222,22 @@ test('wrong repository-source indicator class fails', () => tamper('indicator-cl
 test('wrong repository-source indicator aria fails', () => tamper('indicator-aria', 'aria-label="Repository source"', 'aria-label="Other"'));
 test('wrong repository-source indicator text fails', () => tamper('indicator-text', '> [repository source]</span>', '> changed</span>'));
 
+for (const [id, name, original, invalid, diagnostic] of [
+  ["status-span-leaf", "status panel value requires plain text", "<span class=\"authority-status\">STABLE</span>", "<span class=\"authority-status\"><span>STABLE</span></span>", /authority status must contain only text/],
+  ["status-section-text", "status panel rejects text outside the declared paragraphs", "<section class=\"status-panel\"><p", "<section class=\"status-panel\">Layout note<p", /status panel contains undeclared visible text/],
+  ["status-span-tag", "status panel requires the declared span elements", "<span class=\"authority-status\">STABLE</span>", "<em class=\"authority-status\">STABLE</em>", /authority status must be a span/],
+  ["footer-label-leaf", "technical footer label requires plain text", "<span class=\"technical-label\">Contract:</span>", "<span class=\"technical-label\"><span>Contract:</span></span>", /technical footer label must contain only text/],
+  ["footer-section-shape", "technical footer allows only its declared paragraph", "<footer class=\"technical-footer\"><p>", "<footer class=\"technical-footer\"><span></span><p>", /technical footer paragraph must occur exactly once/],
+  ["site-name-leaf", "site name requires plain text", "<p class=\"site-name\">Janus Governance Core</p>", "<p class=\"site-name\"><span>Janus Governance Core</span></p>", /site name must contain only text/],
+  ["alias-heading-leaf", "alias heading requires plain text", "<article class=\"alias-fallback\"><h1>Demos</h1>", "<article class=\"alias-fallback\"><h1><span>Demos</span></h1>", /alias heading must contain only text/],
+  ["alias-label-leaf", "alias fallback link label requires plain text", "<p>Continue to <a href=\"./demos/\">Demos</a>.</p>", "<p>Continue to <a href=\"./demos/\"><span>Demos</span></a>.</p>", /alias fallback link must contain only text/],
+  ["skip-label-leaf", "skip link label requires plain text", "<a class=\"skip-link\" href=\"#main-content\">Skip to main content</a>", "<a class=\"skip-link\" href=\"#main-content\"><span>Skip to main content</span></a>", /skip link must contain only text/],
+  ["indicator-label-leaf", "repository source indicator label requires plain text", "<span class=\"repository-source-indicator\" aria-label=\"Repository source\"> [repository source]</span>", "<span class=\"repository-source-indicator\" aria-label=\"Repository source\"> <span>[repository source]</span></span>", /repository-source indicator must contain only text/],
+  ["indicator-label-tag", "repository source indicator requires the declared span", "<span class=\"repository-source-indicator\" aria-label=\"Repository source\"> [repository source]</span>", "<em class=\"repository-source-indicator\" aria-label=\"Repository source\"> [repository source]</em>", /repository-source link must be immediately followed by its indicator/],
+]) {
+  test(name, () => tamper(id, original, invalid, baselineOutput, diagnostic));
+}
+
 test('inline code rejects nested tags that preserve its text', () => tamper(
   'inline-code-nested', '<code>rfcs/</code>', '<code><span hidden>rfcs/</span></code>',
   baselineOutput, /inline code must contain only text/));
