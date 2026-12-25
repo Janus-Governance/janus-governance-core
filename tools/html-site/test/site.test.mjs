@@ -201,6 +201,51 @@ test('tight-list phrasing preserves spaces between inline elements', async () =>
   await assert.rejects(() => verifyGeneratedSite(options), /independent Markdown-token\/DOM semantic comparison failed/);
 });
 
+for (const { label, markdown, rendered, changed } of [
+  {
+    label: 'text before a nested list',
+    markdown: '- Parent line\n  - Child line',
+    rendered: 'Parent line\n<ul>',
+    changed: 'Parent line\n\n<ul>'
+  },
+  {
+    label: 'text before a blockquote',
+    markdown: '- Parent line\n  > Quoted line',
+    rendered: 'Parent line\n<blockquote>',
+    changed: 'Different line\n<blockquote>'
+  },
+  {
+    label: 'text after a fenced block',
+    markdown: '- ```text\n  Example code\n  ```\n  Tail line',
+    rendered: '</code></pre>\nTail line</li>',
+    changed: '</code></pre>\n\nTail line</li>'
+  },
+  {
+    label: 'a source softbreak between a fenced block and a nested list',
+    markdown: '- ```text\n  Example code\n  ```\n  First line\n  Second line\n  - Child line',
+    rendered: '</code></pre>\nFirst line\nSecond line\n<ul>',
+    changed: '</code></pre>\nFirst line Second line\n<ul>'
+  }
+]) {
+  test(`tight-list block boundaries preserve ${label}`, async () => {
+    const id = `list-block-boundary-${fixtureCounter}`;
+    const root = await freshFixture(id);
+    const source = path.join(root, 'docs/demo-run.md');
+    await chmod(source, 0o600);
+    const original = await readFile(source, 'utf8');
+    await writeFile(source, `${original}\n\n${markdown}\n`, 'utf8');
+    const { fixtureManifest, outputRoot } = await buildFixtureOutput(root, id);
+    const options = { repoRoot: root, outputDir: outputRoot, manifest: fixtureManifest, configuration };
+    assert.equal((await verifyGeneratedSite(options)).records.length, manifest.outputs.length);
+
+    const output = path.join(outputRoot, 'docs/demo-run.html');
+    const html = await readFile(output, 'utf8');
+    assert.ok(html.includes(rendered), 'rendered fixture must contain the intended block boundary');
+    await writeFile(output, html.replace(rendered, changed), 'utf8');
+    await assert.rejects(() => verifyGeneratedSite(options), /independent Markdown-token\/DOM semantic comparison failed/);
+  });
+}
+
 test('omitted paragraph fails independent semantics', () => tamper('omitted-paragraph', '<p>Publication is <strong>BLOCKED</strong>', '<p>'));
 test('duplicated paragraph fails independent semantics', () => tamper('duplicated-paragraph', '</article>', '<p>duplicate</p></article>'));
 test('reordered blocks fail independent semantics', () => tamper('reordered-blocks', '<h1', '<p>moved</p><h1'));

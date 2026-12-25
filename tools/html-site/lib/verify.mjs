@@ -427,10 +427,20 @@ function domListItemChildren(nodes, chrome) {
     result.push({ type: 'tight_paragraph', children: [], inline: domInline(inline, chrome) });
     inline = [];
   };
+  const isBlockSibling = (node) => Boolean(node?.tagName && !listInlineTags.has(node.tagName));
   for (const [index, node] of nodes.entries()) {
     if (node.nodeName === '#text') {
-      const betweenInlineNodes = inline.length > 0 && listInlineTags.has(nodes[index + 1]?.tagName);
-      if (node.value.trim() !== '' || betweenInlineNodes) inline.push(node);
+      const next = nodes[index + 1];
+      const afterBlock = isBlockSibling(nodes[index - 1]);
+      const beforeBlock = isBlockSibling(next);
+      let value = node.value;
+      // The renderer emits one layout LF on each block boundary in tight list
+      // items. Parse5 can coalesce it with the neighboring paragraph text.
+      if (afterBlock && value.startsWith('\n')) value = value.slice(1);
+      if (beforeBlock && value.endsWith('\n')) value = value.slice(0, -1);
+      const betweenInlineNodes = inline.length > 0 && listInlineTags.has(next?.tagName);
+      const extraBreak = (afterBlock || beforeBlock) && value.includes('\n');
+      if (value.trim() !== '' || betweenInlineNodes || extraBreak) inline.push({ ...node, value });
       continue;
     }
     if (listInlineTags.has(node.tagName)) {
