@@ -154,8 +154,8 @@
       "role": "STRUCTURAL_PROFILE",
       "dialect": "https://json-schema.org/draft/2020-12/schema",
       "algorithm": "sha256",
-      "digest": "ef66e4d34bac9cb46bf77968c44a6b2e4750b91fd79558095cb0735af918d157",
-      "size_bytes": 898
+      "digest": "a629b7c626dda922858633c2b0cfb37c02f465da5b6acab2b04b3b18d36ceacf",
+      "size_bytes": 877
     },
     {
       "schema_id": "https://janus.invalid/conformance/core-lite-v0.2/versioned-e-minus-expectation.schema.json",

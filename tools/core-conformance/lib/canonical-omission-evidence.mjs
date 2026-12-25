@@ -1,16 +1,36 @@
 import {digestEvaluationData, evaluateConstitutiveEMinus, evaluateFixtureTimedEMinus, stableEvaluationData} from './e-minus-evaluator.mjs';
 
+const managementLog = 'MANAGEMENT_LOG';
+
+export function resolveCanonicalScope(evaluation) {
+  const { scope_ref, scope_version, scopes } = evaluation;
+  if (typeof scope_ref !== 'string' || !scope_ref || typeof scope_version !== 'string' || !scope_version ||
+      !Array.isArray(scopes)) return null;
+  const selected = scopes.filter(scope => scope?.scope_ref === scope_ref && scope.version === scope_version);
+  return selected.length === 1 ? selected[0] : null;
+}
+
 export function evaluateCanonicalOmission(input, logs, fixtureClock) {
   const evaluation = structuredClone(input);
-  const scope = evaluation.scopes[0];
-  const sourceScope = scope.sources[0];
-  const source = evaluation.snapshot.sources[0];
+  const scope = resolveCanonicalScope(evaluation);
+  if (!scope) return {code: 'CANONICAL_SCOPE_UNRESOLVED'};
+  // This fixture hydrates one authoritative domain log. Other consulted sources
+  // would require their own canonical material rather than caller snapshot rows.
+  if (!Array.isArray(scope.sources) || scope.sources.length !== 1 ||
+      scope.sources[0]?.source_ref !== managementLog) return {code: 'CANONICAL_SOURCE_SCOPE_UNSUPPORTED'};
+  const [sourceScope] = scope.sources;
+  const sources = evaluation.snapshot?.sources;
+  const selectedSources = Array.isArray(sources) ? sources.filter(source => source?.source_ref === managementLog) : [];
+  if (selectedSources.length !== 1 || !Array.isArray(logs[managementLog])) {
+    return {code: 'CANONICAL_SOURCE_UNRESOLVED'};
+  }
+  const [source] = selectedSources;
   const contexts = logs.SCHEMA_LOG.filter(record => scope.schema_context_refs.includes(record.identity));
   if (!contexts.some(record => record.identity === scope.schema_ref && record.payload.version === scope.schema_version)) {
     return {code: 'CANONICAL_SCHEMA_CONTEXT_UNRESOLVED'};
   }
 
-  source.records = logs.MANAGEMENT_LOG.map(record => ({
+  source.records = logs[managementLog].map(record => ({
     identity: record.identity,
     ordinal: record.payload.ordinal,
     subject_ref: record.payload.subject_ref,

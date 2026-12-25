@@ -1,7 +1,12 @@
+import { resolveCanonicalScope } from './canonical-omission-evidence.mjs';
+import { digestEvaluationData } from './e-minus-evaluator.mjs';
+
 // Bound the test claim to the same verified absence the observer actually measured.
 export function supportsOmissionClaim(claim, evaluation, observation, artifact) {
   if (!claim || !observation || !artifact || observation.status !== 'ABSENT') return false;
-  const scope = evaluation.scopes[0];
+  const scope = resolveCanonicalScope(evaluation);
+  if (!scope || observation.evaluation_ref !== evaluation.evaluation_ref ||
+      observation.component_digests?.scope !== digestEvaluationData(scope)) return false;
   const consulted = observation.cutoffs.find(item => item.source_ref === claim.source_ref);
   return claim.expectation_ref === evaluation.expectation_ref &&
     claim.expectation_version === evaluation.expectation_version &&

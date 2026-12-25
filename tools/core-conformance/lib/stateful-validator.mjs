@@ -6,7 +6,7 @@ import { readBoundEvidenceMaterial,verifyLaterOmissionMaterial } from './later-o
 import { readStoredProfilePacket } from './canonical-storage-fixture.mjs';
 import { captureCompactionReview,decodeCanonicalLog,encodeCanonicalLog } from './log-compaction.mjs';
 import { bindReevaluationView,selectReevaluationWrite } from './reevaluation-view.mjs';
-import { evaluateCanonicalOmission,resolvesCanonicalOmission } from './canonical-omission-evidence.mjs';
+import { evaluateCanonicalOmission,resolveCanonicalScope,resolvesCanonicalOmission } from './canonical-omission-evidence.mjs';
 import { selectSupportFlow,supportsOmissionClaim } from './governance-evidence-flow.mjs';
 
 import { captureRecordRouting,checkRecordRouting } from './canonical-record-routing.mjs';
@@ -673,9 +673,9 @@ export function createCanonicalOmissionFixture(foundation,fixture,variant){
  let materialFailure;
  if(fixture.provenance_document){
   const material=JSON.parse(fixture.provenance_document);
-  const expectation=evaluationInput.expectations[0],scope=evaluationInput.scopes[0];
+  const expectation=evaluationInput.expectations[0],scope=resolveCanonicalScope(evaluationInput);
   const source=evaluationInput.provenance_artifacts.find(item=>item.provenance_ref===expectation?.provenance_ref&&item.version===expectation?.provenance_version);
-  if(source){
+  if(source&&scope){
    if(material.provenance_ref!==source.provenance_ref||material.version!==source.version||
     material.expectation_ref!==expectation.expectation_ref||material.expectation_version!==expectation.version||
     material.subject_ref!==scope.subject_ref||stableTrusted(material.filters)!==stableTrusted(scope.filters)){
