@@ -1102,6 +1102,51 @@ function temporalDecisionFixture(writeTimes=fixtureWriteTimes,sourceMutation=()=
  const operations=payloads.map(payload=>({operation:'APPEND',log:'AUDIT_LOG',record:{identity:payload.event_id,payload}}));
  return {state:seed.next_state,write:route.writers[writerRef],operations,registry};
 }
+test('Audit Writer rejects missing and malformed origination candidates without changing history', () => {
+ const writerRef = 'synthetic-writer';
+ const state = createState({authorized_audit_writer_refs:[writerRef]});
+ const context = {channel:'AUDIT_WRITER',writer_ref:writerRef};
+ const origin = {operation:'ORIGINATE_HUMAN_DECISION'};
+ for (const operation of [origin, ...[null, [], {}, 'malformed'].map(candidate => ({...origin,candidate}))]) {
+  assertReevaluationUnchanged(state,applyOperation(state,operation,context),'INVALID_HUMAN_DECISION_SHAPE',false);
+ }
+});
+
+test('Audit Writer binds synthetic act time to a set of canonical object targets', () => {
+ const writerRef = 'synthetic-writer';
+ const second = canonical('MANAGEMENT_LOG','second-synthetic-object');
+ const other = canonical('MANAGEMENT_LOG','different-synthetic-object');
+ const fixture = temporalDecisionFixture(undefined, material => { material.object_refs.push(second); });
+ const first = fixture.operations[0].record.payload.object_refs[0];
+ const alias = {ref_type:'ALIAS',alias:'synthetic-object-alias'};
+ const {state,writers} = createAuditWriterFixture({
+  authorized_audit_writer_refs:[writerRef],
+  reference_aliases:[{alias:alias.alias,target:first}],
+  e_plus_registry:fixture.registry
+ },[writerRef],fixtureWriteTimes);
+ let prior = state;
+ for (const {origin_log:log,identity} of [first,second,other]) {
+  const added = applyOperation(prior,{operation:'APPEND',log,record:{identity,payload:{}}});
+  assert.equal(added.code,'APPENDED');
+  prior = added.next_state;
+ }
+ const baseline = fixture.operations[0];
+ const write = refs => {
+  const operation = structuredClone(baseline);
+  operation.record.payload.object_refs = refs;
+  return writers[writerRef](prior,operation);
+ };
+ for (const refs of [[first,second],[second,first],[second,alias]]) {
+  const accepted = write(refs);
+  assert.equal(accepted.code,'APPENDED');
+  assert.equal(accepted.history_delta,1);
+  assert.equal(accepted.next_state.logs.AUDIT_LOG[0].payload.occurred_at,fixtureActTime);
+  assert.equal(stable(accepted.next_state.logs.AUDIT_LOG[0].payload.object_refs),stable(refs));
+ }
+ assertReevaluationUnchanged(prior,write([first,other]),'SYNTHETIC_ACT_UNRESOLVED',false);
+ assertReevaluationUnchanged(prior,write([first,alias]),'DUPLICATE_TARGET',false);
+});
+
 function temporalSearchFixture(){
  const {foundation,prepare}=canonicalOmissionVectors('derive-e-minus-from-canonical-absence');
  const evaluation=structuredClone(foundation.constitutive_evaluations[0]);

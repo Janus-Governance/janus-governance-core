@@ -417,6 +417,8 @@ function domBlock(node, chrome) {
   throw new Error(`unsupported block DOM element: ${node.tagName}`);
 }
 
+const listInlineTags = new Set(['a', 'br', 'code', 'em', 's', 'span', 'strong']);
+
 function domListItemChildren(nodes, chrome) {
   const result = [];
   let inline = [];
@@ -425,12 +427,13 @@ function domListItemChildren(nodes, chrome) {
     result.push({ type: 'tight_paragraph', children: [], inline: domInline(inline, chrome) });
     inline = [];
   };
-  for (const node of nodes) {
+  for (const [index, node] of nodes.entries()) {
     if (node.nodeName === '#text') {
-      if (node.value.trim() !== '') inline.push(node);
+      const betweenInlineNodes = inline.length > 0 && listInlineTags.has(nodes[index + 1]?.tagName);
+      if (node.value.trim() !== '' || betweenInlineNodes) inline.push(node);
       continue;
     }
-    if (['a', 'br', 'code', 'em', 's', 'span', 'strong'].includes(node.tagName)) {
+    if (listInlineTags.has(node.tagName)) {
       inline.push(node);
       continue;
     }

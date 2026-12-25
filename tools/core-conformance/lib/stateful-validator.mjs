@@ -171,6 +171,8 @@ export function rebuildAccountabilityRepresentation(state,request){
  return {...result(state,before,true,'ACCOUNTABILITY_MATERIAL_REBUILT',0),view:deepFreeze(clone(material))};
 }
 
+const canonicalTargetKeys = targets => targets.map(({origin_log,identity}) => JSON.stringify([origin_log,identity])).sort();
+
 function validateAccountabilityMaterial(state,entry,evidence){
  const {payload}=entry;
  if(!evidence||!Array.isArray(payload.evidence_refs)||!payload.evidence_refs.includes(evidence.binding.artifact_ref)){
@@ -181,15 +183,14 @@ function validateAccountabilityMaterial(state,entry,evidence){
  const objects=validateObjectRefs(state,payload.object_refs,self);
  if(!objects.ok)fail(objects.code);
  const attributed=validateObjectRefs(state,act?.object_refs,self);
- const keys=entries=>entries.map(({origin_log,identity})=>JSON.stringify([origin_log,identity])).sort();
  if(act?.event_id!==entry.identity||act.actor_ref!==payload.actor_ref||act.scope_ref!==payload.scope_ref||
-    act.occurred_at!==payload.occurred_at||!attributed.ok||!sameArray(keys(attributed.targets),keys(objects.targets))||
+    act.occurred_at!==payload.occurred_at||!attributed.ok||!sameArray(canonicalTargetKeys(attributed.targets),canonicalTargetKeys(objects.targets))||
     typeof act.act_summary!=='string'||!act.act_summary.length||act.act_summary!==payload.act_summary){
   fail('ACCOUNTABILITY_ACT_MATERIAL_MISMATCH');
  }
  return objects.targets;
 }
-function humanDecisionShape(payload){const fields=['event_type','event_id','actor_ref','scope_ref','object_refs','occurred_at','recorded_at'];if(fields.some(field=>!hasOwnData(payload,field))||payload.event_type!=='HUMAN_DECISION'||typeof payload.event_id!=='string'||!payload.event_id.length||!Array.isArray(payload.object_refs)||!payload.object_refs.length||typeof payload.occurred_at!=='string'||typeof payload.recorded_at!=='string')return false;return payload.actor_ref!==null&&payload.scope_ref!==null;}
+function humanDecisionShape(payload){if(!payload||typeof payload!=='object'||Array.isArray(payload))return false;const fields=['event_type','event_id','actor_ref','scope_ref','object_refs','occurred_at','recorded_at'];if(fields.some(field=>!hasOwnData(payload,field))||payload.event_type!=='HUMAN_DECISION'||typeof payload.event_id!=='string'||!payload.event_id.length||!Array.isArray(payload.object_refs)||!payload.object_refs.length||typeof payload.occurred_at!=='string'||typeof payload.recorded_at!=='string')return false;return payload.actor_ref!==null&&payload.scope_ref!==null;}
 const preconditionOverrideKeys=Object.freeze([...preconditionKeys,'e_minus_proofs','expectations','scopes','procedures','schema_contexts','observations']);
 const hasPreconditionOverride=value=>preconditionOverrideKeys.some(key=>hasOwnData(value,key));
 const sameArray=(left,right)=>Array.isArray(left)&&Array.isArray(right)&&serializeTrusted(left)===serializeTrusted(right);
@@ -332,10 +333,12 @@ function priorConstitutiveVersion(state,record,target){
  return null;
 }
 
-function resolveSyntheticActTime(record,act){
+function resolveSyntheticActTime(state,record,act,decisionTargets){
  const {payload}=record;
  if(act?.event_id!==record.identity||act.actor_ref!==payload.actor_ref||act.scope_ref!==payload.scope_ref||
-    !Array.isArray(act.object_refs)||!sameArray(act.object_refs,payload.object_refs)||!fixtureTime(act.occurred_at))return null;
+    !fixtureTime(act.occurred_at))return null;
+ const attributed=validateObjectRefs(state,act.object_refs,{selfLog:'AUDIT_LOG',selfIdentity:record.identity});
+ if(!attributed.ok||!sameArray(canonicalTargetKeys(attributed.targets),canonicalTargetKeys(decisionTargets)))return null;
  return act.occurred_at;
 }
 
@@ -469,7 +472,7 @@ function dispatchOperation(state,operation,context,writerRoute,routeWriterRef){
   let evidence,occurredAt;
   try{
    evidence=readBoundEvidenceMaterial(state.preconditions.e_plus_registry,record.identity+':synthetic-act',record.identity);
-   occurredAt=resolveSyntheticActTime(record,evidence?.material);
+   occurredAt=resolveSyntheticActTime(state,record,evidence?.material,objects.targets);
   }catch{return reject(state,beforeHash,'SYNTHETIC_ACT_UNRESOLVED');}
   if(occurredAt===null)return reject(state,beforeHash,'SYNTHETIC_ACT_UNRESOLVED');
   if(hasOwnData(record.payload,'occurred_at')&&record.payload.occurred_at!==occurredAt){

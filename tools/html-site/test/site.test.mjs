@@ -184,6 +184,23 @@ test('complete independently verified generated site passes', async () => {
   assert.match(result.sha256, /^[a-f0-9]{64}$/);
 });
 
+test('tight-list phrasing preserves spaces between inline elements', async () => {
+  const root = await freshFixture('inline-list-spacing');
+  const source = path.join(root, 'docs/demo-run.md');
+  await chmod(source, 0o600);
+  const original = await readFile(source, 'utf8');
+  await writeFile(source, original + '\n\n- *Uno* **dos**\n- `Tres` *cuatro*\n', 'utf8');
+  const { fixtureManifest, outputRoot } = await buildFixtureOutput(root, 'inline-list-spacing');
+  const options = { repoRoot: root, outputDir: outputRoot, manifest: fixtureManifest, configuration };
+  assert.equal((await verifyGeneratedSite(options)).records.length, 22);
+
+  const relative = await findOutputContaining(outputRoot, '</em> <strong>');
+  const output = path.join(outputRoot, relative);
+  const html = await readFile(output, 'utf8');
+  await writeFile(output, html.replace('</em> <strong>', '</em><strong>'), 'utf8');
+  await assert.rejects(() => verifyGeneratedSite(options), /independent Markdown-token\/DOM semantic comparison failed/);
+});
+
 test('omitted paragraph fails independent semantics', () => tamper('omitted-paragraph', '<p>Publication is <strong>BLOCKED</strong>', '<p>'));
 test('duplicated paragraph fails independent semantics', () => tamper('duplicated-paragraph', '</article>', '<p>duplicate</p></article>'));
 test('reordered blocks fail independent semantics', () => tamper('reordered-blocks', '<h1', '<p>moved</p><h1'));
